@@ -1,6 +1,6 @@
 # Thesis Traceability Map (Spanish Thesis <-> English Repository)
 
-This guide maps every chapter, table, and figure of the final integrated thesis (`escrito v1 casicasi.docx`, 76 pages) to its exact reproducible dataset, 3D structure, figure asset, and Python module in this repository.
+This guide maps every chapter, table, and figure of the hardened integrated thesis (`escrito_v2.0_blindado.docx`, 78 pages) to its exact reproducible dataset, 3D structure, figure asset, and Python module in this repository.
 
 ---
 
@@ -12,7 +12,7 @@ This guide maps every chapter, table, and figure of the final integrated thesis 
 | `3.6`, `4.6` (Mechanisms & FRET) | Elemental stoichiometry `R1–R6` (`Δatoms = 0`), `1QXQ` SASA & FRET network | [`src/02_reaction_stoichiometry_and_fret_sasa.py`](../src/02_reaction_stoichiometry_and_fret_sasa.py) | `reaction_stoichiometry_prochirality_R1_R6.csv`, `1QXQ_NMR_reference_CP11.pdb` |
 | `3.6`, `4.6` (Combinatorial Library) | Factorial enumeration (`OMG_001–OMG_072`), thermodynamics, Pareto & MPO | [`src/03_combinatorial_library_72_and_pareto.py`](../src/03_combinatorial_library_72_and_pareto.py) | `combinatorial_library_72_dodecapeptides.csv` |
 | `3.6`, `4.6` (ML & SAR) | Nested 5-Fold QSAR, Bemis-Murcko extrapolation, 288 MMPA pairs, SALI cliffs | [`src/04_qsar_benchmark_mmpa_and_sali.py`](../src/04_qsar_benchmark_mmpa_and_sali.py) | `qsar_*.csv`, `mmpa_*.csv`, `sali_*.csv` |
-| `3.6`, `4.6` (3D Biophysics) | `ELANE (3Q76)` & `CTSG (1CGH)` contacts/strain, `310.15 K` OpenMM MD trajectories | [`src/05_3d_biophysics_docking_contacts_and_md.py`](../src/05_3d_biophysics_docking_contacts_and_md.py) | `structures/protease_docking_and_alphafold/`, `structures/openmm_trajectories_310K/` |
+| `3.6`, `4.6` (3D Biophysics) | `ELANE (3Q76)` & `CTSG (1CGH)` contacts/decoupled strain, `5.0 ns` `310.15 K` OpenMM `OBC2` MD | [`src/05_3d_biophysics_docking_contacts_and_md.py`](../src/05_3d_biophysics_docking_contacts_and_md.py) & [`src/05b_run_openmm_nanosecond_md.py`](../src/05b_run_openmm_nanosecond_md.py) | `structures/protease_docking_and_alphafold/`, `structures/openmm_trajectories_310K/` |
 | All visual checks | Verification rendering of chromatograms, DLS kinetics, Pareto frontier | [`src/06_generate_publication_figures.py`](../src/06_generate_publication_figures.py) | Curated CSVs in `data/` |
 
 ---

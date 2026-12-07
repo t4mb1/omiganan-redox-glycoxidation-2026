@@ -32,14 +32,13 @@ $$\Delta G_{\mathrm{bind}} = \Delta G_{\mathrm{if}}\ (\text{Wimley–White}) + \
 where $\Delta G_{\mathrm{elec}} = -0.621 \cdot Q_{\mathrm{net}}$ at physiological pH 7.4.
 
 ### 2.3 QSAR, MMPA, and SALI Activity Cliffs
-- **QSAR Benchmark:** 5 regressor families (`RidgeCV`, `ElasticNetCV`, `SVR-RBF`, `RandomForest`, `GradientBoosting`) evaluated via Nested 5-Fold CV (`N = 72`) and strict Bemis–Murcko scaffold holdout (`N_train = 48`, `N_test = 24` hexafluorinated scaffold).
-- **MMPA / SALI:** 288 single-factor matched molecular pairs across 13 transformations and 2,420 pairs with Morgan `ECFP4` Tanimoto $\ge 0.60$:
+- **Surrogate QSAR Sensitivity Model, MMPA, and SALI:** 5 regressor families (`RidgeCV`, `ElasticNetCV`, `SVR-RBF`, `RandomForest`, `GradientBoosting`) trained as a surrogate sensitivity model over the theoretical biophysical objective surface (`N = 72`, Nested 5-Fold CV) and strict Bemis–Murcko scaffold holdout (`N_train = 48`, `N_test = 24` hexafluorinated scaffold; baseline shift `Test R2 = -3.28` / `-0.33` in 2D RDKit with preserved rank order `r = 0.968`, `rho = 0.986`).
+- **MMPA / SALI:** 288 single-factor matched molecular pairs across 13 transformations and 2,420 pairs with Morgan `ECFP4` Tanimoto $\ge 0.60$ on the theoretical design surface:
 $$\mathrm{SALI}(i,j) = \frac{|\Delta \mathrm{Score}_{i,j}|}{1 - \mathrm{Tanimoto}_{\mathrm{ECFP4}}(i,j)}$$
 
 ---
 
 ## 3. 3D Structural Biophysics
 
-- **AutoDock Vina v1.2.5 (`ELANE 3Q76`, `CTSG 1CGH`):** `exhaustiveness = 8`, `20 A` cubic grid boxes centered on catalytic `Ser195`, evaluated at pH 7.4 with `MMFF94s` conformational strain penalty:
-$$\Delta G_{\mathrm{eff}} = \Delta G_{\mathrm{dock}} + \Delta E_{\mathrm{strain}}$$
-- **OpenMM Langevin MD (`310.15 K`):** `Amber14 + OBC2` implicit solvent, `2 fs` timestep, `4 ps` equilibration + `30 ps` production (harmonic `(4R)-Flp5/Flp8` dihedral restraint $k = 35\ \mathrm{kJ\,mol^{-1}\,rad^{-2}}$ at $\psi_0 = 145^\circ$).
+- **Decoupled AutoDock Vina v1.2.5 (`ELANE 3Q76`, `CTSG 1CGH`) & MMFF94s Strain:** `exhaustiveness = 8`, `20 A` cubic grid boxes centered on catalytic `Ser195`, evaluated at pH 7.4 on isolated `P1–P1'` dipeptide fragments (`Ac-P1-P1'-NHMe`). Empirical Vina affinity ($\Delta G_{\mathrm{dock}}$) and relative MMFF94s conformational strain ($\Delta E_{\mathrm{strain}}$) are reported independently (without unphysical linear summation) alongside close heavy-atom contacts ($\le 3.50\ \text{\AA}$).
+- **OpenMM Langevin MD (`310.15 K`):** `Amber14 + OBC2` implicit solvent, `4.0 fs` timestep with HMR ($m_{\mathrm{H}} = 1.5\ \mathrm{amu}$), `100 ps` equilibration + `5.0 ns` production per system (`25.0 ns` aggregate across 5 models, including the unrestrained `OMG072_Control_Libre` `k = 0` alongside the preorganized `(4R)-Flp5/Flp8` `PPII` model $k = 35\ \mathrm{kJ\,mol^{-1}\,rad^{-2}}$ at $\psi_0 = 145^\circ$).

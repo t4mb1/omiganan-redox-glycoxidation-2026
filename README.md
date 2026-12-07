@@ -20,9 +20,11 @@ Trp/Arg-rich antimicrobial dodecapeptides such as clinical **omiganan** (`MBI-22
 
 | Peptide Variant | Sequence | Net Charge (pH 7.4) | `dG_bind` post-`HOCl` (kcal/mol) | `IS` post-`HOCl` (`HC50/MIC90`) | Protease `t1/2` (min) | FRET Quenching Risk (%) | Resilience Score / Pareto |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **`OMG_001`** (Native Omiganan) | `H-I-L-R-W-P-W-W-P-W-R-R-K-NH2` | `+4.80` | `+2.01` | `1.1` | `9.5` | `96.4%` | `7.12` (Rank 4) |
-| **`OMG_045`** (Canonical Variant 3) | `Me2N-I-L-K-F-P-W-W-P-F-K-R-R-NH2` | `+4.90` | `-3.35` | `66.1` | `130.8` | `12.2%` | `68.58` (Rank 3) |
-| **`OMG_072`** (Pareto Leader) | `Me2N-dI-L-Dab-Phe(4F)-Flp-Trp(5F)-Trp(5F)-Flp-Phe(4F)-Dab-Orn-Har-NH2` | `+4.82` | **`-6.21`** | **`393.1`** | **`437.6`** | **`1.4%`** | **`93.96` (Rank 1)** |
+| **`OMG_001`** (Native Omiganan) | `H-I-L-R-W-P-W-W-P-W-R-R-K-NH2` | `+4.80` | `+2.26` | `0.6` | `9.5` | `96.4%` | `8.30` (Rank 8) |
+| **`OMG_045`** (Canonical Variant 3) | `Me2N-I-L-K-F-P-W-W-P-F-K-R-R-NH2` | `+4.90` | `-3.53` | `35.5` | `81.5` | `12.2%` | `63.55` (Rank 3) |
+| **`OMG_072`** (Pareto Leader, theoretical) | `Me2N-dI-L-Dab-Phe(4F)-Flp-Trp(5F)-Trp(5F)-Flp-Phe(4F)-Dab-Orn-Har-NH2` | `+4.82` | **`-6.83`** | **`393.1`** | **`437.6`** | **`1.4%`** | **`93.96` (Rank 1)** |
+
+*Note on RP-HPLC & Methodological Scope:* Analytical RP-HPLC characterization (`Figure 1A`, `t_R = 37.8 min`) monitors PDA channels **`CH9` (`240 nm`, blue trace)** and **`CH10` (`280 nm`, red trace)**. Chemical modifications and colloidal aggregation (26 DLS samples) were measured experimentally *in vitro*, whereas `dG_bind`, `MIC90`, `HC50`, `IS`, and `t1/2` across `OMG_001`–`OMG_072` are theoretical *in silico* estimates pending stepwise experimental validation (`OMG_045 -> OMG_054/OMG_071 -> OMG_072`). QSAR models (`RidgeCV` `R2_CV = 0.994`) serve strictly as **surrogate sensitivity models** over the biophysical design space, AutoDock Vina `dG_dock` and MMFF94s `dE_strain` are reported independently on isolated `P1–P1'` fragments, and OpenMM Langevin MD (`Amber14 / OBC2`, `310.15 K`, `5.0 ns/system`, `25.0 ns` total) explicitly includes the unrestrained `OMG072_Control_Libre (k = 0)` alongside the preorganized `PPII` model (`psi0 = 145 deg`). For optional extended `100 ns` explicit-GPU runs, see [`scripts/run_md_100ns_gpu.py`](scripts/run_md_100ns_gpu.py).
 
 ---
 
@@ -42,7 +44,8 @@ omiganan-redox-glycoxidation-2026/
 ├── figures/
 │   ├── main_manuscript/           # 300-DPI main thesis figures (Figure_00 to Figure_11)
 │   └── supplementary_annex/       # 300-DPI supplementary figures (Figure_S01 to Figure_S13)
-├── src/                           # Path-portable replication scripts (Stages 01-06 + run_all_verifications.py)
+├── scripts/                         # Utility scripts: Figure regeneration, 100 ns GPU MD template, and cross-audit (`audit_consistency.py`)
+├── src/                             # Path-portable replication scripts (Stages 01-06, 05b nanosecond MD, run_all_verifications.py)
 ├── docs/                          # Thesis Traceability Map (ES <-> EN) and Mathematical Equations Reference
 ├── CITATION.cff
 ├── LICENSE                        # MIT License
@@ -76,11 +79,13 @@ python src/run_all_verifications.py
 ```
 
 Individual modules can also be executed independently:
-- `python src/01_in_vitro_biostatistics_and_dls_qc.py` — RP-HPLC verification, 120 h ANOVA/Tukey HSD, HOCl biphasic & Ångström analysis, TNB *t*-test, and strict 26-sample DLS audit.
+- `python src/01_in_vitro_biostatistics_and_dls_qc.py` — RP-HPLC (`CH9 = 240 nm`, `CH10 = 280 nm`) verification, 120 h ANOVA/Tukey HSD, HOCl biphasic & Ångström analysis, TNB *t*-test, and strict 26-sample DLS audit (`18.9x` `120 h/0 h` intraserie; `39.2x` vs. `120 h` control).
 - `python src/02_reaction_stoichiometry_and_fret_sasa.py` — Exact elemental conservation (`Δatoms = 0`) for reactions `R1–R6` and 3D Trp–Arg FRET calculations from `1QXQ` / minimized coordinates.
-- `python src/03_combinatorial_library_72_and_pareto.py` — Full-factorial enumeration (`4 x 3 x 3 x 2 = 72`), biophysical scoring, and multi-objective Pareto ranking.
-- `python src/04_qsar_benchmark_mmpa_and_sali.py` — QSAR Nested 5-Fold CV (`R2 = 0.994`), Bemis-Murcko scaffold extrapolation (`r = 0.968`), 288 MMPA pairs, and top SALI activity cliffs.
-- `python src/05_3d_biophysics_docking_contacts_and_md.py` — Direct parsing of protease PDBs (`3Q76`, `1CGH`), docked `.sdf` poses (`71/108` contacts `<= 3.50 A`, `Gly193` `2.02 A`), and `310.15 K` OpenMM trajectory geometry.
+- `python src/03_combinatorial_library_72_and_pareto.py` — Full-factorial enumeration (`4 x 3 x 3 x 2 = 72`), theoretical biophysical scoring, and multi-objective Pareto ranking.
+- `python src/04_qsar_benchmark_mmpa_and_sali.py` — Surrogate QSAR sensitivity analysis (`RidgeCV` Nested 5-Fold `R2 = 0.994`), Bemis-Murcko scaffold rank preservation (`r = 0.968`, `rho = 0.986`), 288 MMPA pairs, and top SALI discontinuities on the theoretical design surface.
+- `python src/05_3d_biophysics_docking_contacts_and_md.py` — Direct parsing of protease PDBs (`3Q76`, `1CGH`), docked `.sdf` poses (`71/108` contacts `<= 3.50 A`, `Gly193` `2.02 A`), decoupled Vina `dG_dock` / MMFF94s `dE_strain` on isolated `P1–P1'` fragments, and `5.0 ns/system` (`25.0 ns` total) `310.15 K` OpenMM `Amber14/OBC2` trajectory geometry (`OMG072_Control_Libre k = 0` vs `PPII`).
+- `python src/05b_run_openmm_nanosecond_md.py` — Runs the packed 5-system `5.0 ns/system` implicit-solvent (`Amber14/OBC2`) MD protocol and regenerates `Figure S12`.
+- `python scripts/audit_consistency.py` — Automated cross-audit verifying CSV, figure, README, and manuscript consistency (`[PASS]` = exit `0`).
 - `python src/06_generate_publication_figures.py` — Renders verification plots into `figures/reproduced_check/`.
 
 ---
