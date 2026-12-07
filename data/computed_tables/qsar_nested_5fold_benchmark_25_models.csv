@@ -1,0 +1,51 @@
+﻿Target,Feature_Set,Model,Validation_Protocol,N_Train,N_Test,N_Features,Train_CV_R2,Train_CV_RMSE,Train_CV_r,Test_R2,Test_RMSE,Test_MAE,Test_Pearson_r,Test_Spearman_rho
+Vanguard_Resilience_Score,2D Descriptors,RidgeCV,Nested_5Fold_CV,58,72,11,0.994,1.786,0.997,0.994,1.793,1.422,0.997,0.997
+Vanguard_Resilience_Score,Hybrid (2D + Biophysics),RidgeCV,Nested_5Fold_CV,58,72,14,0.994,1.79,0.997,0.994,1.791,1.404,0.997,0.997
+Vanguard_Resilience_Score,Full Hybrid (2D + Biophysics + FP),RidgeCV,Nested_5Fold_CV,58,72,74,0.994,1.79,0.997,0.994,1.773,1.44,0.997,0.997
+Vanguard_Resilience_Score,2D Descriptors,ElasticNetCV,Nested_5Fold_CV,58,72,11,0.993,1.982,0.997,0.993,1.997,1.705,0.997,0.998
+Vanguard_Resilience_Score,Full Hybrid (2D + Biophysics + FP),ElasticNetCV,Nested_5Fold_CV,58,72,74,0.993,1.953,0.997,0.993,1.946,1.594,0.997,0.997
+Vanguard_Resilience_Score,Hybrid (2D + Biophysics),ElasticNetCV,Nested_5Fold_CV,58,72,14,0.992,2.086,0.996,0.993,2.065,1.555,0.996,0.998
+Vanguard_Resilience_Score,Full Hybrid (2D + Biophysics + FP),Random Forest,Nested_5Fold_CV,58,72,74,0.96,4.799,0.98,0.981,3.284,2.486,0.991,0.986
+Vanguard_Resilience_Score,Hybrid (2D + Biophysics),Random Forest,Nested_5Fold_CV,58,72,14,0.958,4.894,0.979,0.977,3.604,2.75,0.989,0.984
+Vanguard_Resilience_Score,Hybrid (2D + Biophysics),Gradient Boosting,Nested_5Fold_CV,58,72,14,0.933,6.169,0.985,0.99,2.395,1.767,0.996,0.992
+Vanguard_Resilience_Score,Full Hybrid (2D + Biophysics + FP),Gradient Boosting,Nested_5Fold_CV,58,72,74,0.933,6.169,0.985,0.992,2.184,1.538,0.996,0.994
+Vanguard_Resilience_Score,Hybrid (2D + Biophysics),SVR (RBF),Nested_5Fold_CV,58,72,14,0.92,6.746,0.976,0.986,2.822,1.911,0.993,0.995
+Vanguard_Resilience_Score,2D Descriptors,Random Forest,Nested_5Fold_CV,58,72,11,0.918,6.839,0.958,0.955,5.09,3.99,0.978,0.961
+Vanguard_Resilience_Score,2D Descriptors,SVR (RBF),Nested_5Fold_CV,58,72,11,0.898,7.627,0.969,0.981,3.284,2.524,0.991,0.991
+Vanguard_Resilience_Score,2D Descriptors,Gradient Boosting,Nested_5Fold_CV,58,72,11,0.894,7.8,0.962,0.95,5.338,3.996,0.975,0.963
+Vanguard_Resilience_Score,Morgan Circular FP,RidgeCV,Nested_5Fold_CV,58,72,63,0.854,9.133,0.924,0.856,9.061,7.843,0.925,0.921
+Vanguard_Resilience_Score,Morgan Circular FP,ElasticNetCV,Nested_5Fold_CV,58,72,63,0.853,9.157,0.924,0.855,9.098,7.847,0.925,0.917
+Vanguard_Resilience_Score,Morgan Circular FP,Random Forest,Nested_5Fold_CV,58,72,63,0.814,10.314,0.902,0.82,10.139,8.759,0.906,0.881
+Vanguard_Resilience_Score,Morgan Circular FP,Gradient Boosting,Nested_5Fold_CV,58,72,63,0.798,10.732,0.906,0.817,10.239,8.786,0.907,0.882
+Vanguard_Resilience_Score,Full Hybrid (2D + Biophysics + FP),SVR (RBF),Nested_5Fold_CV,58,72,74,0.691,13.28,0.913,0.947,5.489,4.768,0.978,0.975
+Vanguard_Resilience_Score,Biophysics Features,RidgeCV,Nested_5Fold_CV,58,72,3,0.54,16.22,0.735,0.543,16.162,13.706,0.737,0.752
+Vanguard_Resilience_Score,Biophysics Features,ElasticNetCV,Nested_5Fold_CV,58,72,3,0.538,16.243,0.735,0.541,16.189,13.71,0.737,0.754
+Vanguard_Resilience_Score,Morgan Circular FP,SVR (RBF),Nested_5Fold_CV,58,72,63,0.534,16.311,0.823,0.73,12.425,11.063,0.856,0.848
+Vanguard_Resilience_Score,Biophysics Features,Random Forest,Nested_5Fold_CV,58,72,3,0.512,16.697,0.719,0.557,15.916,13.783,0.746,0.717
+Vanguard_Resilience_Score,Biophysics Features,Gradient Boosting,Nested_5Fold_CV,58,72,3,0.512,16.701,0.719,0.544,16.139,14.177,0.744,0.718
+Vanguard_Resilience_Score,Biophysics Features,SVR (RBF),Nested_5Fold_CV,58,72,3,0.365,19.046,0.68,0.401,18.503,14.541,0.658,0.695
+log10_IS_postHOCl,2D Descriptors,RidgeCV,Nested_5Fold_CV,58,72,11,1.0,0.018,1.0,1.0,0.018,0.014,1.0,0.998
+log10_IS_postHOCl,Morgan Circular FP,RidgeCV,Nested_5Fold_CV,58,72,63,1.0,0.019,1.0,1.0,0.019,0.014,1.0,0.998
+log10_IS_postHOCl,Morgan Circular FP,ElasticNetCV,Nested_5Fold_CV,58,72,63,1.0,0.019,1.0,1.0,0.019,0.014,1.0,0.998
+log10_IS_postHOCl,Hybrid (2D + Biophysics),RidgeCV,Nested_5Fold_CV,58,72,14,1.0,0.018,1.0,1.0,0.019,0.014,1.0,0.999
+log10_IS_postHOCl,Hybrid (2D + Biophysics),ElasticNetCV,Nested_5Fold_CV,58,72,14,1.0,0.019,1.0,1.0,0.019,0.015,1.0,0.999
+log10_IS_postHOCl,Full Hybrid (2D + Biophysics + FP),RidgeCV,Nested_5Fold_CV,58,72,74,1.0,0.018,1.0,1.0,0.018,0.013,1.0,0.999
+log10_IS_postHOCl,Full Hybrid (2D + Biophysics + FP),ElasticNetCV,Nested_5Fold_CV,58,72,74,1.0,0.018,1.0,1.0,0.018,0.013,1.0,0.999
+log10_IS_postHOCl,2D Descriptors,ElasticNetCV,Nested_5Fold_CV,58,72,11,0.999,0.023,1.0,0.999,0.023,0.018,1.0,0.998
+log10_IS_postHOCl,2D Descriptors,SVR (RBF),Nested_5Fold_CV,58,72,11,0.99,0.097,0.996,0.997,0.051,0.042,0.999,0.991
+log10_IS_postHOCl,Hybrid (2D + Biophysics),SVR (RBF),Nested_5Fold_CV,58,72,14,0.989,0.104,0.996,0.997,0.051,0.041,0.999,0.995
+log10_IS_postHOCl,Morgan Circular FP,Random Forest,Nested_5Fold_CV,58,72,63,0.987,0.112,0.994,0.997,0.054,0.042,0.999,0.993
+log10_IS_postHOCl,Hybrid (2D + Biophysics),Random Forest,Nested_5Fold_CV,58,72,14,0.986,0.119,0.993,0.993,0.085,0.068,0.996,0.984
+log10_IS_postHOCl,Full Hybrid (2D + Biophysics + FP),Random Forest,Nested_5Fold_CV,58,72,74,0.986,0.118,0.993,0.994,0.074,0.06,0.997,0.987
+log10_IS_postHOCl,Morgan Circular FP,SVR (RBF),Nested_5Fold_CV,58,72,63,0.981,0.136,0.996,0.993,0.08,0.065,0.998,0.992
+log10_IS_postHOCl,Full Hybrid (2D + Biophysics + FP),SVR (RBF),Nested_5Fold_CV,58,72,74,0.978,0.145,0.996,0.992,0.09,0.074,0.998,0.993
+log10_IS_postHOCl,Hybrid (2D + Biophysics),Gradient Boosting,Nested_5Fold_CV,58,72,14,0.965,0.186,0.992,0.997,0.053,0.041,0.999,0.993
+log10_IS_postHOCl,Full Hybrid (2D + Biophysics + FP),Gradient Boosting,Nested_5Fold_CV,58,72,74,0.965,0.186,0.992,0.998,0.049,0.038,0.999,0.995
+log10_IS_postHOCl,Morgan Circular FP,Gradient Boosting,Nested_5Fold_CV,58,72,63,0.962,0.194,0.99,0.998,0.044,0.035,0.999,0.997
+log10_IS_postHOCl,2D Descriptors,Random Forest,Nested_5Fold_CV,58,72,11,0.935,0.252,0.967,0.96,0.198,0.156,0.98,0.919
+log10_IS_postHOCl,2D Descriptors,Gradient Boosting,Nested_5Fold_CV,58,72,11,0.908,0.3,0.961,0.963,0.19,0.153,0.982,0.924
+log10_IS_postHOCl,Biophysics Features,RidgeCV,Nested_5Fold_CV,58,72,3,0.401,0.764,0.634,0.386,0.774,0.673,0.623,0.768
+log10_IS_postHOCl,Biophysics Features,Gradient Boosting,Nested_5Fold_CV,58,72,3,0.401,0.765,0.633,0.44,0.739,0.65,0.666,0.649
+log10_IS_postHOCl,Biophysics Features,ElasticNetCV,Nested_5Fold_CV,58,72,3,0.399,0.765,0.635,0.396,0.768,0.664,0.632,0.774
+log10_IS_postHOCl,Biophysics Features,Random Forest,Nested_5Fold_CV,58,72,3,0.316,0.817,0.586,0.426,0.748,0.635,0.658,0.648
+log10_IS_postHOCl,Biophysics Features,SVR (RBF),Nested_5Fold_CV,58,72,3,-0.418,1.176,0.202,0.155,0.908,0.699,0.481,0.737

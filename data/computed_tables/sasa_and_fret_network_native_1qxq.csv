@@ -1,0 +1,13 @@
+﻿Posicion,Residuo,SASA_Total_A2,SASA_Reactivo_A2,Dist_Min_Trp_A,Max_E_FRET_pct,Rol
+1,Ile1 (α-NH₃⁺),"207,9 ± 21,2","35,5 ± 3,0 (α-NH₃⁺)","11,28 (Trp4)","89,1 % (Trp4)",Corte por APN/ELANE; monocloramina → dicloramina
+2,Leu2,"150,3 ± 18,2","0,0",—,—,Anclaje alifático N-terminal (sitio P1' de ELANE)
+3,Arg3,"216,3 ± 15,7","121,3 ± 12,3 (Guanidinio)","9,87 (Trp4)","94,8 % (Trp4)",Guanidinio más expuesto al solvente (diana MGO #1)
+4,Trp4,"205,7 ± 5,8","61,2 ± 5,1 (N1-C2=C3)","7,63 (Trp6)",—,Triptófano más expuesto a HOCl; sustituido por Phe(4F)
+5,Pro5,"109,0 ± 22,7","0,0",—,—,Bisagra PPII; reemplazada por (4R)-Flp en OMG_072
+6,Trp6,"200,6 ± 6,0","33,1 ± 1,9 (N1-C2=C3)","9,88 (Arg11)","94,8 % (Arg11)",Díada central; protegido como Trp(5F) en OMG_072
+7,Trp7,"158,1 ± 15,0","16,6 ± 7,3 (N1-C2=C3)","8,72 (Arg10)","97,5 % (Arg10)","Núcleo hidrofóbico enterrado; par Di-Trp con Trp9 (3,73 Å)"
+8,Pro8,"112,5 ± 11,0","0,0",—,—,Bisagra C-terminal; en OMG_072 (Flp8) actúa como señuelo P1'
+9,Trp9,"197,8 ± 6,0","57,6 ± 3,1 (N1-C2=C3)","5,50 (Trp7)","96,3 % (Arg10)",Segundo Trp más lábil y corte CTSG; sustituido por Phe(4F)
+10,Arg10,"197,7 ± 15,5","116,9 ± 10,7 (Guanidinio)","8,72 (Trp7)","97,5 % (Trp7)",Aceptor FRET primario por argpirimidina; sustituido por Dab
+11,Arg11,"179,7 ± 29,8","104,3 ± 22,0 (Guanidinio)","9,88 (Trp6)","94,8 % (Trp6)",Carga catiónica C-terminal; sustituido por L-Orn
+12,Lys12 (ε-NH₃⁺),"204,2 ± 13,8","85,4 ± 11,5 (ε-NH₃⁺)","13,94 (Trp7)","69,6 % (Trp7)",Sitio GOLD⁺ y dicloramina; sustituido por L-Har12

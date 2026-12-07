@@ -1,0 +1,8 @@
+﻿Reaccion,Transformacion,Precursores,Productos,Subproducto_Clave,Balance_Atomico,Estereoquimica_Topicidad
+R1,Ac-Trp-NH₂ + HOCl → (3R/3S)-3-Cloroindolenina + H₂O,C₁₃H₁₅N₃O₂ + ClHO,C₁₃H₁₄ClN₃O₂ + H₂O,H₂O,"ΔC=0, ΔH=0, ΔN=0, ΔO=0 (APROBADO)",Caras Re/Si diastereotópicas (Cα 2S); formación diastereomérica
+R2a,(3R)-3-Cloroindolenina + H₂O → 2-Oxindolilalanina + HCl,C₁₃H₁₄ClN₃O₂ + H₂O,C₁₃H₁₅N₃O₃ + HCl,HCl,"ΔC=0, ΔH=0, ΔN=0, ΔO=0 (APROBADO)",Destrucción aromática indólica (intermediario oscuro t=0 min)
+R2b,Ac-NFK-NH₂ + H₂O → Ac-Kyn-NH₂ + HCOOH,C₁₃H₁₅N₃O₄ + H₂O,C₁₂H₁₅N₃O₃ + CH₂O₂,HCOOH (Ác. fórmico),"ΔC=0, ΔH=0, ΔN=0, ΔO=0 (APROBADO)",Deformilación hidrolítica (desplazamiento NFK 435 → Kyn 450 nm)
+R3,Ac-Lys-NH₂ + 2 HOCl → Ac-Lys(NCl₂)-NH₂ + 2 H₂O,C₈H₁₇N₃O₂ + 2 ClHO,C₈H₁₅Cl₂N₃O₂ + 2 H₂O,2 H₂O,"ΔC=0, ΔH=0, ΔN=0, ΔO=0 (APROBADO)",Neutralización de aminas primarias (pérdida de carga en 1:50)
+R4,Ac-Arg-NH₂ + MGO → MG-H1 + H₂O,C₈H₁₇N₅O₂ + C₃H₄O₂,C₁₁H₁₉N₅O₃ + H₂O,H₂O,"ΔC=0, ΔH=0, ΔN=0, ΔO=0 (APROBADO)",Caras Re/Si enantiotópicas de MGO → diastereómeros (5R/5S)-MG-H1
+R5,Ac-Arg-NH₂ + 2 MGO → Ac-Argpirimidina-NH₂ + HCOOH + H₂O,C₈H₁₇N₅O₂ + 2 C₃H₄O₂,C₁₃H₂₁N₅O₃ + CH₂O₂ + H₂O,HCOOH (Redox-neutro),"ΔC=0, ΔH=0, ΔN=0, ΔO=0 (APROBADO)",Escisión C–C tipo retro-aldol; explica cinética ∝ C¹·²² sin O₂
+R6,2 Ac-Lys-NH₂ + 2 Glioxal → Ac₂-GOLD⁺ + HCOO⁻ + 2 H₂O,2 C₈H₁₇N₃O₂ + 2 C₂H₂O₂,C₁₉H₃₃N₆O₄⁺ + CHO₂⁻ + 2 H₂O,HCOO⁻ (Formiato),"ΔC=0, ΔH=0, ΔN=0, ΔO=0 (APROBADO)","Dimerización catiónica en varilla (asfericidad 0,713; coloides 18,9×)"

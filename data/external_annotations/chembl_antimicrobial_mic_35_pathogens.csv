@@ -1,0 +1,36 @@
+﻿Compound,Target_Organism_or_Assay,count,median,min,max
+Omiganan·5HCl (MBI-226),Klebsiella pneumoniae,12,128.0,32.0,1024.0
+Omiganan·5HCl (MBI-226),Staphylococcus aureus,11,32.0,32.0,128.0
+Omiganan·5HCl (MBI-226),Escherichia coli,9,64.0,32.0,64.0
+Omiganan·5HCl (MBI-226),Enterococcus faecalis,8,128.0,128.0,256.0
+Omiganan·5HCl (MBI-226),Enterococcus faecium,6,16.0,4.0,16.0
+Omiganan·5HCl (MBI-226),Acinetobacter sp.,6,24.0,8.0,32.0
+Omiganan·5HCl (MBI-226),Staphylococcus epidermidis,4,8.0,8.0,16.0
+Omiganan·5HCl (MBI-226),Candida tropicalis,3,32.0,16.0,32.0
+Indolicidina bovina,Pseudomonas aeruginosa,3,64.0,64.0,100.0
+Omiganan·5HCl (MBI-226),Candida albicans,3,64.0,32.0,128.0
+Omiganan·5HCl (MBI-226),Curvularia,3,64.0,1.0,256.0
+Omiganan·5HCl (MBI-226),Fusarium sp.,3,64.0,1.0,256.0
+Omiganan·5HCl (MBI-226),Paecilomyces variotii,3,64.0,1.0,256.0
+Omiganan·5HCl (MBI-226),Penicillium sp.,3,64.0,1.0,256.0
+Omiganan·5HCl (MBI-226),Pichia kudriavzevii,3,64.0,32.0,128.0
+Omiganan·5HCl (MBI-226),Talaromyces marneffei,3,64.0,1.0,256.0
+Omiganan·5HCl (MBI-226),Aspergillus sp.,3,128.0,16.0,1024.0
+Omiganan·5HCl (MBI-226),Candida parapsilosis,3,128.0,32.0,256.0
+Omiganan·5HCl (MBI-226),Nakaseomyces glabratus,3,256.0,128.0,256.0
+Indolicidina bovina,Bacillus subtilis,2,2.5,2.0,3.0
+Omiganan·5HCl (MBI-226),Staphylococcus haemolyticus,2,4.0,4.0,4.0
+Omiganan·5HCl (MBI-226),Staphylococcus hominis,2,4.0,4.0,4.0
+Omiganan·5HCl (MBI-226),Staphylococcus saprophyticus,2,8.0,8.0,8.0
+Indolicidina bovina,Escherichia coli,2,15.0,8.0,22.0
+Omiganan·5HCl (MBI-226),Enterococcus gallinarum,2,16.0,16.0,16.0
+Omiganan (base),Enterococcus faecium,1,2.0,2.0,2.0
+Indolicidina bovina,Micrococcus luteus,1,4.0,4.0,4.0
+Omiganan·5HCl (MBI-226),Staphylococcus cohnii,1,4.0,4.0,4.0
+Indolicidina bovina,Citrobacter freundii,1,8.0,8.0,8.0
+Indolicidina bovina,Enterococcus faecium,1,8.0,8.0,8.0
+Indolicidina bovina,Salmonella enterica,1,8.0,8.0,8.0
+Omiganan·5HCl (MBI-226),Staphylococcus warneri,1,8.0,8.0,8.0
+Indolicidina bovina,Klebsiella oxytoca,1,16.0,16.0,16.0
+Indolicidina bovina,Staphylococcus aureus,1,16.0,16.0,16.0
+Indolicidina bovina,Listeria monocytogenes,1,64.0,64.0,64.0

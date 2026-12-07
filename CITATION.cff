@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+title: "Oxidative and Glycoxidative Remodeling of Omiganan: Reproducible Bioinformatics, Structural Biophysics, and Biostatistics Pipeline"
+message: "If you use this codebase, curated datasets, or 3D peptide structures in your research or evaluation, please cite this thesis repository."
+type: software
+authors:
+  - given-names: "Sebastián Andrés"
+    family-names: "Tamburini Arcos"
+    affiliation: "Escuela de Biotecnología, Facultad de Ciencias, Ingeniería y Tecnología, Universidad Mayor, Santiago, Chile"
+year: 2026
+license: MIT
+repository-code: "https://github.com/t4mb1/omiganan-redox-glycoxidation-2026"
+keywords:
+  - antimicrobial peptides
+  - omiganan
+  - hypochlorous acid
+  - methylglyoxal
+  - glycoxidation
+  - cheminformatics
+  - molecular dynamics
+  - QSAR
+  - Pareto optimization

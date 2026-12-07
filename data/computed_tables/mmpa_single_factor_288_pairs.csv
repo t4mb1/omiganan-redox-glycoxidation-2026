@@ -1,0 +1,289 @@
+﻿Transformacion,Eje_Estructural,Origen_ID,Destino_ID,Similitud_Tanimoto,Resiliencia_Origen,Resiliencia_Destino,Delta_Resiliencia,Delta_cLogP,Delta_log10_IS_postHOCl,Delta_t12_min
+"[Bisagra Pro] L-Pro (5,8) → (4R)-Flp (5,8)",Bisagra Pro,OMG_071,OMG_072,0.8649,88.4,93.96,5.56,-0.104,0.202,122.5
+[Esqueleto Catiónico] KKRR (Var. 3) → Dab-Orn-Har,Esqueleto Catiónico,OMG_066,OMG_072,0.9434,88.06,93.96,5.9,-0.695,0.166,162.5
+[Extremo N] Me₂N-L-Ile1 → Me₂N-D-Ile1,Extremo N,OMG_054,OMG_072,1.0,91.61,93.96,2.35,0.0,0.026,259.3
+[Extremo N] Ac-L-Ile1 → Me₂N-D-Ile1,Extremo N,OMG_036,OMG_072,0.8571,83.32,93.96,10.64,0.426,0.253,345.9
+[Cuña Aromática] FWWF (Escudo) → Phe(4F)-Trp(5F),Cuña Aromática,OMG_070,OMG_072,0.8468,76.32,93.96,17.64,0.556,0.652,196.9
+[Extremo N] H-L-Ile1 → Me₂N-D-Ile1,Extremo N,OMG_018,OMG_072,0.8807,82.2,93.96,11.76,0.603,0.133,395.9
+[Esqueleto Catiónico] RRRK (Nativo) → Dab-Orn-Har,Esqueleto Catiónico,OMG_060,OMG_072,0.9434,67.01,93.96,26.95,0.171,0.175,352.4
+[Cuña Aromática] 4×Trp (Nativo) → Phe(4F)-Trp(5F),Cuña Aromática,OMG_068,OMG_072,0.8349,37.49,93.96,56.47,-0.406,2.316,415.2
+[Esqueleto Catiónico] KKRR (Var. 3) → Dab-Orn-Har,Esqueleto Catiónico,OMG_065,OMG_071,0.9429,82.51,88.4,5.89,-0.695,0.166,117.1
+[Extremo N] Me₂N-L-Ile1 → Me₂N-D-Ile1,Extremo N,OMG_053,OMG_071,1.0,86.06,88.4,2.34,0.0,0.026,186.7
+[Extremo N] Ac-L-Ile1 → Me₂N-D-Ile1,Extremo N,OMG_035,OMG_071,0.8559,77.77,88.4,10.63,0.426,0.252,249.1
+[Cuña Aromática] FWWF (Escudo) → Phe(4F)-Trp(5F),Cuña Aromática,OMG_069,OMG_071,0.8455,70.76,88.4,17.64,0.556,0.653,141.8
+[Extremo N] H-L-Ile1 → Me₂N-D-Ile1,Extremo N,OMG_017,OMG_071,0.8796,76.64,88.4,11.76,0.603,0.133,285.1
+[Esqueleto Catiónico] RRRK (Nativo) → Dab-Orn-Har,Esqueleto Catiónico,OMG_059,OMG_071,0.9429,61.46,88.4,26.94,0.171,0.174,253.8
+[Cuña Aromática] 4×Trp (Nativo) → Phe(4F)-Trp(5F),Cuña Aromática,OMG_067,OMG_071,0.8333,34.83,88.4,53.57,-0.406,2.314,299.0
+[Extremo N] Me₂N-L-Ile1 → Me₂N-D-Ile1,Extremo N,OMG_048,OMG_066,1.0,86.29,88.06,1.77,0.0,0.026,131.4
+"[Bisagra Pro] L-Pro (5,8) → (4R)-Flp (5,8)",Bisagra Pro,OMG_065,OMG_066,0.8624,82.51,88.06,5.55,-0.104,0.202,77.1
+[Esqueleto Catiónico] RRRK (Nativo) → KKRR (Var. 3),Esqueleto Catiónico,OMG_060,OMG_066,1.0,67.01,88.06,21.05,0.866,0.009,189.9
+[Extremo N] Ac-L-Ile1 → Me₂N-D-Ile1,Extremo N,OMG_030,OMG_066,0.8545,78.51,88.06,9.55,0.426,0.251,193.5
+[Cuña Aromática] FWWF (Escudo) → Phe(4F)-Trp(5F),Cuña Aromática,OMG_064,OMG_066,0.844,70.45,88.06,17.61,0.557,0.651,93.5
+[Extremo N] H-L-Ile1 → Me₂N-D-Ile1,Extremo N,OMG_012,OMG_066,0.8785,77.54,88.06,10.52,0.603,0.132,235.6
+[Cuña Aromática] 4×Trp (Nativo) → Phe(4F)-Trp(5F),Cuña Aromática,OMG_062,OMG_066,0.8318,32.27,88.06,55.79,-0.406,2.315,253.4
+[Esqueleto Catiónico] KKRR (Var. 3) → Dab-Orn-Har,Esqueleto Catiónico,OMG_048,OMG_054,0.9434,86.29,91.61,5.32,-0.695,0.166,34.6
+"[Bisagra Pro] L-Pro (5,8) → (4R)-Flp (5,8)",Bisagra Pro,OMG_053,OMG_054,0.8649,86.06,91.61,5.55,-0.104,0.202,49.9
+[Extremo N] Ac-L-Ile1 → Me₂N-L-Ile1,Extremo N,OMG_036,OMG_054,0.8571,83.32,91.61,8.29,0.426,0.227,86.6
+[Extremo N] H-L-Ile1 → Me₂N-L-Ile1,Extremo N,OMG_018,OMG_054,0.8807,82.2,91.61,9.41,0.603,0.107,136.6
+[Cuña Aromática] FWWF (Escudo) → Phe(4F)-Trp(5F),Cuña Aromática,OMG_052,OMG_054,0.8468,74.69,91.61,16.92,0.556,0.652,44.6
+[Esqueleto Catiónico] RRRK (Nativo) → Dab-Orn-Har,Esqueleto Catiónico,OMG_042,OMG_054,0.9434,66.18,91.61,25.43,0.171,0.175,111.9
+[Cuña Aromática] 4×Trp (Nativo) → Phe(4F)-Trp(5F),Cuña Aromática,OMG_050,OMG_054,0.8349,37.09,91.61,54.52,-0.406,2.314,157.5
+"[Bisagra Pro] L-Pro (5,8) → (4R)-Flp (5,8)",Bisagra Pro,OMG_047,OMG_048,0.8624,80.74,86.29,5.55,-0.104,0.202,40.2
+[Extremo N] Ac-L-Ile1 → Me₂N-L-Ile1,Extremo N,OMG_030,OMG_048,0.8545,78.51,86.29,7.78,0.426,0.225,62.1
+[Extremo N] H-L-Ile1 → Me₂N-L-Ile1,Extremo N,OMG_012,OMG_048,0.8785,77.54,86.29,8.75,0.603,0.106,104.2
+[Esqueleto Catiónico] RRRK (Nativo) → KKRR (Var. 3),Esqueleto Catiónico,OMG_042,OMG_048,1.0,66.18,86.29,20.11,0.866,0.009,77.3
+[Cuña Aromática] FWWF (Escudo) → Phe(4F)-Trp(5F),Cuña Aromática,OMG_046,OMG_048,0.844,69.11,86.29,17.18,0.557,0.65,30.4
+[Cuña Aromática] 4×Trp (Nativo) → Phe(4F)-Trp(5F),Cuña Aromática,OMG_044,OMG_048,0.8318,31.79,86.29,54.5,-0.406,2.324,123.4
+[Extremo N] Me₂N-L-Ile1 → Me₂N-D-Ile1,Extremo N,OMG_047,OMG_065,1.0,80.74,82.51,1.77,0.0,0.026,94.5
+[Extremo N] Ac-L-Ile1 → Me₂N-D-Ile1,Extremo N,OMG_029,OMG_065,0.8532,72.95,82.51,9.56,0.426,0.252,139.3
+[Cuña Aromática] FWWF (Escudo) → Phe(4F)-Trp(5F),Cuña Aromática,OMG_063,OMG_065,0.8426,64.9,82.51,17.61,0.557,0.651,67.2
+[Extremo N] H-L-Ile1 → Me₂N-D-Ile1,Extremo N,OMG_011,OMG_065,0.8774,71.98,82.51,10.53,0.603,0.132,169.6
+[Esqueleto Catiónico] RRRK (Nativo) → KKRR (Var. 3),Esqueleto Catiónico,OMG_059,OMG_065,1.0,61.46,82.51,21.05,0.866,0.008,136.7
+[Cuña Aromática] 4×Trp (Nativo) → Phe(4F)-Trp(5F),Cuña Aromática,OMG_061,OMG_065,0.8302,30.42,82.51,52.09,-0.406,2.324,182.4
+[Esqueleto Catiónico] KKRR (Var. 3) → Dab-Orn-Har,Esqueleto Catiónico,OMG_047,OMG_053,0.9429,80.74,86.06,5.32,-0.695,0.166,24.9
+[Extremo N] Ac-L-Ile1 → Me₂N-L-Ile1,Extremo N,OMG_035,OMG_053,0.8559,77.77,86.06,8.29,0.426,0.226,62.4
+[Extremo N] H-L-Ile1 → Me₂N-L-Ile1,Extremo N,OMG_017,OMG_053,0.8796,76.64,86.06,9.42,0.603,0.107,98.4
+[Cuña Aromática] FWWF (Escudo) → Phe(4F)-Trp(5F),Cuña Aromática,OMG_051,OMG_053,0.8455,69.14,86.06,16.92,0.556,0.652,32.1
+[Esqueleto Catiónico] RRRK (Nativo) → Dab-Orn-Har,Esqueleto Catiónico,OMG_041,OMG_053,0.9429,60.63,86.06,25.43,0.171,0.174,80.6
+[Cuña Aromática] 4×Trp (Nativo) → Phe(4F)-Trp(5F),Cuña Aromática,OMG_049,OMG_053,0.8333,34.31,86.06,51.75,-0.406,2.326,113.4
+[Extremo N] H-L-Ile1 → Ac-L-Ile1,Extremo N,OMG_018,OMG_036,0.8807,82.2,83.32,1.12,0.177,-0.12,50.0
+[Esqueleto Catiónico] KKRR (Var. 3) → Dab-Orn-Har,Esqueleto Catiónico,OMG_030,OMG_036,0.9434,78.51,83.32,4.81,-0.695,0.164,10.1
+"[Bisagra Pro] L-Pro (5,8) → (4R)-Flp (5,8)",Bisagra Pro,OMG_035,OMG_036,0.8649,77.77,83.32,5.55,-0.104,0.201,25.7
+[Cuña Aromática] FWWF (Escudo) → Phe(4F)-Trp(5F),Cuña Aromática,OMG_034,OMG_036,0.8468,66.72,83.32,16.6,0.556,0.65,13.4
+[Esqueleto Catiónico] RRRK (Nativo) → Dab-Orn-Har,Esqueleto Catiónico,OMG_024,OMG_036,0.9434,59.65,83.32,23.67,0.171,0.173,42.6
+[Cuña Aromática] 4×Trp (Nativo) → Phe(4F)-Trp(5F),Cuña Aromática,OMG_032,OMG_036,0.8349,31.41,83.32,51.91,-0.407,2.342,72.9
+[Extremo N] Me₂N-L-Ile1 → Me₂N-D-Ile1,Extremo N,OMG_052,OMG_070,1.0,74.69,76.32,1.63,0.0,0.026,107.0
+[Esqueleto Catiónico] KKRR (Var. 3) → Dab-Orn-Har,Esqueleto Catiónico,OMG_064,OMG_070,0.9417,70.45,76.32,5.87,-0.694,0.165,59.1
+"[Bisagra Pro] L-Pro (5,8) → (4R)-Flp (5,8)",Bisagra Pro,OMG_069,OMG_070,0.844,70.76,76.32,5.56,-0.104,0.203,67.4
+[Extremo N] Ac-L-Ile1 → Me₂N-D-Ile1,Extremo N,OMG_034,OMG_070,0.8532,66.72,76.32,9.6,0.426,0.251,162.4
+[Extremo N] H-L-Ile1 → Me₂N-D-Ile1,Extremo N,OMG_016,OMG_070,0.8774,65.79,76.32,10.53,0.603,0.132,202.0
+[Esqueleto Catiónico] RRRK (Nativo) → Dab-Orn-Har,Esqueleto Catiónico,OMG_058,OMG_070,0.9417,49.72,76.32,26.6,0.171,0.173,167.2
+[Cuña Aromática] 4×Trp (Nativo) → FWWF (Escudo),Cuña Aromática,OMG_068,OMG_070,0.9505,37.49,76.32,38.83,-0.962,1.664,218.3
+[Esqueleto Catiónico] KKRR (Var. 3) → Dab-Orn-Har,Esqueleto Catiónico,OMG_012,OMG_018,0.9417,77.54,82.2,4.66,-0.695,0.165,2.2
+"[Bisagra Pro] L-Pro (5,8) → (4R)-Flp (5,8)",Bisagra Pro,OMG_017,OMG_018,0.8611,76.64,82.2,5.56,-0.104,0.202,11.7
+[Cuña Aromática] FWWF (Escudo) → Phe(4F)-Trp(5F),Cuña Aromática,OMG_016,OMG_018,0.8426,65.79,82.2,16.41,0.556,0.651,3.0
+[Esqueleto Catiónico] RRRK (Nativo) → Dab-Orn-Har,Esqueleto Catiónico,OMG_006,OMG_018,0.9417,59.21,82.2,22.99,0.171,0.174,11.8
+[Cuña Aromática] 4×Trp (Nativo) → Phe(4F)-Trp(5F),Cuña Aromática,OMG_014,OMG_018,0.8302,32.27,82.2,49.93,-0.406,2.316,26.6
+[Extremo N] Me₂N-L-Ile1 → Me₂N-D-Ile1,Extremo N,OMG_042,OMG_060,1.0,66.18,67.01,0.83,0.0,0.026,18.8
+"[Bisagra Pro] L-Pro (5,8) → (4R)-Flp (5,8)",Bisagra Pro,OMG_059,OMG_060,0.8624,61.46,67.01,5.55,-0.104,0.201,23.9
+[Extremo N] Ac-L-Ile1 → Me₂N-D-Ile1,Extremo N,OMG_024,OMG_060,0.8545,59.65,67.01,7.36,0.426,0.251,36.1
+[Extremo N] H-L-Ile1 → Me₂N-D-Ile1,Extremo N,OMG_006,OMG_060,0.8785,59.21,67.01,7.8,0.603,0.132,55.3
+[Cuña Aromática] FWWF (Escudo) → Phe(4F)-Trp(5F),Cuña Aromática,OMG_058,OMG_060,0.844,49.72,67.01,17.29,0.556,0.65,11.7
+[Cuña Aromática] 4×Trp (Nativo) → Phe(4F)-Trp(5F),Cuña Aromática,OMG_056,OMG_060,0.8318,12.75,67.01,54.26,-0.406,2.341,66.7
+[Extremo N] Ac-L-Ile1 → Me₂N-L-Ile1,Extremo N,OMG_029,OMG_047,0.8532,72.95,80.74,7.79,0.426,0.226,44.8
+[Extremo N] H-L-Ile1 → Me₂N-L-Ile1,Extremo N,OMG_011,OMG_047,0.8774,71.98,80.74,8.76,0.603,0.106,75.1
+[Cuña Aromática] FWWF (Escudo) → Phe(4F)-Trp(5F),Cuña Aromática,OMG_045,OMG_047,0.8426,63.55,80.74,17.19,0.557,0.651,22.0
+[Esqueleto Catiónico] RRRK (Nativo) → KKRR (Var. 3),Esqueleto Catiónico,OMG_041,OMG_047,1.0,60.63,80.74,20.11,0.866,0.008,55.7
+[Cuña Aromática] 4×Trp (Nativo) → Phe(4F)-Trp(5F),Cuña Aromática,OMG_043,OMG_047,0.8302,30.27,80.74,50.47,-0.406,2.298,88.9
+[Extremo N] H-L-Ile1 → Ac-L-Ile1,Extremo N,OMG_012,OMG_030,0.8785,77.54,78.51,0.97,0.177,-0.119,42.1
+"[Bisagra Pro] L-Pro (5,8) → (4R)-Flp (5,8)",Bisagra Pro,OMG_029,OMG_030,0.8624,72.95,78.51,5.56,-0.104,0.203,22.9
+[Esqueleto Catiónico] RRRK (Nativo) → KKRR (Var. 3),Esqueleto Catiónico,OMG_024,OMG_030,1.0,59.65,78.51,18.86,0.866,0.009,32.5
+[Cuña Aromática] FWWF (Escudo) → Phe(4F)-Trp(5F),Cuña Aromática,OMG_028,OMG_030,0.844,61.54,78.51,16.97,0.556,0.652,10.8
+[Cuña Aromática] 4×Trp (Nativo) → Phe(4F)-Trp(5F),Cuña Aromática,OMG_026,OMG_030,0.8318,28.03,78.51,50.48,-0.406,2.333,63.3
+[Esqueleto Catiónico] KKRR (Var. 3) → Dab-Orn-Har,Esqueleto Catiónico,OMG_046,OMG_052,0.9417,69.11,74.69,5.58,-0.694,0.164,20.4
+"[Bisagra Pro] L-Pro (5,8) → (4R)-Flp (5,8)",Bisagra Pro,OMG_051,OMG_052,0.844,69.14,74.69,5.55,-0.104,0.202,37.4
+[Extremo N] Ac-L-Ile1 → Me₂N-L-Ile1,Extremo N,OMG_034,OMG_052,0.8532,66.72,74.69,7.97,0.426,0.225,55.4
+[Extremo N] H-L-Ile1 → Me₂N-L-Ile1,Extremo N,OMG_016,OMG_052,0.8774,65.79,74.69,8.9,0.603,0.106,95.0
+[Esqueleto Catiónico] RRRK (Nativo) → Dab-Orn-Har,Esqueleto Catiónico,OMG_040,OMG_052,0.9417,48.96,74.69,25.73,0.171,0.173,74.6
+[Cuña Aromática] 4×Trp (Nativo) → FWWF (Escudo),Cuña Aromática,OMG_050,OMG_052,0.9505,37.09,74.69,37.6,-0.962,1.662,112.9
+[Extremo N] H-L-Ile1 → Ac-L-Ile1,Extremo N,OMG_017,OMG_035,0.8796,76.64,77.77,1.13,0.177,-0.119,36.0
+[Esqueleto Catiónico] KKRR (Var. 3) → Dab-Orn-Har,Esqueleto Catiónico,OMG_029,OMG_035,0.9429,72.95,77.77,4.82,-0.695,0.166,7.3
+[Cuña Aromática] FWWF (Escudo) → Phe(4F)-Trp(5F),Cuña Aromática,OMG_033,OMG_035,0.8455,61.16,77.77,16.61,0.556,0.651,9.6
+[Esqueleto Catiónico] RRRK (Nativo) → Dab-Orn-Har,Esqueleto Catiónico,OMG_023,OMG_035,0.9429,54.1,77.77,23.67,0.171,0.174,30.6
+[Cuña Aromática] 4×Trp (Nativo) → Phe(4F)-Trp(5F),Cuña Aromática,OMG_031,OMG_035,0.8333,30.63,77.77,47.14,-0.407,2.296,52.5
+[Extremo N] Me₂N-L-Ile1 → Me₂N-D-Ile1,Extremo N,OMG_046,OMG_064,1.0,69.11,70.45,1.34,0.0,0.025,68.3
+"[Bisagra Pro] L-Pro (5,8) → (4R)-Flp (5,8)",Bisagra Pro,OMG_063,OMG_064,0.8411,64.9,70.45,5.55,-0.104,0.202,50.8
+[Esqueleto Catiónico] RRRK (Nativo) → KKRR (Var. 3),Esqueleto Catiónico,OMG_058,OMG_064,1.0,49.72,70.45,20.73,0.865,0.008,108.1
+[Extremo N] Ac-L-Ile1 → Me₂N-D-Ile1,Extremo N,OMG_028,OMG_064,0.8505,61.54,70.45,8.91,0.425,0.252,110.8
+[Extremo N] H-L-Ile1 → Me₂N-D-Ile1,Extremo N,OMG_010,OMG_064,0.875,60.73,70.45,9.72,0.603,0.132,144.9
+[Cuña Aromática] 4×Trp (Nativo) → FWWF (Escudo),Cuña Aromática,OMG_062,OMG_064,0.9495,32.27,70.45,38.18,-0.963,1.664,159.9
+[Extremo N] Me₂N-L-Ile1 → Me₂N-D-Ile1,Extremo N,OMG_051,OMG_069,1.0,69.14,70.76,1.62,0.0,0.025,77.0
+[Esqueleto Catiónico] KKRR (Var. 3) → Dab-Orn-Har,Esqueleto Catiónico,OMG_063,OMG_069,0.9412,64.9,70.76,5.86,-0.694,0.164,42.5
+[Extremo N] Ac-L-Ile1 → Me₂N-D-Ile1,Extremo N,OMG_033,OMG_069,0.8519,61.16,70.76,9.6,0.426,0.25,116.9
+[Extremo N] H-L-Ile1 → Me₂N-D-Ile1,Extremo N,OMG_015,OMG_069,0.8762,60.22,70.76,10.54,0.603,0.131,145.5
+[Esqueleto Catiónico] RRRK (Nativo) → Dab-Orn-Har,Esqueleto Catiónico,OMG_057,OMG_069,0.9412,44.15,70.76,26.61,0.171,0.173,120.4
+[Cuña Aromática] 4×Trp (Nativo) → FWWF (Escudo),Cuña Aromática,OMG_067,OMG_069,0.95,34.83,70.76,35.93,-0.962,1.661,157.2
+"[Bisagra Pro] L-Pro (5,8) → (4R)-Flp (5,8)",Bisagra Pro,OMG_011,OMG_012,0.8585,71.98,77.54,5.56,-0.104,0.202,11.1
+[Esqueleto Catiónico] RRRK (Nativo) → KKRR (Var. 3),Esqueleto Catiónico,OMG_006,OMG_012,1.0,59.21,77.54,18.33,0.866,0.009,9.6
+[Cuña Aromática] FWWF (Escudo) → Phe(4F)-Trp(5F),Cuña Aromática,OMG_010,OMG_012,0.8396,60.73,77.54,16.81,0.557,0.651,2.8
+[Cuña Aromática] 4×Trp (Nativo) → Phe(4F)-Trp(5F),Cuña Aromática,OMG_008,OMG_012,0.8269,27.53,77.54,50.01,-0.406,2.343,24.7
+[Esqueleto Catiónico] KKRR (Var. 3) → Dab-Orn-Har,Esqueleto Catiónico,OMG_011,OMG_017,0.9412,71.98,76.64,4.66,-0.695,0.165,1.6
+[Cuña Aromática] FWWF (Escudo) → Phe(4F)-Trp(5F),Cuña Aromática,OMG_015,OMG_017,0.8411,60.22,76.64,16.42,0.556,0.651,2.2
+[Esqueleto Catiónico] RRRK (Nativo) → Dab-Orn-Har,Esqueleto Catiónico,OMG_005,OMG_017,0.9412,53.66,76.64,22.98,0.171,0.173,8.5
+[Cuña Aromática] 4×Trp (Nativo) → Phe(4F)-Trp(5F),Cuña Aromática,OMG_013,OMG_017,0.8286,30.11,76.64,46.53,-0.406,2.306,19.2
+[Extremo N] Ac-L-Ile1 → Me₂N-L-Ile1,Extremo N,OMG_024,OMG_042,0.8545,59.65,66.18,6.53,0.426,0.225,17.3
+[Extremo N] H-L-Ile1 → Me₂N-L-Ile1,Extremo N,OMG_006,OMG_042,0.8785,59.21,66.18,6.97,0.603,0.106,36.5
+"[Bisagra Pro] L-Pro (5,8) → (4R)-Flp (5,8)",Bisagra Pro,OMG_041,OMG_042,0.8624,60.63,66.18,5.55,-0.104,0.201,18.6
+[Cuña Aromática] FWWF (Escudo) → Phe(4F)-Trp(5F),Cuña Aromática,OMG_040,OMG_042,0.844,48.96,66.18,17.22,0.556,0.65,7.3
+[Cuña Aromática] 4×Trp (Nativo) → Phe(4F)-Trp(5F),Cuña Aromática,OMG_038,OMG_042,0.8318,12.6,66.18,53.58,-0.406,2.315,49.0
+[Extremo N] H-L-Ile1 → Ac-L-Ile1,Extremo N,OMG_011,OMG_029,0.8774,71.98,72.95,0.97,0.177,-0.12,30.3
+[Cuña Aromática] FWWF (Escudo) → Phe(4F)-Trp(5F),Cuña Aromática,OMG_027,OMG_029,0.8426,55.99,72.95,16.96,0.556,0.651,7.7
+[Esqueleto Catiónico] RRRK (Nativo) → KKRR (Var. 3),Esqueleto Catiónico,OMG_023,OMG_029,1.0,54.1,72.95,18.85,0.866,0.008,23.3
+[Cuña Aromática] 4×Trp (Nativo) → Phe(4F)-Trp(5F),Cuña Aromática,OMG_025,OMG_029,0.8302,27.26,72.95,45.69,-0.406,2.276,45.5
+"[Bisagra Pro] L-Pro (5,8) → (4R)-Flp (5,8)",Bisagra Pro,OMG_045,OMG_046,0.8411,63.55,69.11,5.56,-0.104,0.203,31.8
+[Extremo N] Ac-L-Ile1 → Me₂N-L-Ile1,Extremo N,OMG_028,OMG_046,0.8505,61.54,69.11,7.57,0.425,0.227,42.5
+[Extremo N] H-L-Ile1 → Me₂N-L-Ile1,Extremo N,OMG_010,OMG_046,0.875,60.73,69.11,8.38,0.603,0.107,76.6
+[Esqueleto Catiónico] RRRK (Nativo) → KKRR (Var. 3),Esqueleto Catiónico,OMG_040,OMG_046,1.0,48.96,69.11,20.15,0.865,0.009,54.2
+[Cuña Aromática] 4×Trp (Nativo) → FWWF (Escudo),Cuña Aromática,OMG_044,OMG_046,0.9495,31.79,69.11,37.32,-0.963,1.674,93.0
+[Esqueleto Catiónico] KKRR (Var. 3) → Dab-Orn-Har,Esqueleto Catiónico,OMG_045,OMG_051,0.9412,63.55,69.14,5.59,-0.694,0.165,14.8
+[Extremo N] Ac-L-Ile1 → Me₂N-L-Ile1,Extremo N,OMG_033,OMG_051,0.8519,61.16,69.14,7.98,0.426,0.225,39.9
+[Extremo N] H-L-Ile1 → Me₂N-L-Ile1,Extremo N,OMG_015,OMG_051,0.8762,60.22,69.14,8.92,0.603,0.106,68.5
+[Esqueleto Catiónico] RRRK (Nativo) → Dab-Orn-Har,Esqueleto Catiónico,OMG_039,OMG_051,0.9412,43.4,69.14,25.74,0.171,0.173,53.8
+[Cuña Aromática] 4×Trp (Nativo) → FWWF (Escudo),Cuña Aromática,OMG_049,OMG_051,0.95,34.31,69.14,34.83,-0.962,1.674,81.3
+[Extremo N] Me₂N-L-Ile1 → Me₂N-D-Ile1,Extremo N,OMG_045,OMG_063,1.0,63.55,64.9,1.35,0.0,0.026,49.3
+[Extremo N] Ac-L-Ile1 → Me₂N-D-Ile1,Extremo N,OMG_027,OMG_063,0.8491,55.99,64.9,8.91,0.425,0.252,79.8
+[Extremo N] H-L-Ile1 → Me₂N-D-Ile1,Extremo N,OMG_009,OMG_063,0.8738,55.18,64.9,9.72,0.603,0.132,104.3
+[Esqueleto Catiónico] RRRK (Nativo) → KKRR (Var. 3),Esqueleto Catiónico,OMG_057,OMG_063,1.0,44.15,64.9,20.75,0.865,0.009,77.9
+[Cuña Aromática] 4×Trp (Nativo) → FWWF (Escudo),Cuña Aromática,OMG_061,OMG_063,0.949,30.42,64.9,34.48,-0.963,1.673,115.2
+[Extremo N] H-L-Ile1 → Ac-L-Ile1,Extremo N,OMG_016,OMG_034,0.8774,65.79,66.72,0.93,0.177,-0.119,39.6
+[Esqueleto Catiónico] KKRR (Var. 3) → Dab-Orn-Har,Esqueleto Catiónico,OMG_028,OMG_034,0.9417,61.54,66.72,5.18,-0.695,0.166,7.5
+"[Bisagra Pro] L-Pro (5,8) → (4R)-Flp (5,8)",Bisagra Pro,OMG_033,OMG_034,0.844,61.16,66.72,5.56,-0.104,0.202,21.9
+[Esqueleto Catiónico] RRRK (Nativo) → Dab-Orn-Har,Esqueleto Catiónico,OMG_022,OMG_034,0.9417,42.49,66.72,24.23,0.171,0.173,33.3
+[Cuña Aromática] 4×Trp (Nativo) → FWWF (Escudo),Cuña Aromática,OMG_032,OMG_034,0.9505,31.41,66.72,35.31,-0.963,1.692,59.5
+[Cuña Aromática] FWWF (Escudo) → Phe(4F)-Trp(5F),Cuña Aromática,OMG_009,OMG_011,0.8381,55.18,71.98,16.8,0.557,0.651,1.9
+[Esqueleto Catiónico] RRRK (Nativo) → KKRR (Var. 3),Esqueleto Catiónico,OMG_005,OMG_011,1.0,53.66,71.98,18.32,0.866,0.008,6.9
+[Cuña Aromática] 4×Trp (Nativo) → Phe(4F)-Trp(5F),Cuña Aromática,OMG_007,OMG_011,0.8252,26.75,71.98,45.23,-0.406,2.25,17.8
+[Esqueleto Catiónico] KKRR (Var. 3) → Dab-Orn-Har,Esqueleto Catiónico,OMG_010,OMG_016,0.94,60.73,65.79,5.06,-0.694,0.165,2.0
+"[Bisagra Pro] L-Pro (5,8) → (4R)-Flp (5,8)",Bisagra Pro,OMG_015,OMG_016,0.8396,60.22,65.79,5.57,-0.104,0.202,10.9
+[Esqueleto Catiónico] RRRK (Nativo) → Dab-Orn-Har,Esqueleto Catiónico,OMG_004,OMG_016,0.94,42.13,65.79,23.66,0.171,0.174,10.4
+[Cuña Aromática] 4×Trp (Nativo) → FWWF (Escudo),Cuña Aromática,OMG_014,OMG_016,0.949,32.27,65.79,33.52,-0.962,1.665,23.6
+[Extremo N] Me₂N-L-Ile1 → Me₂N-D-Ile1,Extremo N,OMG_041,OMG_059,1.0,60.63,61.46,0.83,0.0,0.026,13.5
+[Extremo N] Ac-L-Ile1 → Me₂N-D-Ile1,Extremo N,OMG_023,OMG_059,0.8532,54.1,61.46,7.36,0.426,0.252,25.9
+[Extremo N] H-L-Ile1 → Me₂N-D-Ile1,Extremo N,OMG_005,OMG_059,0.8774,53.66,61.46,7.8,0.603,0.132,39.8
+[Cuña Aromática] FWWF (Escudo) → Phe(4F)-Trp(5F),Cuña Aromática,OMG_057,OMG_059,0.8426,44.15,61.46,17.31,0.556,0.652,8.4
+[Cuña Aromática] 4×Trp (Nativo) → Phe(4F)-Trp(5F),Cuña Aromática,OMG_055,OMG_059,0.8302,11.23,61.46,50.23,-0.406,2.316,48.0
+[Extremo N] H-L-Ile1 → Ac-L-Ile1,Extremo N,OMG_006,OMG_024,0.8785,59.21,59.65,0.44,0.177,-0.119,19.2
+"[Bisagra Pro] L-Pro (5,8) → (4R)-Flp (5,8)",Bisagra Pro,OMG_023,OMG_024,0.8624,54.1,59.65,5.55,-0.104,0.202,13.7
+[Cuña Aromática] FWWF (Escudo) → Phe(4F)-Trp(5F),Cuña Aromática,OMG_022,OMG_024,0.844,42.49,59.65,17.16,0.556,0.65,4.1
+[Cuña Aromática] 4×Trp (Nativo) → Phe(4F)-Trp(5F),Cuña Aromática,OMG_020,OMG_024,0.8318,9.51,59.65,50.14,-0.407,2.324,33.2
+"[Bisagra Pro] L-Pro (5,8) → (4R)-Flp (5,8)",Bisagra Pro,OMG_005,OMG_006,0.8585,53.66,59.21,5.55,-0.104,0.201,8.4
+[Cuña Aromática] FWWF (Escudo) → Phe(4F)-Trp(5F),Cuña Aromática,OMG_004,OMG_006,0.8396,42.13,59.21,17.08,0.556,0.651,1.6
+[Cuña Aromática] 4×Trp (Nativo) → Phe(4F)-Trp(5F),Cuña Aromática,OMG_002,OMG_006,0.8269,9.07,59.21,50.14,-0.406,2.334,16.7
+[Extremo N] Me₂N-L-Ile1 → Me₂N-D-Ile1,Extremo N,OMG_040,OMG_058,1.0,48.96,49.72,0.76,0.0,0.026,14.4
+"[Bisagra Pro] L-Pro (5,8) → (4R)-Flp (5,8)",Bisagra Pro,OMG_057,OMG_058,0.8411,44.15,49.72,5.57,-0.104,0.203,20.6
+[Extremo N] Ac-L-Ile1 → Me₂N-D-Ile1,Extremo N,OMG_022,OMG_058,0.8505,42.49,49.72,7.23,0.426,0.251,28.5
+[Extremo N] H-L-Ile1 → Me₂N-D-Ile1,Extremo N,OMG_004,OMG_058,0.875,42.13,49.72,7.59,0.603,0.133,45.2
+[Cuña Aromática] 4×Trp (Nativo) → FWWF (Escudo),Cuña Aromática,OMG_056,OMG_058,0.9495,12.75,49.72,36.97,-0.962,1.691,55.0
+[Extremo N] Ac-L-Ile1 → Me₂N-L-Ile1,Extremo N,OMG_027,OMG_045,0.8491,55.99,63.55,7.56,0.425,0.226,30.5
+[Extremo N] H-L-Ile1 → Me₂N-L-Ile1,Extremo N,OMG_009,OMG_045,0.8738,55.18,63.55,8.37,0.603,0.106,55.0
+[Esqueleto Catiónico] RRRK (Nativo) → KKRR (Var. 3),Esqueleto Catiónico,OMG_039,OMG_045,1.0,43.4,63.55,20.15,0.865,0.008,39.0
+[Cuña Aromática] 4×Trp (Nativo) → FWWF (Escudo),Cuña Aromática,OMG_043,OMG_045,0.949,30.27,63.55,33.28,-0.963,1.647,66.9
+[Extremo N] H-L-Ile1 → Ac-L-Ile1,Extremo N,OMG_010,OMG_028,0.875,60.73,61.54,0.81,0.178,-0.12,34.1
+"[Bisagra Pro] L-Pro (5,8) → (4R)-Flp (5,8)",Bisagra Pro,OMG_027,OMG_028,0.8411,55.99,61.54,5.55,-0.104,0.202,19.8
+[Esqueleto Catiónico] RRRK (Nativo) → KKRR (Var. 3),Esqueleto Catiónico,OMG_022,OMG_028,1.0,42.49,61.54,19.05,0.866,0.007,25.8
+[Cuña Aromática] 4×Trp (Nativo) → FWWF (Escudo),Cuña Aromática,OMG_026,OMG_028,0.9495,28.03,61.54,33.51,-0.962,1.681,52.5
+[Extremo N] H-L-Ile1 → Ac-L-Ile1,Extremo N,OMG_015,OMG_033,0.8762,60.22,61.16,0.94,0.177,-0.119,28.6
+[Esqueleto Catiónico] KKRR (Var. 3) → Dab-Orn-Har,Esqueleto Catiónico,OMG_027,OMG_033,0.9412,55.99,61.16,5.17,-0.695,0.166,5.4
+[Esqueleto Catiónico] RRRK (Nativo) → Dab-Orn-Har,Esqueleto Catiónico,OMG_021,OMG_033,0.9412,36.94,61.16,24.22,0.171,0.174,24.0
+[Cuña Aromática] 4×Trp (Nativo) → FWWF (Escudo),Cuña Aromática,OMG_031,OMG_033,0.95,30.63,61.16,30.53,-0.963,1.645,42.9
+"[Bisagra Pro] L-Pro (5,8) → (4R)-Flp (5,8)",Bisagra Pro,OMG_009,OMG_010,0.8365,55.18,60.73,5.55,-0.104,0.202,10.2
+[Esqueleto Catiónico] RRRK (Nativo) → KKRR (Var. 3),Esqueleto Catiónico,OMG_004,OMG_010,1.0,42.13,60.73,18.6,0.865,0.009,8.4
+[Cuña Aromática] 4×Trp (Nativo) → FWWF (Escudo),Cuña Aromática,OMG_008,OMG_010,0.9479,27.53,60.73,33.2,-0.963,1.692,21.9
+[Esqueleto Catiónico] KKRR (Var. 3) → Dab-Orn-Har,Esqueleto Catiónico,OMG_009,OMG_015,0.9394,55.18,60.22,5.04,-0.694,0.165,1.3
+[Esqueleto Catiónico] RRRK (Nativo) → Dab-Orn-Har,Esqueleto Catiónico,OMG_003,OMG_015,0.9394,36.58,60.22,23.64,0.171,0.173,7.4
+[Cuña Aromática] 4×Trp (Nativo) → FWWF (Escudo),Cuña Aromática,OMG_013,OMG_015,0.9485,30.11,60.22,30.11,-0.962,1.655,17.0
+[Extremo N] Ac-L-Ile1 → Me₂N-L-Ile1,Extremo N,OMG_023,OMG_041,0.8532,54.1,60.63,6.53,0.426,0.226,12.4
+[Extremo N] H-L-Ile1 → Me₂N-L-Ile1,Extremo N,OMG_005,OMG_041,0.8774,53.66,60.63,6.97,0.603,0.106,26.3
+[Cuña Aromática] FWWF (Escudo) → Phe(4F)-Trp(5F),Cuña Aromática,OMG_039,OMG_041,0.8426,43.4,60.63,17.23,0.556,0.651,5.3
+[Cuña Aromática] 4×Trp (Nativo) → Phe(4F)-Trp(5F),Cuña Aromática,OMG_037,OMG_041,0.8302,11.08,60.63,49.55,-0.406,2.348,35.3
+[Extremo N] Ac-L-Ile1 → Me₂N-L-Ile1,Extremo N,OMG_022,OMG_040,0.8505,42.49,48.96,6.47,0.426,0.225,14.1
+"[Bisagra Pro] L-Pro (5,8) → (4R)-Flp (5,8)",Bisagra Pro,OMG_039,OMG_040,0.8411,43.4,48.96,5.56,-0.104,0.202,16.6
+[Extremo N] H-L-Ile1 → Me₂N-L-Ile1,Extremo N,OMG_004,OMG_040,0.875,42.13,48.96,6.83,0.603,0.107,30.8
+[Cuña Aromática] 4×Trp (Nativo) → FWWF (Escudo),Cuña Aromática,OMG_038,OMG_040,0.9495,12.6,48.96,36.36,-0.962,1.665,41.7
+[Extremo N] H-L-Ile1 → Ac-L-Ile1,Extremo N,OMG_009,OMG_027,0.8738,55.18,55.99,0.81,0.178,-0.12,24.5
+[Esqueleto Catiónico] RRRK (Nativo) → KKRR (Var. 3),Esqueleto Catiónico,OMG_021,OMG_027,1.0,36.94,55.99,19.05,0.866,0.008,18.6
+[Cuña Aromática] 4×Trp (Nativo) → FWWF (Escudo),Cuña Aromática,OMG_025,OMG_027,0.949,27.26,55.99,28.73,-0.962,1.625,37.8
+[Esqueleto Catiónico] RRRK (Nativo) → KKRR (Var. 3),Esqueleto Catiónico,OMG_003,OMG_009,1.0,36.58,55.18,18.6,0.865,0.008,6.1
+[Cuña Aromática] 4×Trp (Nativo) → FWWF (Escudo),Cuña Aromática,OMG_007,OMG_009,0.9474,26.75,55.18,28.43,-0.963,1.599,15.9
+[Extremo N] H-L-Ile1 → Ac-L-Ile1,Extremo N,OMG_005,OMG_023,0.8774,53.66,54.1,0.44,0.177,-0.12,13.9
+[Cuña Aromática] FWWF (Escudo) → Phe(4F)-Trp(5F),Cuña Aromática,OMG_021,OMG_023,0.8426,36.94,54.1,17.16,0.556,0.651,3.0
+[Cuña Aromática] 4×Trp (Nativo) → Phe(4F)-Trp(5F),Cuña Aromática,OMG_019,OMG_023,0.8302,8.75,54.1,45.35,-0.407,2.268,23.9
+[Cuña Aromática] FWWF (Escudo) → Phe(4F)-Trp(5F),Cuña Aromática,OMG_003,OMG_005,0.8381,36.58,53.66,17.08,0.556,0.651,1.1
+[Cuña Aromática] 4×Trp (Nativo) → Phe(4F)-Trp(5F),Cuña Aromática,OMG_001,OMG_005,0.8252,8.3,53.66,45.36,-0.406,2.309,12.0
+[Extremo N] Me₂N-L-Ile1 → Me₂N-D-Ile1,Extremo N,OMG_039,OMG_057,1.0,43.4,44.15,0.75,0.0,0.025,10.4
+[Extremo N] Ac-L-Ile1 → Me₂N-D-Ile1,Extremo N,OMG_021,OMG_057,0.8491,36.94,44.15,7.21,0.426,0.251,20.5
+[Extremo N] H-L-Ile1 → Me₂N-D-Ile1,Extremo N,OMG_003,OMG_057,0.8738,36.58,44.15,7.57,0.603,0.131,32.5
+[Cuña Aromática] 4×Trp (Nativo) → FWWF (Escudo),Cuña Aromática,OMG_055,OMG_057,0.949,11.23,44.15,32.92,-0.962,1.664,39.6
+[Extremo N] H-L-Ile1 → Ac-L-Ile1,Extremo N,OMG_004,OMG_022,0.875,42.13,42.49,0.36,0.177,-0.118,16.7
+"[Bisagra Pro] L-Pro (5,8) → (4R)-Flp (5,8)",Bisagra Pro,OMG_021,OMG_022,0.8411,36.94,42.49,5.55,-0.104,0.203,12.6
+[Cuña Aromática] 4×Trp (Nativo) → FWWF (Escudo),Cuña Aromática,OMG_020,OMG_022,0.9495,9.51,42.49,32.98,-0.963,1.674,29.1
+[Extremo N] Me₂N-L-Ile1 → Me₂N-D-Ile1,Extremo N,OMG_050,OMG_068,1.0,37.09,37.49,0.4,0.0,0.024,1.6
+[Esqueleto Catiónico] KKRR (Var. 3) → Dab-Orn-Har,Esqueleto Catiónico,OMG_062,OMG_068,0.9388,32.27,37.49,5.22,-0.695,0.165,0.7
+[Extremo N] Ac-L-Ile1 → Me₂N-D-Ile1,Extremo N,OMG_032,OMG_068,0.8462,31.41,37.49,6.08,0.425,0.279,3.6
+"[Bisagra Pro] L-Pro (5,8) → (4R)-Flp (5,8)",Bisagra Pro,OMG_067,OMG_068,0.8365,34.83,37.49,2.66,-0.104,0.2,6.3
+[Extremo N] H-L-Ile1 → Me₂N-D-Ile1,Extremo N,OMG_014,OMG_068,0.8713,32.27,37.49,5.22,0.603,0.133,7.3
+[Esqueleto Catiónico] RRRK (Nativo) → Dab-Orn-Har,Esqueleto Catiónico,OMG_056,OMG_068,0.9388,12.75,37.49,24.74,0.171,0.2,3.9
+[Extremo N] Ac-L-Ile1 → Me₂N-L-Ile1,Extremo N,OMG_021,OMG_039,0.8491,36.94,43.4,6.46,0.426,0.226,10.1
+[Extremo N] H-L-Ile1 → Me₂N-L-Ile1,Extremo N,OMG_003,OMG_039,0.8738,36.58,43.4,6.82,0.603,0.106,22.1
+[Cuña Aromática] 4×Trp (Nativo) → FWWF (Escudo),Cuña Aromática,OMG_037,OMG_039,0.949,11.08,43.4,32.32,-0.962,1.697,30.0
+"[Bisagra Pro] L-Pro (5,8) → (4R)-Flp (5,8)",Bisagra Pro,OMG_003,OMG_004,0.8365,36.58,42.13,5.55,-0.104,0.201,7.9
+[Cuña Aromática] 4×Trp (Nativo) → FWWF (Escudo),Cuña Aromática,OMG_002,OMG_004,0.9479,9.07,42.13,33.06,-0.962,1.683,15.1
+[Extremo N] Ac-L-Ile1 → Me₂N-L-Ile1,Extremo N,OMG_032,OMG_050,0.8462,31.41,37.09,5.68,0.425,0.255,2.0
+[Esqueleto Catiónico] KKRR (Var. 3) → Dab-Orn-Har,Esqueleto Catiónico,OMG_044,OMG_050,0.9388,31.79,37.09,5.3,-0.695,0.176,0.5
+[Extremo N] H-L-Ile1 → Me₂N-L-Ile1,Extremo N,OMG_014,OMG_050,0.8713,32.27,37.09,4.82,0.603,0.109,5.7
+"[Bisagra Pro] L-Pro (5,8) → (4R)-Flp (5,8)",Bisagra Pro,OMG_049,OMG_050,0.8365,34.31,37.09,2.78,-0.104,0.214,5.8
+[Esqueleto Catiónico] RRRK (Nativo) → Dab-Orn-Har,Esqueleto Catiónico,OMG_038,OMG_050,0.9388,12.6,37.09,24.49,0.171,0.176,3.4
+[Extremo N] Me₂N-L-Ile1 → Me₂N-D-Ile1,Extremo N,OMG_044,OMG_062,1.0,31.79,32.27,0.48,0.0,0.035,1.4
+[Extremo N] Ac-L-Ile1 → Me₂N-D-Ile1,Extremo N,OMG_026,OMG_062,0.8431,28.03,32.27,4.24,0.426,0.269,3.4
+"[Bisagra Pro] L-Pro (5,8) → (4R)-Flp (5,8)",Bisagra Pro,OMG_061,OMG_062,0.8333,30.42,32.27,1.85,-0.104,0.211,6.1
+[Extremo N] H-L-Ile1 → Me₂N-D-Ile1,Extremo N,OMG_008,OMG_062,0.8687,27.53,32.27,4.74,0.603,0.16,6.9
+[Esqueleto Catiónico] RRRK (Nativo) → KKRR (Var. 3),Esqueleto Catiónico,OMG_056,OMG_062,1.0,12.75,32.27,19.52,0.866,0.035,3.2
+[Extremo N] H-L-Ile1 → Ac-L-Ile1,Extremo N,OMG_003,OMG_021,0.8738,36.58,36.94,0.36,0.177,-0.12,12.0
+[Cuña Aromática] 4×Trp (Nativo) → FWWF (Escudo),Cuña Aromática,OMG_019,OMG_021,0.949,8.75,36.94,28.19,-0.963,1.617,20.9
+[Cuña Aromática] 4×Trp (Nativo) → FWWF (Escudo),Cuña Aromática,OMG_001,OMG_003,0.9474,8.3,36.58,28.28,-0.962,1.658,10.9
+[Extremo N] H-L-Ile1 → Ac-L-Ile1,Extremo N,OMG_014,OMG_032,0.8713,32.27,31.41,-0.86,0.178,-0.146,3.7
+[Esqueleto Catiónico] KKRR (Var. 3) → Dab-Orn-Har,Esqueleto Catiónico,OMG_026,OMG_032,0.9388,28.03,31.41,3.38,-0.694,0.155,0.5
+"[Bisagra Pro] L-Pro (5,8) → (4R)-Flp (5,8)",Bisagra Pro,OMG_031,OMG_032,0.8365,30.63,31.41,0.78,-0.104,0.155,5.3
+[Esqueleto Catiónico] RRRK (Nativo) → Dab-Orn-Har,Esqueleto Catiónico,OMG_020,OMG_032,0.9388,9.51,31.41,21.9,0.171,0.155,2.9
+[Extremo N] Ac-L-Ile1 → Me₂N-L-Ile1,Extremo N,OMG_026,OMG_044,0.8431,28.03,31.79,3.76,0.426,0.234,2.0
+[Extremo N] H-L-Ile1 → Me₂N-L-Ile1,Extremo N,OMG_008,OMG_044,0.8687,27.53,31.79,4.26,0.603,0.125,5.5
+"[Bisagra Pro] L-Pro (5,8) → (4R)-Flp (5,8)",Bisagra Pro,OMG_043,OMG_044,0.8333,30.27,31.79,1.52,-0.104,0.176,5.7
+[Esqueleto Catiónico] RRRK (Nativo) → KKRR (Var. 3),Esqueleto Catiónico,OMG_038,OMG_044,1.0,12.6,31.79,19.19,0.866,0.0,2.9
+[Extremo N] Me₂N-L-Ile1 → Me₂N-D-Ile1,Extremo N,OMG_049,OMG_067,1.0,34.31,34.83,0.52,0.0,0.038,1.1
+[Esqueleto Catiónico] KKRR (Var. 3) → Dab-Orn-Har,Esqueleto Catiónico,OMG_061,OMG_067,0.9381,30.42,34.83,4.41,-0.695,0.176,0.5
+[Extremo N] H-L-Ile1 → Me₂N-D-Ile1,Extremo N,OMG_013,OMG_067,0.87,30.11,34.83,4.72,0.603,0.125,5.3
+[Extremo N] Ac-L-Ile1 → Me₂N-D-Ile1,Extremo N,OMG_031,OMG_067,0.8447,30.63,34.83,4.2,0.425,0.234,2.6
+[Esqueleto Catiónico] RRRK (Nativo) → Dab-Orn-Har,Esqueleto Catiónico,OMG_055,OMG_067,0.9381,11.23,34.83,23.6,0.171,0.176,2.8
+[Esqueleto Catiónico] KKRR (Var. 3) → Dab-Orn-Har,Esqueleto Catiónico,OMG_008,OMG_014,0.9368,27.53,32.27,4.74,-0.695,0.192,0.3
+"[Bisagra Pro] L-Pro (5,8) → (4R)-Flp (5,8)",Bisagra Pro,OMG_013,OMG_014,0.8317,30.11,32.27,2.16,-0.104,0.192,4.3
+[Esqueleto Catiónico] RRRK (Nativo) → Dab-Orn-Har,Esqueleto Catiónico,OMG_002,OMG_014,0.9368,9.07,32.27,23.2,0.171,0.192,1.9
+[Extremo N] H-L-Ile1 → Ac-L-Ile1,Extremo N,OMG_008,OMG_026,0.8687,27.53,28.03,0.5,0.177,-0.109,3.5
+"[Bisagra Pro] L-Pro (5,8) → (4R)-Flp (5,8)",Bisagra Pro,OMG_025,OMG_026,0.8333,27.26,28.03,0.77,-0.104,0.146,5.1
+[Esqueleto Catiónico] RRRK (Nativo) → KKRR (Var. 3),Esqueleto Catiónico,OMG_020,OMG_026,1.0,9.51,28.03,18.52,0.865,0.0,2.4
+[Extremo N] H-L-Ile1 → Me₂N-L-Ile1,Extremo N,OMG_013,OMG_049,0.87,30.11,34.31,4.2,0.603,0.087,4.2
+[Extremo N] Ac-L-Ile1 → Me₂N-L-Ile1,Extremo N,OMG_031,OMG_049,0.8447,30.63,34.31,3.68,0.425,0.196,1.5
+[Esqueleto Catiónico] KKRR (Var. 3) → Dab-Orn-Har,Esqueleto Catiónico,OMG_043,OMG_049,0.9381,30.27,34.31,4.04,-0.695,0.138,0.4
+[Esqueleto Catiónico] RRRK (Nativo) → Dab-Orn-Har,Esqueleto Catiónico,OMG_037,OMG_049,0.9381,11.08,34.31,23.23,0.171,0.196,2.5
+[Extremo N] Me₂N-L-Ile1 → Me₂N-D-Ile1,Extremo N,OMG_043,OMG_061,1.0,30.27,30.42,0.15,0.0,0.0,1.0
+[Extremo N] H-L-Ile1 → Me₂N-D-Ile1,Extremo N,OMG_007,OMG_061,0.8673,26.75,30.42,3.67,0.603,0.058,5.0
+[Extremo N] Ac-L-Ile1 → Me₂N-D-Ile1,Extremo N,OMG_025,OMG_061,0.8416,27.26,30.42,3.16,0.426,0.204,2.4
+[Esqueleto Catiónico] RRRK (Nativo) → KKRR (Var. 3),Esqueleto Catiónico,OMG_055,OMG_061,1.0,11.23,30.42,19.19,0.866,0.0,2.3
+"[Bisagra Pro] L-Pro (5,8) → (4R)-Flp (5,8)",Bisagra Pro,OMG_007,OMG_008,0.8283,26.75,27.53,0.78,-0.104,0.109,4.2
+[Esqueleto Catiónico] RRRK (Nativo) → KKRR (Var. 3),Esqueleto Catiónico,OMG_002,OMG_008,1.0,9.07,27.53,18.46,0.866,0.0,1.6
+[Extremo N] Me₂N-L-Ile1 → Me₂N-D-Ile1,Extremo N,OMG_038,OMG_056,1.0,12.6,12.75,0.15,0.0,0.0,1.1
+[Extremo N] Ac-L-Ile1 → Me₂N-D-Ile1,Extremo N,OMG_020,OMG_056,0.8431,9.51,12.75,3.24,0.425,0.234,2.6
+[Extremo N] H-L-Ile1 → Me₂N-D-Ile1,Extremo N,OMG_002,OMG_056,0.8687,9.07,12.75,3.68,0.603,0.125,5.3
+"[Bisagra Pro] L-Pro (5,8) → (4R)-Flp (5,8)",Bisagra Pro,OMG_055,OMG_056,0.8333,11.23,12.75,1.52,-0.104,0.176,5.2
+[Extremo N] H-L-Ile1 → Ac-L-Ile1,Extremo N,OMG_013,OMG_031,0.87,30.11,30.63,0.52,0.178,-0.109,2.7
+[Esqueleto Catiónico] KKRR (Var. 3) → Dab-Orn-Har,Esqueleto Catiónico,OMG_007,OMG_013,0.9362,26.75,30.11,3.36,-0.695,0.109,0.2
+[Esqueleto Catiónico] RRRK (Nativo) → Dab-Orn-Har,Esqueleto Catiónico,OMG_001,OMG_013,0.9362,8.3,30.11,21.81,0.171,0.176,1.3
+[Esqueleto Catiónico] KKRR (Var. 3) → Dab-Orn-Har,Esqueleto Catiónico,OMG_025,OMG_031,0.9381,27.26,30.63,3.37,-0.694,0.146,0.3
+[Esqueleto Catiónico] RRRK (Nativo) → Dab-Orn-Har,Esqueleto Catiónico,OMG_019,OMG_031,0.9381,8.75,30.63,21.88,0.171,0.146,2.0
+[Extremo N] H-L-Ile1 → Me₂N-L-Ile1,Extremo N,OMG_007,OMG_043,0.8673,26.75,30.27,3.52,0.603,0.058,4.0
+[Extremo N] Ac-L-Ile1 → Me₂N-L-Ile1,Extremo N,OMG_025,OMG_043,0.8416,27.26,30.27,3.01,0.426,0.204,1.4
+[Esqueleto Catiónico] RRRK (Nativo) → KKRR (Var. 3),Esqueleto Catiónico,OMG_037,OMG_043,1.0,11.08,30.27,19.19,0.866,0.058,2.1
+[Extremo N] Ac-L-Ile1 → Me₂N-L-Ile1,Extremo N,OMG_020,OMG_038,0.8431,9.51,12.6,3.09,0.425,0.234,1.5
+[Extremo N] H-L-Ile1 → Me₂N-L-Ile1,Extremo N,OMG_002,OMG_038,0.8687,9.07,12.6,3.53,0.603,0.125,4.2
+"[Bisagra Pro] L-Pro (5,8) → (4R)-Flp (5,8)",Bisagra Pro,OMG_037,OMG_038,0.8333,11.08,12.6,1.52,-0.104,0.234,4.9
+[Extremo N] H-L-Ile1 → Ac-L-Ile1,Extremo N,OMG_007,OMG_025,0.8673,26.75,27.26,0.51,0.177,-0.146,2.6
+[Esqueleto Catiónico] RRRK (Nativo) → KKRR (Var. 3),Esqueleto Catiónico,OMG_001,OMG_007,1.0,8.3,26.75,18.45,0.866,0.067,1.1
+[Esqueleto Catiónico] RRRK (Nativo) → KKRR (Var. 3),Esqueleto Catiónico,OMG_019,OMG_025,1.0,8.75,27.26,18.51,0.865,0.0,1.7
+[Extremo N] H-L-Ile1 → Ac-L-Ile1,Extremo N,OMG_002,OMG_020,0.8687,9.07,9.51,0.44,0.178,-0.109,2.7
+"[Bisagra Pro] L-Pro (5,8) → (4R)-Flp (5,8)",Bisagra Pro,OMG_019,OMG_020,0.8333,8.75,9.51,0.76,-0.104,0.146,4.4
+"[Bisagra Pro] L-Pro (5,8) → (4R)-Flp (5,8)",Bisagra Pro,OMG_001,OMG_002,0.8283,8.3,9.07,0.77,-0.104,0.176,3.7
+[Extremo N] Me₂N-L-Ile1 → Me₂N-D-Ile1,Extremo N,OMG_037,OMG_055,1.0,11.08,11.23,0.15,0.0,0.058,0.8
+[Extremo N] H-L-Ile1 → Me₂N-D-Ile1,Extremo N,OMG_001,OMG_055,0.8673,8.3,11.23,2.93,0.603,0.125,3.8
+[Extremo N] Ac-L-Ile1 → Me₂N-D-Ile1,Extremo N,OMG_019,OMG_055,0.8416,8.75,11.23,2.48,0.425,0.204,1.8
+[Extremo N] H-L-Ile1 → Me₂N-L-Ile1,Extremo N,OMG_001,OMG_037,0.8673,8.3,11.08,2.78,0.603,0.067,3.0
+[Extremo N] Ac-L-Ile1 → Me₂N-L-Ile1,Extremo N,OMG_019,OMG_037,0.8416,8.75,11.08,2.33,0.425,0.146,1.0
+[Extremo N] H-L-Ile1 → Ac-L-Ile1,Extremo N,OMG_001,OMG_019,0.8673,8.3,8.75,0.45,0.178,-0.079,2.0

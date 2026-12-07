@@ -1,0 +1,8 @@
+﻿molecule_chembl_id,mesh_id,mesh_heading,efo_term,max_phase_for_ind,clinical_trial_refs
+CHEMBL1615933,D003876,"Dermatitis, Atopic",atopic eczema,2.0,ClinicalTrials:NCT03091426
+CHEMBL1615933,D007239,Infections,infection,3.0,"ClinicalTrials:NCT00231153,NCT00608959"
+CHEMBL1615933,D014846,Vulvar Neoplasms,vulvar intraepithelial neoplasia,2.0,ClinicalTrials:NCT02596074
+CHEMBL1615933,D000152,Acne Vulgaris,acne,2.0,"ClinicalTrials:NCT00211497,NCT00211523,NCT02066545,NCT02571998"
+CHEMBL1615933,D003218,Condylomata Acuminata,anogenital venereal wart,2.0,ClinicalTrials:NCT02849262
+CHEMBL1615933,D012393,Rosacea,rosacea,3.0,"ClinicalTrials:NCT01784133,NCT02547441,NCT02576847,NCT02576860"
+CHEMBL1615933,D012628,"Dermatitis, Seborrheic",seborrheic dermatitis,2.0,ClinicalTrials:NCT03688971

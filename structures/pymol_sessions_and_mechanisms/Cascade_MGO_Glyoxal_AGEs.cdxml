@@ -1,0 +1,261 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE CDXML SYSTEM "http://www.cambridgesoft.com/xml/cdxml.dtd" >
+<CDXML
+ CreationProgram="ChemDraw 23.1"
+ Name="ACS Document 1996"
+ BoundingBox="0 0 1616.83 540.00"
+ WindowPosition="0 0"
+ WindowSize="0 0"
+ FractionalWidths="yes"
+ InterpretChemically="yes"
+ ShowAtomQuery="yes"
+ ShowAtomStereo="no"
+ ShowAtomEnhancedStereo="yes"
+ ShowAtomNumber="no"
+ ShowResidueID="no"
+ ShowBondQuery="yes"
+ ShowBondRxn="yes"
+ ShowBondStereo="no"
+ ShowTerminalCarbonLabels="no"
+ ShowNonTerminalCarbonLabels="no"
+ HideImplicitHydrogens="no"
+ LabelFont="3"
+ LabelSize="10"
+ LabelFace="0"
+ CaptionFont="4"
+ CaptionSize="10"
+ HashSpacing="2.5"
+ MarginWidth="1.6"
+ LineWidth="0.6"
+ BoldWidth="2.0"
+ BondLength="14.4"
+ BondSpacing="18"
+ ChainAngle="120"
+ LabelJustification="Auto"
+ CaptionJustification="Left"
+ color="0"
+ bgcolor="1"
+>
+<colortable>
+ <color r="1" g="1" b="1"/>
+ <color r="0" g="0" b="0"/>
+</colortable>
+<fonttable>
+ <font id="3" charset="x-mac-roman" name="Arial"/>
+ <font id="4" charset="x-mac-roman" name="Times New Roman"/>
+</fonttable>
+<page id="0" BoundingBox="0 0 1616.83 540.00">
+  <fragment id="1">
+    <n id="2" p="181.99 102.12"/>
+    <n id="3" p="170.70 111.06"/>
+    <n id="4" p="172.80 125.30" Element="8"/>
+    <n id="5" p="157.31 105.75" Element="7" NumHydrogens="1"/>
+    <n id="6" p="146.02 114.70"/>
+    <n id="7" p="132.64 109.39"/>
+    <n id="8" p="121.35 118.33"/>
+    <n id="9" p="107.96 113.03"/>
+    <n id="10" p="96.67 121.97" Element="7" NumHydrogens="1"/>
+    <n id="11" p="83.29 116.67"/>
+    <n id="12" p="81.19 102.42" Element="7" NumHydrogens="1"/>
+    <n id="13" p="72.00 125.61" Element="7" NumHydrogens="2"/>
+    <n id="14" p="148.12 128.94"/>
+    <n id="15" p="136.84 137.88" Element="7" NumHydrogens="2"/>
+    <n id="16" p="161.51 134.25" Element="8"/>
+    <b id="27" B="2" E="3"/>
+    <b id="28" B="3" E="4" Order="2"/>
+    <b id="29" B="3" E="5"/>
+    <b id="30" B="5" E="6"/>
+    <b id="31" B="6" E="7"/>
+    <b id="32" B="7" E="8"/>
+    <b id="33" B="8" E="9"/>
+    <b id="34" B="9" E="10"/>
+    <b id="35" B="10" E="11"/>
+    <b id="36" B="11" E="12" Order="2"/>
+    <b id="37" B="11" E="13"/>
+    <b id="38" B="6" E="14"/>
+    <b id="39" B="14" E="15"/>
+    <b id="40" B="14" E="16" Order="2"/>
+  </fragment>
+  <t id="41" p="126.99 155.88" CaptionJustification="Center"><s font="4" size="10" face="Bold">Ac-Arg-NH2</s></t>
+  <t id="42" p="246.99 120.00" CaptionJustification="Center"><s font="3" size="12" face="Bold">+</s></t>
+  <fragment id="43">
+    <n id="44" p="271.99 130.80"/>
+    <n id="45" p="284.46 123.60"/>
+    <n id="46" p="284.46 109.20" Element="8"/>
+    <n id="47" p="296.93 130.80"/>
+    <n id="48" p="309.40 123.60" Element="8"/>
+    <b id="59" B="44" E="45"/>
+    <b id="60" B="45" E="46" Order="2"/>
+    <b id="61" B="45" E="47"/>
+    <b id="62" B="47" E="48" Order="2"/>
+  </fragment>
+  <t id="63" p="290.69 148.80" CaptionJustification="Center"><s font="4" size="10" face="Bold">1x MGO</s></t>
+  <graphic id="64" SupersededBy="67" GraphicType="Line" ArrowType="FullHead" HeadSize="1000" BoundingBox="530.60 120.00 349.40 120.00">
+    <point id="65" p="530.60 120.00"/>
+    <point id="66" p="349.40 120.00"/>
+  </graphic>
+  <t id="68" p="440.00 108.00" CaptionJustification="Center" Justification="Center" LineHeight="auto"><s font="3" size="9.5">- H2O (Orden C^1.0, 0-48 h)</s></t>
+  <fragment id="69">
+    <n id="70" p="577.09 147.83"/>
+    <n id="71" p="580.80 133.91"/>
+    <n id="72" p="570.60 123.75" Element="8"/>
+    <n id="73" p="594.70 130.17" Element="7" NumHydrogens="1"/>
+    <n id="74" p="598.41 116.25"/>
+    <n id="75" p="612.31 112.51"/>
+    <n id="76" p="622.51 122.67"/>
+    <n id="77" p="636.41 118.93"/>
+    <n id="78" p="646.61 129.10" Element="7" NumHydrogens="1"/>
+    <n id="79" p="660.51 125.35"/>
+    <n id="80" p="671.72 134.40" Element="7"/>
+    <n id="81" p="683.78 126.54"/>
+    <n id="82" p="697.23 131.68"/>
+    <n id="83" p="680.04 112.63"/>
+    <n id="84" p="689.08 101.43" Element="8"/>
+    <n id="85" p="665.65 111.90" Element="7" NumHydrogens="1"/>
+    <n id="86" p="588.21 106.09"/>
+    <n id="87" p="574.31 109.83" Element="7" NumHydrogens="2"/>
+    <n id="88" p="591.92 92.17" Element="8"/>
+    <b id="99" B="70" E="71"/>
+    <b id="100" B="71" E="72" Order="2"/>
+    <b id="101" B="71" E="73"/>
+    <b id="102" B="73" E="74"/>
+    <b id="103" B="74" E="75"/>
+    <b id="104" B="75" E="76"/>
+    <b id="105" B="76" E="77"/>
+    <b id="106" B="77" E="78"/>
+    <b id="107" B="78" E="79"/>
+    <b id="108" B="79" E="80" Order="2"/>
+    <b id="109" B="80" E="81"/>
+    <b id="110" B="81" E="82"/>
+    <b id="111" B="81" E="83"/>
+    <b id="112" B="83" E="84" Order="2"/>
+    <b id="113" B="83" E="85"/>
+    <b id="114" B="74" E="86"/>
+    <b id="115" B="86" E="87"/>
+    <b id="116" B="86" E="88" Order="2"/>
+    <b id="117" B="85" E="79"/>
+  </fragment>
+  <t id="118" p="633.92 165.83" CaptionJustification="Center"><s font="4" size="10" face="Bold">MG-H1 (no fluorescente)</s></t>
+  <fragment id="120">
+    <n id="121" p="847.22 102.12"/>
+    <n id="122" p="835.93 111.06"/>
+    <n id="123" p="838.03 125.30" Element="8"/>
+    <n id="124" p="822.55 105.75" Element="7" NumHydrogens="1"/>
+    <n id="125" p="811.26 114.70"/>
+    <n id="126" p="797.87 109.39"/>
+    <n id="127" p="786.58 118.33"/>
+    <n id="128" p="773.20 113.03"/>
+    <n id="129" p="761.91 121.97" Element="7" NumHydrogens="1"/>
+    <n id="130" p="748.52 116.67"/>
+    <n id="131" p="746.42 102.42" Element="7" NumHydrogens="1"/>
+    <n id="132" p="737.23 125.61" Element="7" NumHydrogens="2"/>
+    <n id="133" p="813.36 128.94"/>
+    <n id="134" p="802.07 137.88" Element="7" NumHydrogens="2"/>
+    <n id="135" p="826.75 134.25" Element="8"/>
+    <b id="146" B="121" E="122"/>
+    <b id="147" B="122" E="123" Order="2"/>
+    <b id="148" B="122" E="124"/>
+    <b id="149" B="124" E="125"/>
+    <b id="150" B="125" E="126"/>
+    <b id="151" B="126" E="127"/>
+    <b id="152" B="127" E="128"/>
+    <b id="153" B="128" E="129"/>
+    <b id="154" B="129" E="130"/>
+    <b id="155" B="130" E="131" Order="2"/>
+    <b id="156" B="130" E="132"/>
+    <b id="157" B="125" E="133"/>
+    <b id="158" B="133" E="134"/>
+    <b id="159" B="133" E="135" Order="2"/>
+  </fragment>
+  <t id="160" p="792.23 155.88" CaptionJustification="Center"><s font="4" size="10" face="Bold">Ac-Arg-NH2</s></t>
+  <t id="161" p="912.22 120.00" CaptionJustification="Center"><s font="3" size="12" face="Bold">+</s></t>
+  <fragment id="162">
+    <n id="163" p="937.22 130.80"/>
+    <n id="164" p="949.69 123.60"/>
+    <n id="165" p="949.69 109.20" Element="8"/>
+    <n id="166" p="962.16 130.80"/>
+    <n id="167" p="974.63 123.60" Element="8"/>
+    <b id="178" B="163" E="164"/>
+    <b id="179" B="164" E="165" Order="2"/>
+    <b id="180" B="164" E="166"/>
+    <b id="181" B="166" E="167" Order="2"/>
+  </fragment>
+  <t id="182" p="955.93 148.80" CaptionJustification="Center"><s font="4" size="10" face="Bold">2x MGO</s></t>
+  <graphic id="183" SupersededBy="186" GraphicType="Line" ArrowType="FullHead" HeadSize="1000" BoundingBox="1218.23 120.00 1014.63 120.00">
+    <point id="184" p="1218.23 120.00"/>
+    <point id="185" p="1014.63 120.00"/>
+  </graphic>
+  <t id="187" p="1116.43 97.00" CaptionJustification="Center" Justification="Center" LineHeight="auto"><s font="3" size="9.5">+ 2do MGO, - H2O (Orden C^1.22,&#10;FRET)</s></t>
+  <fragment id="188">
+    <n id="189" p="1264.66 147.81"/>
+    <n id="190" p="1268.40 133.90"/>
+    <n id="191" p="1258.23 123.71" Element="8"/>
+    <n id="192" p="1282.32 130.20" Element="7" NumHydrogens="1"/>
+    <n id="193" p="1286.06 116.29"/>
+    <n id="194" p="1299.98 112.58"/>
+    <n id="195" p="1310.14 122.78"/>
+    <n id="196" p="1324.06 119.07"/>
+    <n id="197" p="1334.23 129.26" Element="7" NumHydrogens="1"/>
+    <n id="198" p="1348.14 125.56"/>
+    <n id="199" p="1358.31 135.75" Element="7"/>
+    <n id="200" p="1372.23 132.04"/>
+    <n id="201" p="1382.39 142.24"/>
+    <n id="202" p="1375.97 118.14"/>
+    <n id="203" p="1389.88 114.43" Element="8" NumHydrogens="1"/>
+    <n id="204" p="1365.80 107.94"/>
+    <n id="205" p="1369.55 94.04"/>
+    <n id="206" p="1351.89 111.65" Element="7"/>
+    <n id="207" p="1275.89 106.10"/>
+    <n id="208" p="1261.98 109.80" Element="7" NumHydrogens="2"/>
+    <n id="209" p="1279.64 92.19" Element="8"/>
+    <b id="220" B="189" E="190"/>
+    <b id="221" B="190" E="191" Order="2"/>
+    <b id="222" B="190" E="192"/>
+    <b id="223" B="192" E="193"/>
+    <b id="224" B="193" E="194"/>
+    <b id="225" B="194" E="195"/>
+    <b id="226" B="195" E="196"/>
+    <b id="227" B="196" E="197"/>
+    <b id="228" B="197" E="198"/>
+    <b id="229" B="198" E="199" Order="2"/>
+    <b id="230" B="199" E="200"/>
+    <b id="231" B="200" E="201"/>
+    <b id="232" B="200" E="202" Order="2"/>
+    <b id="233" B="202" E="203"/>
+    <b id="234" B="202" E="204"/>
+    <b id="235" B="204" E="205"/>
+    <b id="236" B="204" E="206" Order="2"/>
+    <b id="237" B="193" E="207"/>
+    <b id="238" B="207" E="208"/>
+    <b id="239" B="207" E="209" Order="2"/>
+    <b id="240" B="206" E="198"/>
+  </fragment>
+  <t id="241" p="1324.06 165.81" CaptionJustification="Center"><s font="4" size="10" face="Bold">Argpirimidina (370/440 nm)</s></t>
+  <t id="242" p="1454.88 120.00" CaptionJustification="Center"><s font="3" size="12" face="Bold">+</s></t>
+  <fragment id="243">
+    <n id="244" p="1479.88 116.40" Element="8"/>
+    <n id="245" p="1492.36 123.60"/>
+    <n id="246" p="1504.83 116.40" Element="8" NumHydrogens="1"/>
+    <b id="257" B="244" E="245" Order="2"/>
+    <b id="258" B="245" E="246"/>
+  </fragment>
+  <t id="259" p="1492.36 141.60" CaptionJustification="Center"><s font="4" size="10" face="Bold">HCOOH</s></t>
+  <step id="119" ReactionType="Normal">
+    <arrow id="67" ArrowheadHead="Full" ArrowheadType="Solid" HeadSize="1000" Head3D="530.60 120.00 0" Tail3D="349.40 120.00 0" Center3D="440.00 120.00 0"/>
+    <objects>
+      <object id="1"/>
+      <object id="43"/>
+      <object id="69"/>
+    </objects>
+  </step>
+  <step id="260" ReactionType="Normal">
+    <arrow id="186" ArrowheadHead="Full" ArrowheadType="Solid" HeadSize="1000" Head3D="1218.23 120.00 0" Tail3D="1014.63 120.00 0" Center3D="1116.43 120.00 0"/>
+    <objects>
+      <object id="120"/>
+      <object id="162"/>
+      <object id="188"/>
+      <object id="243"/>
+    </objects>
+  </step>
+</page>
+</CDXML>

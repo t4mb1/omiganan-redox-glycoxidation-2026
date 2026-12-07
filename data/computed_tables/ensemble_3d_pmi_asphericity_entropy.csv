@@ -1,0 +1,7 @@
+﻿compound_id,SMILES,pmi1,pmi2,pmi3,radius_of_gyration,spherocity_index,asphericity,inertial_shape_factor,is_macrocycle,max_ring_size,rot_entropy_penalty_kcal
+Core_Nativo_WPWWPW,CC(=O)N[C@@H](Cc1c[nH]c2ccccc12)C(=O)N1CCC[C@H]1C(=O)N[C@@H](Cc1c[nH]c2ccccc12)C(=O)N[C@@H](Cc1c[nH]c2ccccc12)C(=O)N1CCC[C@H]1C(=O)N[C@@H](Cc1c[nH]c2ccccc12)C(N)=O,9559.8,38699.64,39632.223,6.635,0.3,0.454,0.0,False,6,11.7
+Core_HOCl_NFK_Kyn,CC(=O)N[C@@H](CC(=O)c1ccccc1NC=O)C(=O)N1CCC[C@H]1C(=O)N[C@@H](CC(=O)c1ccccc1N)C(=O)N[C@@H](CC(=O)c1ccccc1NC=O)C(=O)N1CCC[C@H]1C(=O)N[C@@H](CC(=O)c1ccccc1N)C(N)=O,20994.201,41772.454,53542.587,7.372,0.283,0.241,0.0,False,6,16.9
+Core_Var3_FPWWPF,CC(=O)N[C@@H](Cc1ccccc1)C(=O)N1CCC[C@H]1C(=O)N[C@@H](Cc1c[nH]c2ccccc12)C(=O)N[C@@H](Cc1c[nH]c2ccccc12)C(=O)N1CCC[C@H]1C(=O)N[C@@H](Cc1ccccc1)C(N)=O,12615.079,34939.134,41158.288,6.943,0.263,0.344,0.0,False,6,11.7
+Core_OMG072_4FF_Flp_5FW,CC(=O)N[C@@H](Cc1ccc(F)cc1)C(=O)N1C[C@H](F)C[C@H]1C(=O)N[C@@H](Cc1c[nH]c2ccc(F)cc12)C(=O)N[C@@H](Cc1c[nH]c2ccc(F)cc12)C(=O)N1C[C@H](F)C[C@H]1C(=O)N[C@@H](Cc1ccc(F)cc1)C(N)=O,20502.788,27368.781,40349.692,6.55,0.287,0.157,0.0,False,6,11.7
+Adduct_MGO_Argpyrimidine,CC(=O)N[C@@H](CCCNc1nc(C)c(O)c(C)n1)C(N)=O,886.61,4223.525,4504.641,4.035,0.189,0.526,0.001,False,6,4.55
+Adduct_Glx_GOLD_Dimer,CC(=O)N[C@@H](CCCCn1cc[n+](CCCC[C@H](NC(C)=O)C(N)=O)c1)C(N)=O,1562.044,13951.6,14495.128,6.053,0.139,0.713,0.001,False,5,9.1

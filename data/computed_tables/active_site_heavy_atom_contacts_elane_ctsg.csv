@@ -1,0 +1,109 @@
+﻿Receptor,Ligando,Residuo_Sitio_Activo,Atomo_Receptor_Mas_Cercano,Elemento_Ligando_Mas_Cercano,Distancia_Minima_A,Contacto_Directo_4p5A
+ELANE (PDB 3Q76),Nativo H₃N⁺-L-Ile1,His57 (Tríada),CD2,C,2.99,SI
+ELANE (PDB 3Q76),Nativo H₃N⁺-L-Ile1,Asp102 (Tríada),OD2,C,5.43,NO
+ELANE (PDB 3Q76),Nativo H₃N⁺-L-Ile1,Ser195 (Nucleófilo),OG,N,3.21,SI
+ELANE (PDB 3Q76),Nativo H₃N⁺-L-Ile1,Gly193 (Oxianión),N,C,2.75,SI
+ELANE (PDB 3Q76),Nativo H₃N⁺-L-Ile1,Phe192 (Cierre S1),CD2,N,2.47,SI
+ELANE (PDB 3Q76),Nativo H₃N⁺-L-Ile1,Cys191 (Puente S1),C,C,2.93,SI
+ELANE (PDB 3Q76),Nativo H₃N⁺-L-Ile1,Ser214 (Marco S1),O,C,3.1,SI
+ELANE (PDB 3Q76),Nativo H₃N⁺-L-Ile1,Phe215 (Subsitio S2),CA,O,3.1,SI
+ELANE (PDB 3Q76),Nativo H₃N⁺-L-Ile1,Val216 (Filtro S1),N,O,2.86,SI
+ELANE (PDB 3Q76),Nativo H₃N⁺-L-Ile1,Phe41 (Bolsillo S1'),O,C,2.88,SI
+ELANE (PDB 3Q76),Nativo H₃N⁺-L-Ile1,Cys42 (Puente S1'),SG,C,3.91,SI
+ELANE (PDB 3Q76),Nativo H₃N⁺-L-Ile1,Ile151 (Pared S1'),CG2,C,6.98,NO
+ELANE (PDB 3Q76),+HOCl 50:1 Cl₂N-L-Ile1,His57 (Tríada),NE2,C,3.27,SI
+ELANE (PDB 3Q76),+HOCl 50:1 Cl₂N-L-Ile1,Asp102 (Tríada),OD2,C,7.8,NO
+ELANE (PDB 3Q76),+HOCl 50:1 Cl₂N-L-Ile1,Ser195 (Nucleófilo),OG,C,3.4,SI
+ELANE (PDB 3Q76),+HOCl 50:1 Cl₂N-L-Ile1,Gly193 (Oxianión),N,O,2.02,SI
+ELANE (PDB 3Q76),+HOCl 50:1 Cl₂N-L-Ile1,Phe192 (Cierre S1),C,O,2.28,SI
+ELANE (PDB 3Q76),+HOCl 50:1 Cl₂N-L-Ile1,Cys191 (Puente S1),O,O,5.07,NO
+ELANE (PDB 3Q76),+HOCl 50:1 Cl₂N-L-Ile1,Ser214 (Marco S1),O,C,5.53,NO
+ELANE (PDB 3Q76),+HOCl 50:1 Cl₂N-L-Ile1,Phe215 (Subsitio S2),CA,C,6.98,NO
+ELANE (PDB 3Q76),+HOCl 50:1 Cl₂N-L-Ile1,Val216 (Filtro S1),N,C,7.79,NO
+ELANE (PDB 3Q76),+HOCl 50:1 Cl₂N-L-Ile1,Phe41 (Bolsillo S1'),CD1,CL,2.84,SI
+ELANE (PDB 3Q76),+HOCl 50:1 Cl₂N-L-Ile1,Cys42 (Puente S1'),SG,CL,2.91,SI
+ELANE (PDB 3Q76),+HOCl 50:1 Cl₂N-L-Ile1,Ile151 (Pared S1'),CG2,C,3.29,SI
+ELANE (PDB 3Q76),Variante 3 Me₂NH⁺-L-Ile1,His57 (Tríada),NE2,C,3.27,SI
+ELANE (PDB 3Q76),Variante 3 Me₂NH⁺-L-Ile1,Asp102 (Tríada),OD2,C,7.8,NO
+ELANE (PDB 3Q76),Variante 3 Me₂NH⁺-L-Ile1,Ser195 (Nucleófilo),OG,C,3.33,SI
+ELANE (PDB 3Q76),Variante 3 Me₂NH⁺-L-Ile1,Gly193 (Oxianión),N,O,2.4,SI
+ELANE (PDB 3Q76),Variante 3 Me₂NH⁺-L-Ile1,Phe192 (Cierre S1),C,O,2.82,SI
+ELANE (PDB 3Q76),Variante 3 Me₂NH⁺-L-Ile1,Cys191 (Puente S1),O,O,5.57,NO
+ELANE (PDB 3Q76),Variante 3 Me₂NH⁺-L-Ile1,Ser214 (Marco S1),O,C,5.54,NO
+ELANE (PDB 3Q76),Variante 3 Me₂NH⁺-L-Ile1,Phe215 (Subsitio S2),CA,C,7.0,NO
+ELANE (PDB 3Q76),Variante 3 Me₂NH⁺-L-Ile1,Val216 (Filtro S1),N,C,7.82,NO
+ELANE (PDB 3Q76),Variante 3 Me₂NH⁺-L-Ile1,Phe41 (Bolsillo S1'),CD1,C,3.2,SI
+ELANE (PDB 3Q76),Variante 3 Me₂NH⁺-L-Ile1,Cys42 (Puente S1'),SG,C,3.28,SI
+ELANE (PDB 3Q76),Variante 3 Me₂NH⁺-L-Ile1,Ile151 (Pared S1'),CG2,C,3.86,SI
+ELANE (PDB 3Q76),OMG_072 Me₂NH⁺-D-Ile1,His57 (Tríada),NE2,O,2.86,SI
+ELANE (PDB 3Q76),OMG_072 Me₂NH⁺-D-Ile1,Asp102 (Tríada),OD2,N,7.34,NO
+ELANE (PDB 3Q76),OMG_072 Me₂NH⁺-D-Ile1,Ser195 (Nucleófilo),OG,C,2.35,SI
+ELANE (PDB 3Q76),OMG_072 Me₂NH⁺-D-Ile1,Gly193 (Oxianión),N,O,3.32,SI
+ELANE (PDB 3Q76),OMG_072 Me₂NH⁺-D-Ile1,Phe192 (Cierre S1),CB,O,3.33,SI
+ELANE (PDB 3Q76),OMG_072 Me₂NH⁺-D-Ile1,Cys191 (Puente S1),O,C,4.28,SI
+ELANE (PDB 3Q76),OMG_072 Me₂NH⁺-D-Ile1,Ser214 (Marco S1),O,C,4.04,SI
+ELANE (PDB 3Q76),OMG_072 Me₂NH⁺-D-Ile1,Phe215 (Subsitio S2),CA,C,4.28,SI
+ELANE (PDB 3Q76),OMG_072 Me₂NH⁺-D-Ile1,Val216 (Filtro S1),N,C,4.68,NO
+ELANE (PDB 3Q76),OMG_072 Me₂NH⁺-D-Ile1,Phe41 (Bolsillo S1'),O,N,2.81,SI
+ELANE (PDB 3Q76),OMG_072 Me₂NH⁺-D-Ile1,Cys42 (Puente S1'),SG,C,3.34,SI
+ELANE (PDB 3Q76),OMG_072 Me₂NH⁺-D-Ile1,Ile151 (Pared S1'),CG2,C,4.29,SI
+CTSG (PDB 1CGH),Nativo Trp9–Arg10,His57 (Tríada),CD2,C,2.87,SI
+CTSG (PDB 1CGH),Nativo Trp9–Arg10,Asp102 (Tríada),OD2,C,5.24,NO
+CTSG (PDB 1CGH),Nativo Trp9–Arg10,Ser195 (Nucleófilo),OG,O,2.97,SI
+CTSG (PDB 1CGH),Nativo Trp9–Arg10,Gly193 (Oxianión),N,O,2.97,SI
+CTSG (PDB 1CGH),Nativo Trp9–Arg10,Glu226 (Fondo S1),OE1,N,3.17,SI
+CTSG (PDB 1CGH),Nativo Trp9–Arg10,Phe191 (Pared S1),C,C,3.36,SI
+CTSG (PDB 1CGH),Nativo Trp9–Arg10,Lys192 (Borde S1/S1'),CA,C,3.04,SI
+CTSG (PDB 1CGH),Nativo Trp9–Arg10,Ser214 (Puente H P1),O,C,3.33,SI
+CTSG (PDB 1CGH),Nativo Trp9–Arg10,Tyr215 (Aromático S1),CB,O,3.19,SI
+CTSG (PDB 1CGH),Nativo Trp9–Arg10,Gly216 (Canal β S1),C,N,2.41,SI
+CTSG (PDB 1CGH),Nativo Trp9–Arg10,Lys217 (Entrada S2/S3),N,N,2.21,SI
+CTSG (PDB 1CGH),Nativo Trp9–Arg10,Arg41 (Bolsillo S1'),NH1,C,3.86,SI
+CTSG (PDB 1CGH),+HOCl 10:1 NFK9–Arg10,His57 (Tríada),NE2,O,2.65,SI
+CTSG (PDB 1CGH),+HOCl 10:1 NFK9–Arg10,Asp102 (Tríada),OD2,C,5.01,NO
+CTSG (PDB 1CGH),+HOCl 10:1 NFK9–Arg10,Ser195 (Nucleófilo),OG,C,2.88,SI
+CTSG (PDB 1CGH),+HOCl 10:1 NFK9–Arg10,Gly193 (Oxianión),N,O,2.7,SI
+CTSG (PDB 1CGH),+HOCl 10:1 NFK9–Arg10,Glu226 (Fondo S1),OE1,N,3.47,SI
+CTSG (PDB 1CGH),+HOCl 10:1 NFK9–Arg10,Phe191 (Pared S1),CD1,N,3.57,SI
+CTSG (PDB 1CGH),+HOCl 10:1 NFK9–Arg10,Lys192 (Borde S1/S1'),CA,C,3.21,SI
+CTSG (PDB 1CGH),+HOCl 10:1 NFK9–Arg10,Ser214 (Puente H P1),O,C,3.25,SI
+CTSG (PDB 1CGH),+HOCl 10:1 NFK9–Arg10,Tyr215 (Aromático S1),CB,O,2.91,SI
+CTSG (PDB 1CGH),+HOCl 10:1 NFK9–Arg10,Gly216 (Canal β S1),O,O,2.64,SI
+CTSG (PDB 1CGH),+HOCl 10:1 NFK9–Arg10,Lys217 (Entrada S2/S3),O,N,2.08,SI
+CTSG (PDB 1CGH),+HOCl 10:1 NFK9–Arg10,Arg41 (Bolsillo S1'),O,C,4.56,NO
+CTSG (PDB 1CGH),Variante 3 Phe9–Lys10,His57 (Tríada),CD2,C,4.12,SI
+CTSG (PDB 1CGH),Variante 3 Phe9–Lys10,Asp102 (Tríada),OD2,C,5.99,NO
+CTSG (PDB 1CGH),Variante 3 Phe9–Lys10,Ser195 (Nucleófilo),OG,O,2.53,SI
+CTSG (PDB 1CGH),Variante 3 Phe9–Lys10,Gly193 (Oxianión),N,O,3.27,SI
+CTSG (PDB 1CGH),Variante 3 Phe9–Lys10,Glu226 (Fondo S1),OE1,C,3.47,SI
+CTSG (PDB 1CGH),Variante 3 Phe9–Lys10,Phe191 (Pared S1),O,O,2.95,SI
+CTSG (PDB 1CGH),Variante 3 Phe9–Lys10,Lys192 (Borde S1/S1'),CA,O,3.52,SI
+CTSG (PDB 1CGH),Variante 3 Phe9–Lys10,Ser214 (Puente H P1),O,C,3.32,SI
+CTSG (PDB 1CGH),Variante 3 Phe9–Lys10,Tyr215 (Aromático S1),C,O,3.01,SI
+CTSG (PDB 1CGH),Variante 3 Phe9–Lys10,Gly216 (Canal β S1),O,O,2.02,SI
+CTSG (PDB 1CGH),Variante 3 Phe9–Lys10,Lys217 (Entrada S2/S3),N,N,2.86,SI
+CTSG (PDB 1CGH),Variante 3 Phe9–Lys10,Arg41 (Bolsillo S1'),NH1,C,4.35,SI
+CTSG (PDB 1CGH),OMG_072 Phe(4F)9–Dab10,His57 (Tríada),NE2,C,4.66,NO
+CTSG (PDB 1CGH),OMG_072 Phe(4F)9–Dab10,Asp102 (Tríada),OD2,C,7.38,NO
+CTSG (PDB 1CGH),OMG_072 Phe(4F)9–Dab10,Ser195 (Nucleófilo),OG,O,3.44,SI
+CTSG (PDB 1CGH),OMG_072 Phe(4F)9–Dab10,Gly193 (Oxianión),N,O,2.43,SI
+CTSG (PDB 1CGH),OMG_072 Phe(4F)9–Dab10,Glu226 (Fondo S1),CB,F,3.27,SI
+CTSG (PDB 1CGH),OMG_072 Phe(4F)9–Dab10,Phe191 (Pared S1),O,C,2.94,SI
+CTSG (PDB 1CGH),OMG_072 Phe(4F)9–Dab10,Lys192 (Borde S1/S1'),CA,C,2.97,SI
+CTSG (PDB 1CGH),OMG_072 Phe(4F)9–Dab10,Ser214 (Puente H P1),O,C,3.9,SI
+CTSG (PDB 1CGH),OMG_072 Phe(4F)9–Dab10,Tyr215 (Aromático S1),C,C,2.77,SI
+CTSG (PDB 1CGH),OMG_072 Phe(4F)9–Dab10,Gly216 (Canal β S1),CA,F,2.29,SI
+CTSG (PDB 1CGH),OMG_072 Phe(4F)9–Dab10,Lys217 (Entrada S2/S3),N,F,3.37,SI
+CTSG (PDB 1CGH),OMG_072 Phe(4F)9–Dab10,Arg41 (Bolsillo S1'),O,N,2.98,SI
+CTSG (PDB 1CGH),OMG_072 Señuelo Trp(5F)7–Flp8,His57 (Tríada),CE1,C,2.38,SI
+CTSG (PDB 1CGH),OMG_072 Señuelo Trp(5F)7–Flp8,Asp102 (Tríada),OD2,C,4.6,NO
+CTSG (PDB 1CGH),OMG_072 Señuelo Trp(5F)7–Flp8,Ser195 (Nucleófilo),OG,N,2.97,SI
+CTSG (PDB 1CGH),OMG_072 Señuelo Trp(5F)7–Flp8,Gly193 (Oxianión),N,C,4.11,SI
+CTSG (PDB 1CGH),OMG_072 Señuelo Trp(5F)7–Flp8,Glu226 (Fondo S1),OE1,C,3.82,SI
+CTSG (PDB 1CGH),OMG_072 Señuelo Trp(5F)7–Flp8,Phe191 (Pared S1),O,C,3.73,SI
+CTSG (PDB 1CGH),OMG_072 Señuelo Trp(5F)7–Flp8,Lys192 (Borde S1/S1'),NZ,C,2.91,SI
+CTSG (PDB 1CGH),OMG_072 Señuelo Trp(5F)7–Flp8,Ser214 (Puente H P1),O,C,2.14,SI
+CTSG (PDB 1CGH),OMG_072 Señuelo Trp(5F)7–Flp8,Tyr215 (Aromático S1),C,C,3.34,SI
+CTSG (PDB 1CGH),OMG_072 Señuelo Trp(5F)7–Flp8,Gly216 (Canal β S1),N,C,3.2,SI
+CTSG (PDB 1CGH),OMG_072 Señuelo Trp(5F)7–Flp8,Lys217 (Entrada S2/S3),O,C,4.05,SI
+CTSG (PDB 1CGH),OMG_072 Señuelo Trp(5F)7–Flp8,Arg41 (Bolsillo S1'),NH1,C,2.59,SI
