@@ -1,15 +1,17 @@
 """
 Stage 05: 3D Structural Biophysics — Protease Active-Site Contact Auditing
-(ELANE PDB 3Q76 & CTSG PDB 1CGH), AutoDock Vina Strain Energy Decomposition,
-and OpenMM 310.15 K Langevin Molecular Dynamics Trajectory Analysis.
+(ELANE PDB 3Q76 & CTSG PDB 1CGH), Decoupled AutoDock Vina / MMFF94s Strain
+Analysis, and Nanosecond-Scale OpenMM 310.15 K Implicit-Solvent (OBC2) MD.
 
-Directly reads the 3D PDB receptors, docked SDF poses, and multi-frame OpenMM PDB
-trajectories stored under structures/ to recompute:
+Directly reads the 3D PDB receptors, docked SDF poses of isolated P1-P1' motifs,
+and multi-frame nanosecond OpenMM PDB trajectories (Amber14 / OBC2) stored under structures/ to recompute:
   1. Heavy-atom interatomic minimum distances (<= 3.50 A and <= 4.50 A) between
-     every docked peptide motif and catalytic/S1 residues in ELANE and CTSG.
-  2. Effective docking affinity dG_eff = dG_dock + dE_strain.
+     every docked motif and catalytic/S1 residues in ELANE and CTSG.
+  2. Independent empirical Vina docking scores (dG_dock) and relative MMFF94s
+     conformational strain indices (dE_strain) without invalid linear summation.
   3. Trajectory C-alpha RMSD, per-residue RMSF, radius of gyration (Rg), and
-     Pos 6-7 diad distance across the four simulated peptide states at 310.15 K.
+     Pos 6-7 diad distance across all 5 simulated peptide states (including the
+     unrestrained k = 0 OMG_072 control vs. preorganized PPII model).
 """
 
 from pathlib import Path
@@ -112,8 +114,9 @@ def audit_protease_docking_contacts() -> dict:
 
     df_s14 = pd.read_csv(DATA_COMP / "autodock_vina_protease_docking_and_strain.csv")
     df_s14b = pd.read_csv(DATA_COMP / "active_site_heavy_atom_contacts_elane_ctsg.csv")
-    # Confirm zero hardcoded local paths remain in df_s14
+    # Confirm zero hardcoded local paths and zero dG_eff linear sum remain in df_s14
     assert all(not str(p).startswith(("c:", "C:")) for p in df_s14["docked_sdf"])
+    assert "dG_eff_kcal_mol" not in df_s14.columns, "dG_eff_kcal_mol should be decoupled"
 
     return {
         "ELANE_HOCl50_Gly193_contact_A": round(d_gly193, 2),
@@ -129,6 +132,7 @@ def audit_openmm_trajectories() -> dict:
         "Omiganan_Nativo": STRUCT_MD / "Omiganan_Native_traj_310K.pdb",
         "Omiganan_Oxidado_HOCl": STRUCT_MD / "Omiganan_Oxidized_HOCl_traj_310K.pdb",
         "Variante3_Tesis": STRUCT_MD / "Variant3_traj_310K.pdb",
+        "OMG072_Control_Libre": STRUCT_MD / "OMG_072_Unrestrained_traj_310K.pdb",
         "OMG072_Vanguard_PPII": STRUCT_MD / "OMG_072_PPII_traj_310K.pdb",
     }
     md_summary = {}
@@ -149,22 +153,19 @@ def audit_openmm_trajectories() -> dict:
             "Pos6_7_dist_mean_A": round(float(np.mean(p67)), 3),
         }
 
-    # Verify published Rg compaction (-23.3% native -> oxidized) and hinge rigidity (-36.5% native -> OMG072)
-    rg_nat = md_summary["Omiganan_Nativo"]["Rg_mean_A"]
-    rg_ox = md_summary["Omiganan_Oxidado_HOCl"]["Rg_mean_A"]
-    hinge_nat = md_summary["Omiganan_Nativo"]["RMSF_Pro5_Pro8_mean_A"]
-    hinge_072 = md_summary["OMG072_Vanguard_PPII"]["RMSF_Pro5_Pro8_mean_A"]
-    rg_drop_pct = (rg_ox - rg_nat) / rg_nat * 100.0
-    hinge_drop_pct = (hinge_072 - hinge_nat) / hinge_nat * 100.0
-
-    # Cross-check Amber14 mass-weighted summary table (tabla_07 / openmm_langevin_md_310K_summary.csv)
+    # Cross-check openmm_langevin_md_310K_summary.csv (nanosecond OBC2 summary)
     df_md_ref = pd.read_csv(DATA_COMP / "openmm_langevin_md_310K_summary.csv").set_index("Sistema_MD_310K")
     rg_ref_pct = (
         (df_md_ref.loc["Omiganan_Oxidado_HOCl", "Radio_Giro_Rg_Medio_A"] - df_md_ref.loc["Omiganan_Nativo", "Radio_Giro_Rg_Medio_A"])
         / df_md_ref.loc["Omiganan_Nativo", "Radio_Giro_Rg_Medio_A"]
         * 100.0
     )
-    hinge_ref_pct = (
+    hinge_free_pct = (
+        (df_md_ref.loc["OMG072_Control_Libre", "RMSF_Bisagras_Pro5_Pro8_A"] - df_md_ref.loc["Omiganan_Nativo", "RMSF_Bisagras_Pro5_Pro8_A"])
+        / df_md_ref.loc["Omiganan_Nativo", "RMSF_Bisagras_Pro5_Pro8_A"]
+        * 100.0
+    )
+    hinge_ppii_pct = (
         (df_md_ref.loc["OMG072_Vanguard_PPII", "RMSF_Bisagras_Pro5_Pro8_A"] - df_md_ref.loc["Omiganan_Nativo", "RMSF_Bisagras_Pro5_Pro8_A"])
         / df_md_ref.loc["Omiganan_Nativo", "RMSF_Bisagras_Pro5_Pro8_A"]
         * 100.0
@@ -172,25 +173,24 @@ def audit_openmm_trajectories() -> dict:
 
     return {
         "systems": md_summary,
-        "oxidized_Rg_unweighted_pct": round(rg_drop_pct, 1),
-        "OMG072_hinge_RMSF_ca_pct": round(hinge_drop_pct, 1),
+        "duration_ns": float(df_md_ref["Duracion_ns"].iloc[0]),
         "oxidized_Rg_amber14_pct": round(float(rg_ref_pct), 1),
-        "OMG072_hinge_RMSF_amber14_pct": round(float(hinge_ref_pct), 1),
+        "OMG072_free_hinge_RMSF_pct": round(float(hinge_free_pct), 1),
+        "OMG072_ppii_hinge_RMSF_pct": round(float(hinge_ppii_pct), 1),
     }
 
 
 def main() -> dict:
     dock = audit_protease_docking_contacts()
     md = audit_openmm_trajectories()
-    print("=== Stage 05: 3D Protease Contacts & OpenMM 310.15 K MD ===")
-    print(f"  ELANE (3Q76) Cl2N-Ile1 -> Gly193 oxyanion distance = {dock['ELANE_HOCl50_Gly193_contact_A']} A")
+    print(f"=== Stage 05: 3D Protease Contacts & {md['duration_ns']:.1f} ns OpenMM 310.15 K Implicit-Solvent (OBC2) MD ===")
+    print(f"  ELANE (3Q76) Cl2N-Ile1 -> Gly193 oxyanion distance = {dock['ELANE_HOCl50_Gly193_contact_A']} A (decoupled Vina + MMFF94s strain)")
     print(f"  CTSG (1CGH) OMG_072 decoy -> Ser195 distance = {dock['CTSG_OMG072_decoy_Ser195_contact_A']} A")
     print(f"  Audited contact matrix: {dock['n_close_contacts_3p5A']} close contacts (<= 3.50 A) out of {dock['n_active_site_pairs_4p5A']} pairs")
     print(
-        f"  OpenMM 310.15 K MD: Oxidized Rg delta = {md['oxidized_Rg_amber14_pct']}% (Amber14 mass-weighted) "
-        f"[geometric heavy-atom={md['oxidized_Rg_unweighted_pct']}%]; "
-        f"OMG_072 hinge RMSF delta = {md['OMG072_hinge_RMSF_amber14_pct']}% (Amber14) "
-        f"[CA-RMSF={md['OMG072_hinge_RMSF_ca_pct']}%]"
+        f"  OpenMM 310.15 K MD ({md['duration_ns']:.1f} ns OBC2): Oxidized Rg delta = {md['oxidized_Rg_amber14_pct']}%; "
+        f"OMG_072 Free Control (k=0) hinge RMSF delta = {md['OMG072_free_hinge_RMSF_pct']}%, "
+        f"PPII-preorganized model = {md['OMG072_ppii_hinge_RMSF_pct']}%"
     )
     return {"docking": dock, "md": md}
 

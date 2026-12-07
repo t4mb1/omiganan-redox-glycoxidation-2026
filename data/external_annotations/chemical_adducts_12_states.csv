@@ -1,0 +1,13 @@
+﻿compound_id,SMILES,Label
+A01_L_Trp,CC(=O)N[C@@H](Cc1c[nH]c2ccccc12)C(N)=O,"Ac-Trp-NH2 (Indol nativo, 345 nm)"
+A02_3Cl_Indolenine,CC(=O)N[C@@H](C[C@]1(Cl)C=Nc2ccccc21)C(N)=O,(3R)-3-Cloroindolenina (HOCl <1 s)
+A03_2OxindolylAla,CC(=O)N[C@@H](CC1C(=O)Nc2ccccc21)C(N)=O,"2-Oxindolilalanina (Oscuro, 0 min)"
+A04_NFK,CC(=O)N[C@@H](CC(=O)c1ccccc1NC=O)C(N)=O,"N-Formilquinurenina (NFK, 435 nm)"
+A05_Kyn,CC(=O)N[C@@H](CC(=O)c1ccccc1N)C(N)=O,"L-Quinurenina (Kyn, 450 nm)"
+A06_Di_Trp,N[C@@H](Cc1c(-c2c(C[C@H](N)C(=O)O)c3ccccc3[nH]2)[nH]c2ccccc12)C(=O)O,Di-Triptofano C2-C2' (Puente radicalario)
+A07_Lys_NCl2,CC(=O)N[C@@H](CCCCN(Cl)Cl)C(N)=O,"N,N-Diclorolisina (HOCl 50:1, Q->0)"
+A08_Allysine,CC(=O)N[C@@H](CCCC=O)C(N)=O,Semialdehido α-aminoadipico (Alisina)
+A09_MG_H1,CC(=O)N[C@@H](CCCNC1=N[C@@H](C)C(=O)N1)C(N)=O,"Hidroimidazolona MG-H1 (1xMGO, no fluor)"
+A10_Argpyrimidine,CC(=O)N[C@@H](CCCNc1nc(C)c(O)c(C)n1)C(N)=O,"Argpirimidina (2xMGO - HCOOH, FRET)"
+A11_GODIC,C1C(=NCCCC[C@@H](C(=O)O)N)NC(=N1)NCCC[C@@H](C(=O)O)N,GODIC (Puente Arg-Glioxal-Lys)
+A12_GOLD,c1c[n+](CCCC[C@@H](C(=O)O)N)cn1CCCC[C@@H](C(=O)O)N,GOLD+ (Dimero 2xLys + 2xGlioxal - HCOOH)

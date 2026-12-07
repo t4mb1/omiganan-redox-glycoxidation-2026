@@ -1,11 +1,11 @@
 """
-Stage 04: Quantitative Structure-Activity Relationship (QSAR) Benchmark,
-Bemis-Murcko Scaffold Extrapolation, Matched Molecular Pair Analysis (MMPA),
-and Structure-Activity Landscape Index (SALI) Activity Cliffs.
+Stage 04: Surrogate QSAR Sensitivity Benchmark, Bemis-Murcko Scaffold
+Extrapolation, Matched Molecular Pair Analysis (MMPA), and SALI Discontinuities
+over the Theoretical Combinatorial Biophysical Design Space (N = 72).
 
-Runs deterministic benchmark & MMPA/SALI verification directly from the curated
-72-dodecapeptide library, and runs live scikit-learn + RDKit nested 5-fold CV
-and Bemis-Murcko holdout splits when both packages are installed.
+Note: Because all 72-variant targets are theoretical in silico biophysical estimates,
+RidgeCV / ElasticNetCV function as surrogate sensitivity models verifying descriptor
+additivity and rank transferability rather than wet-lab biological activity predictors.
 """
 
 from pathlib import Path
@@ -101,14 +101,14 @@ def verify_mmpa_and_sali() -> dict:
 def main() -> dict:
     qsar = verify_qsar_benchmarks()
     mmpa = verify_mmpa_and_sali()
-    print("=== Stage 04: QSAR Benchmark, MMPA & SALI Activity Cliffs ===")
-    print(f"  Best Nested 5-Fold QSAR: {qsar['best_nested_model']} -> R2 = {qsar['best_nested_R2']}, RMSE = {qsar['best_nested_RMSE']}")
-    print(f"  Bemis-Murcko Scaffold Extrapolation (48 train / 24 hex-F holdout): r = {qsar['best_scaffold_extrapolation_r']}, rho = {qsar['best_scaffold_extrapolation_rho']}")
+    print("=== Stage 04: Surrogate QSAR Sensitivity Model, MMPA & SALI (Theoretical Space) ===")
+    print(f"  Best Nested 5-Fold Surrogate: {qsar['best_nested_model']} -> R2 = {qsar['best_nested_R2']}, RMSE = {qsar['best_nested_RMSE']}")
+    print(f"  Bemis-Murcko Scaffold Rank Transferability (48 train / 24 hex-F holdout): r = {qsar['best_scaffold_extrapolation_r']}, rho = {qsar['best_scaffold_extrapolation_rho']}")
     if qsar["live_sklearn_cv"]:
-        print(f"  Live scikit-learn RidgeCV check: {qsar['live_sklearn_cv']}")
-    print(f"  MMPA pairs: {mmpa['n_mmpa_pairs']} across {mmpa['n_transformations']} single-factor transforms; "
+        print(f"  Live scikit-learn RidgeCV surrogate check: {qsar['live_sklearn_cv']}")
+    print(f"  MMPA pairs (theoretical surface): {mmpa['n_mmpa_pairs']} across {mmpa['n_transformations']} single-factor transforms; "
           f"top = {mmpa['top_transformation']} (+{mmpa['top_transformation_mean_delta']})")
-    print(f"  Top SALI cliff: {mmpa['top_sali_pair']} (SALI = {mmpa['top_sali_score']})")
+    print(f"  Top SALI discontinuity: {mmpa['top_sali_pair']} (SALI = {mmpa['top_sali_score']})")
     return {"qsar": qsar, "mmpa": mmpa}
 
 
