@@ -31,7 +31,7 @@ plt.rcParams.update({
 def plot_rp_hplc() -> Path:
     df = pd.read_csv(REPO_ROOT / "data" / "experimental" / "rp_hplc_chromatogram_ch9_ch10.csv")
     fig, ax = plt.subplots(figsize=(7.5, 4.0))
-    ax.plot(df["retention_time_min"], df["CH9_intensity"] / 1e6, lw=1.2, color="#1D4ED8", label="CH9 (214/220 nm)")
+    ax.plot(df["retention_time_min"], df["CH9_intensity"] / 1e6, lw=1.2, color="#1D4ED8", label="CH9 (240 nm)")
     ax.plot(df["retention_time_min"], df["CH10_intensity"] / 1e6, lw=1.1, color="#DC2626", label="CH10 (280 nm)")
     ax.set_xlabel("Retention time (min)")
     ax.set_ylabel("Intensity (x 10^6 uAU)")
