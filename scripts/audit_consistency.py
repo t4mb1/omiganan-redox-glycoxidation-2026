@@ -28,7 +28,7 @@ except ImportError:
     HAS_DOCX = False
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_MANUSCRIPT = REPO_ROOT.parent / "escrito_v2.0_blindado.docx"
+DEFAULT_MANUSCRIPT = REPO_ROOT.parent / "escrito_v2.1_final.docx"
 
 
 def fmt_es(v: float, dec: int = 2) -> str:
@@ -38,7 +38,10 @@ def fmt_es(v: float, dec: int = 2) -> str:
 def check_text_cleanliness(manuscript_path: Path | None) -> list[str]:
     errors = []
     forbidden_chem = ["alicina", "Alicina", "HOCI", "NaOCI", "CIO-", "CIO⁻", "CIO¯", "CI2N", "CI₂N"]
-    forbidden_method = ["ΔG_eff", "dG_eff", "ΔGeff", "Molecular Explícita"]
+    forbidden_method = [
+        "ΔG_eff", "dG_eff", "ΔGeff", "Molecular Explícita",
+        "acantilados de actividad", "Acantilados de Actividad", "240 nm (enlace peptídico)",
+    ]
     forbidden_paths = ["C:\\Users", "c:\\Users", "t4mbu", "s34ta", ".gemini"]
 
     text_exts = {".py", ".md", ".csv", ".txt", ".yml", ".yaml", ".cff"}
@@ -84,10 +87,14 @@ def check_text_cleanliness(manuscript_path: Path | None) -> list[str]:
 
         required_phrases = [
             "240 nm",
+            "hombro de absorción peptídica/aromática",
             "280 nm",
             "alisina",
             "modelo sustituto",
             "solvente implícito",
+            "acantilados de diseño",
+            "acercamiento estérico",
+            "I-L-K-F-P-W-W-P-F-K-K-R",
             "5,0 ns",
             "OMG_072",
             "OMG_045",
@@ -178,8 +185,8 @@ def main() -> None:
             print("  [FAIL]", e)
         raise SystemExit(1)
     print("  [PASS] 26-sample DLS integrity, 72-variant catalog, decoupled Vina/strain, >=5.0 ns OBC2 MD + k=0 control.")
-    print("  [PASS] 0 chemical errata (alicina/HOCI/CIO/CI2N/dG_eff), 0 hardcoded paths.")
-    print("  [PASS] 100% numeric & terminological match across CSVs, README.md, and escrito_v2.0_blindado.docx.")
+    print("  [PASS] 0 chemical/methodological errata (alicina/HOCI/dG_eff/activity cliffs), 0 hardcoded paths.")
+    print(f"  [PASS] 100% numeric & terminological match across CSVs, README.md, and {ms_path.name if (ms_path and ms_path.exists()) else 'repo'}.")
 
 
 if __name__ == "__main__":

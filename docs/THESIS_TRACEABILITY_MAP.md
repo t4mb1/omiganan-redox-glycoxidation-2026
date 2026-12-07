@@ -1,6 +1,6 @@
 # Thesis Traceability Map (Spanish Thesis <-> English Repository)
 
-This guide maps every chapter, table, and figure of the hardened integrated thesis (`escrito_v2.0_blindado.docx`, 78 pages) to its exact reproducible dataset, 3D structure, figure asset, and Python module in this repository.
+This guide maps every chapter, table, and figure of the hardened integrated thesis (`escrito_v2.1_final.docx`, 78 pages) to its exact reproducible dataset, 3D structure, figure asset, and Python module in this repository.
 
 ---
 

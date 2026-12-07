@@ -18,9 +18,10 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch
 
-from rdkit import Chem
-from rdkit.Chem import AllChem, rdMolDescriptors
+from rdkit import Chem, DataStructs
+from rdkit.Chem import AllChem, rdMolDescriptors, rdFingerprintGenerator
 from rdkit.Chem.Draw import rdMolDraw2D, SimilarityMaps
+from scipy import stats
 from sklearn.model_selection import KFold
 from sklearn.preprocessing import StandardScaler
 from sklearn.linear_model import RidgeCV
@@ -729,9 +730,253 @@ def build_figure_s13() -> Path:
     return out
 
 
+def build_figure_04() -> Path:
+    df_tnb = pd.read_csv(DATA_EXP / "tnb_chloramine_96well_raw_a412.csv")
+    a412_blank = 0.5898333333333333
+    buf_bg = float(df_tnb.iloc[:3][["Buf_1", "Buf_2"]].values.mean())
+    eps412 = 14150.0
+    df_factor = 21.0
+
+    def _conc(col: str, l_cm: float = 0.6) -> tuple[float, float, float, float]:
+        vals_a = df_tnb[col].values[:3].astype(float)
+        c_arr = np.maximum(0.0, (a412_blank - vals_a) * (df_factor * 1e6) / (2.0 * eps412 * l_cm))
+        return float(vals_a.mean()), float(vals_a.std(ddof=1)), float(c_arr.mean()), float(c_arr.std(ddof=1))
+
+    ratios = ["0:1", "1:1", "1:10", "1:20", "1:50"]
+    xlabels_a = ["0:1\n(0 μM)", "1:1\n(100 μM)", "1:10\n(1 mM)", "1:20\n(2 mM)", "1:50\n(5 mM)"]
+    lys_a_m, lys_a_sd, lys_c_m, lys_c_sd = zip(*[_conc(f"Lys_{r}") for r in ratios])
+    omi_a_m, omi_a_sd, omi_c_m, omi_c_sd = zip(*[_conc(f"Omi_{r}") for r in ratios])
+
+    fig, axes = plt.subplots(1, 3, figsize=(15.89, 5.113), layout="constrained")
+
+    # Panel A: A412 depletion
+    ax = axes[0]
+    x = np.arange(len(ratios))
+    ax.axhline(a412_blank, color="#166534", ls="--", lw=1.4, label=f"Blanco TNB oficial ({fmt_es(a412_blank, 3)} UA)")
+    ax.axhline(buf_bg, color="#334155", ls=":", lw=1.2, label=f"Fondo óptico tampón ({fmt_es(buf_bg, 3)} UA)")
+    ax.errorbar(x, lys_a_m, yerr=lys_a_sd, fmt="s-", color="#2563EB", lw=2.0, ms=6.5, capsize=3.5, label="L-Lisina (100 μM, control positivo)")
+    ax.errorbar(x, omi_a_m, yerr=omi_a_sd, fmt="o-", color="#DC2626", lw=2.0, ms=6.5, capsize=3.5, label="Omiganán (100 μM)")
+    ax.set_xticks(x)
+    ax.set_xticklabels(xlabels_a, fontsize=8.5)
+    ax.set_xlabel("Relación molar Sustrato : HOCl ([HOCl] inicial)", fontweight="bold")
+    ax.set_ylabel("Absorbancia remanente A₄₁₂ (UA, media ± DE)", fontweight="bold")
+    ax.set_ylim(0.0, 0.75)
+    ax.set_title("A) Depleción de TNB Reducido a 412 nm", fontweight="bold")
+    ax.spines["top"].set_visible(False)
+    ax.spines["right"].set_visible(False)
+    ax.grid(alpha=0.25, ls="--")
+    ax.legend(loc="lower left", fontsize=7.6, frameon=True, facecolor="white")
+
+    # Panel B: Apparent chloramine accumulation (** above p = 0,0032!)
+    ax = axes[1]
+    w = 0.36
+    ax.axvspan(1.5, 3.5, color="#FEF9C3", alpha=0.85, zorder=0, label="Ventana sumidero indólico (1:10–1:20)")
+    ax.bar(x - w / 2, lys_c_m, yerr=lys_c_sd, width=w, color="#3B82F6", edgecolor="#0F172A", lw=0.7, capsize=3.0, label="L-Lisina (100 μM)")
+    ax.bar(x + w / 2, omi_c_m, yerr=omi_c_sd, width=w, color="#EF4444", edgecolor="#0F172A", lw=0.7, capsize=3.0, label="Omiganán (100 μM)")
+    ax.text(2.0, lys_c_m[2] + lys_c_sd[2] + 22.0, "**\np = 0,0032", ha="center", va="bottom", fontsize=8.3, fontweight="bold", color="#1E40AF")
+    ax.text(3.0, lys_c_m[3] + lys_c_sd[3] + 22.0, "****\np = 2,4×10⁻⁶", ha="center", va="bottom", fontsize=8.3, fontweight="bold", color="#1E40AF")
+    ax.text(4.0 + w / 2, omi_c_m[4] + omi_c_sd[4] + 18.0, "**\nSalto 1:50", ha="center", va="bottom", fontsize=8.3, fontweight="bold", color="#991B1B")
+    ax.set_xticks(x)
+    ax.set_xticklabels(ratios, fontsize=8.8)
+    ax.set_xlabel("Relación molar Sustrato : HOCl", fontweight="bold")
+    ax.set_ylabel("[Equivalentes de Cloramina] aparentes (μM)", fontweight="bold")
+    ax.set_ylim(0.0, 740.0)
+    ax.set_title("B) Acumulación de Cloraminas Reactivas", fontweight="bold")
+    ax.spines["top"].set_visible(False)
+    ax.spines["right"].set_visible(False)
+    ax.grid(alpha=0.25, ls="--")
+    ax.legend(loc="upper left", fontsize=7.6, frameon=True, facecolor="white")
+
+    # Panel C: Beer-Lambert optical path sensitivity
+    ax = axes[2]
+    conds = [("Lys_1:10", "Lys 1:10"), ("Lys_1:20", "Lys 1:20"), ("Lys_1:50", "Lys 1:50"), ("Omi_1:50", "Omi 1:50")]
+    xc = np.arange(len(conds))
+    wc = 0.25
+    c_05 = [_conc(k, 0.5)[2] for k, _ in conds]
+    c_06 = [_conc(k, 0.6)[2] for k, _ in conds]
+    c_10 = [_conc(k, 1.0)[2] for k, _ in conds]
+    ax.bar(xc - wc, c_05, width=wc, color="#CBD5E1", edgecolor="#0F172A", lw=0.7, label="l = 0,5 cm (+20 %)")
+    ax.bar(xc,      c_06, width=wc, color="#2563EB", edgecolor="#0F172A", lw=0.7, label="l = 0,6 cm (Estándar 210 μL)")
+    ax.bar(xc + wc, c_10, width=wc, color="#1E3A8A", edgecolor="#0F172A", lw=0.7, label="l = 1,0 cm (−40 %)")
+    ax.set_xticks(xc)
+    ax.set_xticklabels([lbl for _, lbl in conds], fontsize=8.6)
+    ax.set_xlabel("Condiciones con consumo positivo de TNB", fontweight="bold")
+    ax.set_ylabel("[Cloramina eq.] calculada (μM)", fontweight="bold")
+    ax.set_ylim(0.0, 810.0)
+    ax.set_title("C) Sensibilidad Geométrica al Paso Óptico (Beer-Lambert)", fontweight="bold")
+    ax.spines["top"].set_visible(False)
+    ax.spines["right"].set_visible(False)
+    ax.grid(alpha=0.25, ls="--")
+    ax.legend(loc="upper left", fontsize=7.6, frameon=True, facecolor="white")
+
+    fig.suptitle(
+        "Cuantificación Espectrofotométrica de Cloraminas Reactivas (Ensayo TNB, 412 nm): Divergencia entre L-Lisina y el Sumidero Indólico del Omiganán",
+        fontsize=11.6,
+        fontweight="bold",
+        color="#0F172A",
+    )
+    out = FIG_MAIN / "Figure_04_TNB_Chloramine_Quantification_Indole_Sink.png"
+    fig.savefig(out, dpi=300, bbox_inches="tight", facecolor="white")
+    plt.close(fig)
+    print("Saved Figure 04:", out.name)
+    return out
+
+
+def build_figure_10() -> Path:
+    df_mmpa = pd.read_csv(DATA_COMP / "mmpa_single_factor_288_pairs.csv")
+    df72 = pd.read_csv(DATA_COMP / "combinatorial_library_72_dodecapeptides.csv")
+
+    fig, axes = plt.subplots(2, 2, figsize=(15.91, 11.513), layout="constrained")
+
+    # Panel A: 13 single-factor MMPA transformations (sorted descending by mean)
+    ax = axes[0, 0]
+    grp = (
+        df_mmpa.groupby(["Transformacion", "Eje_Estructural"])["Delta_Resiliencia"]
+        .agg(["mean", "std", "count"])
+        .reset_index()
+        .sort_values("mean", ascending=True)
+    )
+    eje_colors = {
+        "Cuña Aromática": "#EF4444",
+        "Esqueleto Catiónico": "#3B82F6",
+        "Extremo N": "#F59E0B",
+        "Bisagra Pro": "#10B981",
+    }
+    y_pos = np.arange(len(grp))
+    rng = np.random.default_rng(42)
+    bars_col = [eje_colors.get(e, "#64748B") for e in grp["Eje_Estructural"]]
+    ax.barh(y_pos, grp["mean"], xerr=grp["std"], height=0.68, color=bars_col, edgecolor="#0F172A", lw=0.7, capsize=2.5, alpha=0.88)
+    ax.axvline(0.0, color="#334155", ls="--", lw=1.0)
+    for i, (_, r) in enumerate(grp.iterrows()):
+        pts = df_mmpa[df_mmpa["Transformacion"] == r["Transformacion"]]["Delta_Resiliencia"].values
+        jit = rng.uniform(-0.18, 0.18, size=len(pts))
+        ax.scatter(pts, np.full_like(pts, i, dtype=float) + jit, s=11, color="#1E293B", alpha=0.45, zorder=4)
+        x_txt = float(r["mean"] + r["std"]) + 1.0
+        ax.text(x_txt, i, f"+{r['mean']:.1f} ± {r['std']:.1f} (n={int(r['count'])})", va="center", ha="left", fontsize=7.7, fontweight="bold", color="#0F172A")
+
+    ax.set_yticks(y_pos)
+    ax.set_yticklabels(grp["Transformacion"], fontsize=8.0, fontweight="bold")
+    ax.set_xlim(-2.0, 74.0)
+    ax.set_xlabel("Cambio en Score teórico de resiliencia (ΔResiliencia, media ± DE)", fontweight="bold")
+    ax.set_title("A) Impacto de Transformaciones Moleculares Emparejadas (MMPA, 288 Pares)", fontweight="bold")
+    ax.spines["top"].set_visible(False)
+    ax.spines["right"].set_visible(False)
+    ax.grid(alpha=0.25, ls="--", axis="x")
+    handles = [plt.Rectangle((0, 0), 1, 1, fc=c, ec="#0F172A", lw=0.7, label=lbl) for lbl, c in eje_colors.items()]
+    ax.legend(handles=handles, title="Eje de ingeniería", loc="lower right", fontsize=7.8, title_fontsize=8.2, frameon=True, facecolor="white")
+
+    # Panel B: 2,420 ECFP4 SALI design cliffs on theoretical surface
+    ax = axes[0, 1]
+    scol = [c for c in df72.columns if "smi" in c.lower()][0]
+    gen = rdFingerprintGenerator.GetMorganGenerator(radius=2, fpSize=2048, includeChirality=True)
+    fps = [gen.GetFingerprint(Chem.MolFromSmiles(s)) for s in df72[scol]]
+    scores = df72["Vanguard_Resilience_Score"].values
+    cids = df72["compound_id"].values
+    rows_sali = []
+    for i in range(len(df72)):
+        for j in range(i + 1, len(df72)):
+            tc = DataStructs.TanimotoSimilarity(fps[i], fps[j])
+            if 0.60 <= tc < 0.9999:
+                ds = abs(float(scores[i] - scores[j]))
+                rows_sali.append((cids[i], cids[j], tc, ds, ds / (1.0 - tc)))
+    df_p = pd.DataFrame(rows_sali, columns=["id1", "id2", "tc", "ds", "sali"]).sort_values("sali")
+
+    sc = ax.scatter(df_p["tc"], df_p["ds"], c=df_p["sali"], cmap="plasma", s=24, alpha=0.88, edgecolors="#0F172A", lw=0.25)
+    cbar = plt.colorbar(sc, ax=ax, fraction=0.046, pad=0.03)
+    cbar.set_label("Índice SALI (|ΔScore teórico| / [1 − Similitud])", fontweight="bold", fontsize=8.5)
+    n_pairs = len(df_p)
+    n_crit = int((df_p["sali"] >= 204.5).sum())
+    ax.text(
+        0.03, 0.97,
+        f"Pares evaluados (Tanimoto ≥ 0,60): {n_pairs:,}".replace(",", ".") + "\n"
+        f"SALI máximo: {fmt_es(float(df_p['sali'].max()), 1)}\n"
+        f"Similitud media: {fmt_es(float(df_p['tc'].mean()), 2)}\n"
+        f"Saltos críticos (SALI ≥ 204,5): {n_crit}",
+        transform=ax.transAxes, ha="left", va="top", fontsize=7.9,
+        bbox=dict(boxstyle="round,pad=0.35", fc="white", ec="#94A3B8", alpha=0.92),
+    )
+
+    callouts_b = [
+        ("OMG_056", "OMG_064", "OMG_056 → OMG_064\nSALI = 1.130,9 (Δ = +57,7)", (0.76, 65.0)),
+        ("OMG_019", "OMG_027", "OMG_019 → OMG_027\nSALI = 907,0 (Δ = +47,2)", (0.76, 51.0)),
+        ("OMG_060", "OMG_072", "OMG_060 → OMG_072\nSALI = 471,6 (Δ = +26,9)", (0.76, 33.0)),
+    ]
+    for a_id, b_id, lbl, xy_txt in callouts_b:
+        sub = df_p[((df_p["id1"] == a_id) & (df_p["id2"] == b_id)) | ((df_p["id1"] == b_id) & (df_p["id2"] == a_id))].iloc[0]
+        ax.annotate(
+            lbl, xy=(sub["tc"], sub["ds"]), xytext=xy_txt,
+            fontsize=7.6, fontweight="bold", color="#0F172A",
+            bbox=dict(boxstyle="round,pad=0.25", fc="white", ec="#334155", lw=0.8),
+            arrowprops=dict(arrowstyle="->", color="#0F172A", lw=1.1),
+        )
+    ax.set_xlim(0.585, 0.97)
+    ax.set_ylim(-2.0, 96.0)
+    ax.set_xlabel("Similitud química (Tanimoto ECFP4)", fontweight="bold")
+    ax.set_ylabel("|ΔScore teórico de resiliencia|", fontweight="bold")
+    ax.set_title("B) Paisaje Teórico-Estructural y 2.420 Acantilados de Diseño SALI", fontweight="bold")
+    ax.spines["top"].set_visible(False)
+    ax.spines["right"].set_visible(False)
+    ax.grid(alpha=0.25, ls="--")
+
+    # Panel C: Paired Delta cLogP vs Delta Score
+    ax = axes[1, 0]
+    sc_c = ax.scatter(df_mmpa["Delta_cLogP"], df_mmpa["Delta_Resiliencia"], c=df_mmpa["Similitud_Tanimoto"], cmap="viridis", s=34, alpha=0.85, edgecolors="#0F172A", lw=0.35)
+    cbar_c = plt.colorbar(sc_c, ax=ax, fraction=0.046, pad=0.03)
+    cbar_c.set_label("Similitud de Tanimoto (ECFP4)", fontweight="bold", fontsize=8.5)
+    ax.axhline(0.0, color="#475569", ls="--", lw=0.9)
+    ax.axvline(0.0, color="#475569", ls=":", lw=0.9)
+    for o_id, d_id, xytext in [("OMG_068", "OMG_072", (-1.12, 62.0)), ("OMG_060", "OMG_072", (0.55, 34.0))]:
+        row_c = df_mmpa[(df_mmpa["Origen_ID"] == o_id) & (df_mmpa["Destino_ID"] == d_id)].iloc[0]
+        ax.annotate(
+            f"{o_id} → {d_id}\nΔRes = +{row_c['Delta_Resiliencia']:.1f}, ΔcLogP = {row_c['Delta_cLogP']:+.2f}",
+            xy=(row_c["Delta_cLogP"], row_c["Delta_Resiliencia"]), xytext=xytext,
+            fontsize=7.7, fontweight="bold", color="#0F172A",
+            bbox=dict(boxstyle="round,pad=0.25", fc="white", ec="#334155", lw=0.8),
+            arrowprops=dict(arrowstyle="->", color="#0F172A", lw=1.1),
+        )
+    ax.set_xlim(-1.25, 2.25)
+    ax.set_ylim(-5.0, 70.0)
+    ax.set_xlabel("Desplazamiento lipofílico pareado (ΔcLogP = Destino − Origen)", fontweight="bold")
+    ax.set_ylabel("Ganancia teórica de resiliencia (ΔScore = Destino − Origen)", fontweight="bold")
+    ax.set_title("C) Trayectorias Pareadas de Cambio Lipofílico frente a Resiliencia", fontweight="bold")
+    ax.spines["top"].set_visible(False)
+    ax.spines["right"].set_visible(False)
+    ax.grid(alpha=0.25, ls="--")
+
+    # Panel D: Top 10 pairs
+    ax = axes[1, 1]
+    top10 = df_mmpa.sort_values("Delta_Resiliencia", ascending=False).head(10).iloc[::-1]
+    yt = np.arange(len(top10))
+    ax.barh(yt, top10["Delta_Resiliencia"], height=0.66, color="#DC2626", edgecolor="#0F172A", lw=0.7, alpha=0.85)
+    for i, (_, r) in enumerate(top10.iterrows()):
+        ax.text(r["Delta_Resiliencia"] + 1.0, i, f"+{r['Delta_Resiliencia']:.2f} (ΔcLogP = {r['Delta_cLogP']:+.2f})", va="center", ha="left", fontsize=7.9, fontweight="bold", color="#0F172A")
+    ax.set_yticks(yt)
+    ax.set_yticklabels([f"{r['Origen_ID']} → {r['Destino_ID']}" for _, r in top10.iterrows()], fontsize=8.3, fontweight="bold")
+    ax.set_xlim(0.0, 82.0)
+    ax.set_xlabel("Ganancia neta teórica de resiliencia (ΔScore = Destino − Origen)", fontweight="bold")
+    ax.set_title("D) Diez Transiciones Pareadas de Mayor Apalancamiento Positivo", fontweight="bold")
+    ax.spines["top"].set_visible(False)
+    ax.spines["right"].set_visible(False)
+    ax.grid(alpha=0.25, ls="--", axis="x")
+
+    fig.suptitle(
+        "Análisis de Pares Moleculares Emparejados (MMPA) y Paisaje de Acantilados de Diseño SALI (Superficie Teórica)",
+        fontsize=12.4,
+        fontweight="bold",
+        color="#0F172A",
+    )
+    out = FIG_MAIN / "Figure_10_MMPA_Transformation_Landscape_and_SALI_Cliffs.png"
+    fig.savefig(out, dpi=300, bbox_inches="tight", facecolor="white")
+    plt.close(fig)
+    print("Saved Figure 10:", out.name)
+    return out
+
+
 def main() -> None:
+    build_figure_04()
     build_figure_07()
     build_figure_09()
+    build_figure_10()
     build_figure_s08()
     build_figure_s09()
     build_figure_11()
