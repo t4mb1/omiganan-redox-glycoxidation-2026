@@ -1,25 +1,27 @@
-# Mapa de Trazabilidad (Tesis - Repositorio)
+# Índice de Figuras, Tablas y Módulos
 
-Este documento relaciona cada capítulo, tabla (`Tabla 1`-`10`, `Tabla S1`-`S15`) y figura (`Figura 1`-`11`, `Figura S1`-`S13`) de la tesis con su archivo de datos, estructura 3D y script de verificación en el repositorio.
+Este documento relaciona las tablas (`Tabla S1`-`Tabla S15`) y figuras (`Figura 1`-`11`, `Figura S1`-`S13`) de la tesis con sus conjuntos de datos, modelos estructurales 3D y módulos de análisis en el repositorio.
 
 ---
 
-## 1. Correspondencia entre secciones y scripts
+## 1. Correspondencia entre secciones y módulos
 
-| Secciones de la tesis | Contenido | Script | Entradas principales |
+| Secciones | Contenido | Módulo | Entradas principales |
 | :--- | :--- | :--- | :--- |
-| `3.1-3.5`, `4.1-4.5` | RP-HPLC (240/280 nm), cinética de fluorescencia, cloraminas TNB, turbidimetría y control DLS (26 muestras) | [`src/01_in_vitro_biostatistics_and_dls_qc.py`](../src/01_in_vitro_biostatistics_and_dls_qc.py) | `data/experimental/*.csv` |
-| `3.6`, `4.6` (Mecanismos y FRET) | Balance elemental `R1-R6` (`Delta átomos = 0`), SASA en `1QXQ` y distancias FRET | [`src/02_reaction_stoichiometry_and_fret_sasa.py`](../src/02_reaction_stoichiometry_and_fret_sasa.py) | `reaction_stoichiometry_prochirality_R1_R6.csv`, `1QXQ_NMR_reference_CP11.pdb` |
-| `3.6`, `4.6` (Librería combinatoria) | Enumeración factorial (`OMG_001`-`OMG_072`), termodinámica teórica, Pareto y MPO | [`src/03_combinatorial_library_72_and_pareto.py`](../src/03_combinatorial_library_72_and_pareto.py) | `combinatorial_library_72_dodecapeptides.csv` |
-| `3.6`, `4.6` (QSAR, MMPA y SALI) | Modelo sustituto QSAR, extrapolación de Bemis-Murcko, 288 pares MMPA y saltos SALI | [`src/04_qsar_benchmark_mmpa_and_sali.py`](../src/04_qsar_benchmark_mmpa_and_sali.py) | `qsar_*.csv`, `mmpa_*.csv`, `sali_*.csv` |
-| `3.6`, `4.6` (Biofísica 3D) | Contactos en `ELANE (3Q76)` y `CTSG (1CGH)`, métricas Vina/MMFF94s y trayectorias OpenMM de `5,0 ns` (`310,15 K`) | [`src/05_3d_biophysics_docking_contacts_and_md.py`](../src/05_3d_biophysics_docking_contacts_and_md.py) y [`src/05b_run_openmm_nanosecond_md.py`](../src/05b_run_openmm_nanosecond_md.py) | `structures/protease_docking_and_alphafold/`, `structures/openmm_trajectories_310K/` |
-| Gráficos de verificación | Gráficos de chequeo rápido para cromatograma, DLS y frontera de Pareto | [`src/06_generate_publication_figures.py`](../src/06_generate_publication_figures.py) | Tablas CSV en `data/` |
+| Orquestador | Ejecución secuencial de los siete módulos y regeneración gráfica | [`run_analysis.py`](../run_analysis.py) | Todos los datos en `data/` y `structures/` |
+| `3.1`, `4.1` | Cromatografía RP-HPLC (`240/280 nm`) y espectrometría ESI-ITMS | [`src/01_caracterizacion_hplc_ms.py`](../src/01_caracterizacion_hplc_ms.py) | `rp_hplc_chromatogram_ch9_ch10.csv`, `esi_itms_spectrum_panel.png` |
+| `3.2`, `4.2`, `3.6` | Cinética de glicoxidación (`120 h`), estequiometría `R1-R6`, SASA `1QXQ` y distancias FRET | [`src/02_cinetica_glicoxidacion.py`](../src/02_cinetica_glicoxidacion.py) | `glycoxidation_kinetics_0_120h.csv`, `reaction_stoichiometry_prochirality_R1_R6.csv`, `1QXQ_NMR_reference_CP11.pdb` |
+| `3.3`, `4.3` | Oxidación bifásica por HOCl, cloraminas con TNB (`412 nm`) y especies químicas | [`src/03_oxidacion_hocl_cloraminas.py`](../src/03_oxidacion_hocl_cloraminas.py) | `hocl_biphasic_oxidation_0_60min.csv`, `tnb_chloramine_96well_raw_a412.csv`, `chemical_adducts_12_states.csv` |
+| `3.4`, `3.5`, `4.4`, `4.5` | Turbidimetría espectral (exponente de Ångström) y dispersión dinámica de luz (26 muestras) | [`src/04_turbidimetria_dls.py`](../src/04_turbidimetria_dls.py) | `dls_26_validated_measurements.csv`, `glycoxidation_kinetics_0_120h.csv` |
+| `3.6`, `4.6` (Quimioinformática) | Librería peptidomimética (`N = 72`), frontera de Pareto, modelo sustituto QSAR (`RidgeCV`), MMPA (`288` pares) y SALI (`2.420` pares) | [`src/05_libreria_peptidomimetica_qsar.py`](../src/05_libreria_peptidomimetica_qsar.py) | `combinatorial_library_72_dodecapeptides.csv`, `qsar_*.csv`, `mmpa_*.csv`, `sali_*.csv` |
+| `3.6`, `4.6` (Acoplamiento 3D) | Contactos atómicos en `ELANE (3Q76)` y `CTSG (1CGH)`, afinidad Vina (`dG_dock`) y tensión `MMFF94s` (`dE_strain`) | [`src/06_acoplamiento_proteasas.py`](../src/06_acoplamiento_proteasas.py) | `structures/protease_docking_and_alphafold/`, `autodock_vina_protease_docking_and_strain.csv`, `active_site_heavy_atom_contacts_elane_ctsg.csv` |
+| `3.6`, `4.6` (Dinámica molecular) | Análisis estadístico de trayectorias OpenMM (`5,0 ns`, `310,15 K`) y motor de simulación `Amber14 / OBC2` | [`src/07_dinamica_molecular.py`](../src/07_dinamica_molecular.py) | `openmm_langevin_md_310K_summary.csv`, `openmm_ns_timeseries_310K.csv`, `openmm_ns_per_residue_rmsf.csv`, `structures/openmm_trajectories_310K/` |
 
 ---
 
-## 2. Figuras principales (`Figura 1` - `Figura 11`)
+## 2. Figuras principales (`figures/main/`)
 
-| Figura de la tesis | Archivo en `figures/main_manuscript/` |
+| Figura | Archivo |
 | :--- | :--- |
 | Resumen gráfico | `Figure_00_Graphical_Abstract_Mechanisms_and_OMG072.png` |
 | `Figura 1` (RP-HPLC 240/280 nm y ESI-ITMS) | `Figure_01_Analytical_Characterization_RP_HPLC_ESI_ITMS.png` |
@@ -36,9 +38,9 @@ Este documento relaciona cada capítulo, tabla (`Tabla 1`-`10`, `Tabla S1`-`S15`
 
 ---
 
-## 3. Tablas suplementarias (`Tabla S1` - `Tabla S15`)
+## 3. Tablas suplementarias (`data/`)
 
-| Tabla en la tesis | Archivo en `data/` |
+| Tabla | Archivo |
 | :--- | :--- |
 | `Tabla S1` | `data/experimental/glycoxidation_kinetics_0_120h.csv` |
 | `Tabla S2` | `data/experimental/hocl_biphasic_oxidation_0_60min.csv` |
@@ -51,23 +53,23 @@ Este documento relaciona cada capítulo, tabla (`Tabla 1`-`10`, `Tabla S1`-`S15`
 | `Tabla S8` | `data/external_annotations/reactome_enriched_pathways.csv` |
 | `Tabla S9` | `data/computed_tables/sasa_and_fret_network_native_1qxq.csv` |
 | `Tabla S10` (`N = 72`) | `data/computed_tables/combinatorial_library_72_dodecapeptides.csv` |
-| `Tabla S11` | `data/computed_tables/qsar_nested_5fold_benchmark_25_models.csv` y `qsar_bemis_murcko_scaffold_extrapolation.csv` |
+| `Tabla S11` | `data/computed_tables/qsar_nested_5fold_benchmark_25_models.csv` y `data/computed_tables/qsar_bemis_murcko_scaffold_extrapolation.csv` |
 | `Tabla S12A` | `data/computed_tables/mmpa_single_factor_288_pairs.csv` |
 | `Tabla S12B` | `data/computed_tables/sali_top30_activity_cliffs.csv` |
 | `Tabla S13` | `data/computed_tables/ensemble_3d_pmi_asphericity_entropy.csv` |
 | `Tabla S14A` | `data/computed_tables/autodock_vina_protease_docking_and_strain.csv` |
 | `Tabla S14B` | `data/computed_tables/active_site_heavy_atom_contacts_elane_ctsg.csv` |
-| `Tabla S15` | Índice descriptivo de `Figura S1`-`Figura S13` (Sección 4) |
+| `Tabla S15` | Índice descriptivo de `Figura S1`-`Figura S13` |
 
 ---
 
-## 4. Figuras suplementarias (`Figura S1` - `Figura S13`)
+## 4. Figuras suplementarias (`figures/supplementary/`)
 
-| Figura suplementaria | Archivo en `figures/supplementary_annex/` |
+| Figura | Archivo |
 | :--- | :--- |
 | `Figura S1` | `Figure_S01_DLS_Glycoxidation_Kinetics_120h_Three_Parameters.png` |
 | `Figura S2` | `Figure_S02_DLS_Raw_Correlograms_g2_26_Samples.png` |
-| `Figura S3` | `Figure_S03_DLS_Metrological_Quality_Audit_26_Samples.png` |
+| `Figura S3` | `Figure_S03_DLS_Metrological_Quality_Control_26_Samples.png` |
 | `Figura S4` | `Figure_S04_Native_1QXQ_SASA_Vulnerability_and_FRET_Network.png` |
 | `Figura S5` | `Figure_S05_Curved_Arrow_Reaction_Mechanisms_HOCl_and_MGO.png` |
 | `Figura S6` | `Figure_S06_Reactome_Antimicrobial_and_Neutrophil_Pathways.png` |

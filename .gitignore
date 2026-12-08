@@ -8,30 +8,15 @@ venv/
 .pytest_cache/
 .ipynb_checkpoints/
 
-# Resultados diagnósticos generados bajo demanda
-figures/reproduced_check/*.png
+# Simulaciones opcionales extendidas
 structures/gpu_100ns_runs/
 
-# Documentos de trabajo, borradores y notas internas
+# Archivos temporales y sistema operativo
 ~$*
-*.docx
-*.doc
-*.pdf
-*_BACKUP*
-AUDITORIA_*.md
-
-# LaTeX y auxiliares
+*.tmp
 *.aux
 *.log
 *.out
-*.toc
-*.bbl
-*.blg
-*.synctex.gz
-*.fls
-*.fdb_latexmk
-
-# Sistema operativo y editores
 .DS_Store
 Thumbs.db
 desktop.ini
