@@ -1,9 +1,8 @@
 """
-Stage 06: Reproducible Diagnostic Figure Rendering (300 DPI).
+Etapa 06: Gráficos diagnósticos de verificación rápida (300 DPI).
 
-Generates verification summary figures directly from the curated CSV tables
-and 3D coordinates into figures/reproduced_check/ without overwriting the
-locked thesis figures in figures/main_manuscript/ or figures/supplementary_annex/.
+Genera gráficos de control en figures/reproduced_check/ a partir de las tablas CSV
+sin sobrescribir las figuras principales o suplementarias finales.
 """
 
 from pathlib import Path
@@ -67,9 +66,9 @@ def plot_pareto_and_dls() -> Path:
     for cid in ["OMG_001", "OMG_045", "OMG_072"]:
         row = df72[df72["compound_id"] == cid].iloc[0]
         ax2.annotate(cid, (row["Neg_dG_postHOCl"], row["Selectivity_IS_postHOCl"]), xytext=(5, 4), textcoords="offset points", fontsize=8.5, fontweight="bold")
-    ax2.set_xlabel(r"$-\Delta G_{\mathrm{bind}}$ post-HOCl 10:1 (kcal/mol)")
-    ax2.set_ylabel("Selectivity Index post-HOCl (HC50 / MIC90)")
-    ax2.set_title("B) Combinatorial Library (N = 72) Pareto Frontier")
+    ax2.set_xlabel("-ΔG_bind teórico post-HOCl 10:1 (kcal/mol)")
+    ax2.set_ylabel("Índice de selectividad teórico post-HOCl (HC50 / MIC90)")
+    ax2.set_title("B) Frontera de Pareto de la librería combinatoria (N = 72)")
     ax2.legend(frameon=False)
 
     out = OUT_DIR / "check_dls_and_pareto_landscape.png"
@@ -81,9 +80,9 @@ def plot_pareto_and_dls() -> Path:
 def main() -> None:
     p1 = plot_rp_hplc()
     p2 = plot_pareto_and_dls()
-    print("=== Stage 06: Diagnostic Figure Generation ===")
-    print(f"  Rendered: {p1.relative_to(REPO_ROOT)}")
-    print(f"  Rendered: {p2.relative_to(REPO_ROOT)}")
+    print("=== Etapa 06: Gráficos diagnósticos de verificación ===")
+    print(f"  Archivo generado: {p1.relative_to(REPO_ROOT)}")
+    print(f"  Archivo generado: {p2.relative_to(REPO_ROOT)}")
 
 
 if __name__ == "__main__":

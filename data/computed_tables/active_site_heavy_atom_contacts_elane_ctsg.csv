@@ -1,4 +1,4 @@
-﻿Receptor,Ligando,Residuo_Sitio_Activo,Atomo_Receptor_Mas_Cercano,Elemento_Ligando_Mas_Cercano,Distancia_Minima_A,Contacto_Directo_4p5A
+Receptor,Ligando,Residuo_Sitio_Activo,Atomo_Receptor_Mas_Cercano,Elemento_Ligando_Mas_Cercano,Distancia_Minima_A,Contacto_Directo_4p5A
 ELANE (PDB 3Q76),Nativo H₃N⁺-L-Ile1,His57 (Tríada),CD2,C,2.99,SI
 ELANE (PDB 3Q76),Nativo H₃N⁺-L-Ile1,Asp102 (Tríada),OD2,C,5.43,NO
 ELANE (PDB 3Q76),Nativo H₃N⁺-L-Ile1,Ser195 (Nucleófilo),OG,N,3.21,SI

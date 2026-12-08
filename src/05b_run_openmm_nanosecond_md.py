@@ -1,22 +1,11 @@
 """
-Stage 05B: Nanosecond-Scale Langevin Molecular Dynamics in Implicit Solvent (OpenMM Amber14 / OBC2, 310.15 K).
+Etapa 05B: Dinámica molecular de Langevin en solvente implícito (OpenMM Amber14 / OBC2, 310,15 K).
 
-Executes 5.0 ns production MD per system (25.0 ns aggregate across 5 peptide models; dt = 4.0 fs
-with Hydrogen Mass Repartitioning m_H = 1.5 amu, constraints = HBonds) after CPU-based 1,000-step
-energy minimization and 100 ps OpenCL equilibration at 310.15 K. To maximize GPU occupancy on
-OpenCL while guaranteeing mathematically zero inter-chain coupling, the 5 minimized peptides are
-evaluated simultaneously separated by 200.0 nm (2,000 A) along X under CutoffNonPeriodic (r_cut = 6.0 nm,
-exceeding the < 4.2 nm maximum span of any 12-mer) with flat-bottom localization restraints (r > 30 nm, F=0 inside).
-
-Five evaluated systems eliminate circularity on Flp5/Flp8:
-  1. Omiganan_Nativo           (I-L-R-W-P-W-W-P-W-R-R-K, unrestrained)
-  2. Omiganan_Oxidado_HOCl     (I-L-R-Q-P-E-Q-P-E-R-R-N polar ring-opened NFK/Kyn surrogate, unrestrained)
-  3. Variante3_Tesis           (I-L-K-F-P-W-W-P-F-K-R-R, unrestrained)
-  4. OMG072_Control_Libre      (I-L-K-F-P-W-W-P-F-K-K-R, 100% unrestrained k = 0 control)
-  5. OMG072_Vanguard_PPII      (same backbone + Flp5/Flp8 PPII model k = 35 kJ/mol/rad^2 at psi0 = 145 deg)
-
-Also regenerates Figure S12 ("Trayectorias de Dinámica Molecular de Langevin en Solvente Implícito (Amber14 / OBC2) a 310,15 K")
-and updates structures/, openmm_langevin_md_310K_summary.csv, and time-series/RMSF CSVs.
+Ejecuta 5,0 ns de producción por sistema (25,0 ns totales en 5 modelos; dt = 4,0 fs con
+repartición de masa de hidrógenos m_H = 1,5 uma y enlaces H restringidos) tras minimización en CPU
+y 100 ps de equilibración. Los residuos no canónicos de OMG_072 se mapean sobre su topología
+canónica L equivalente (I-L-K-F-P-W-W-P-F-K-K-R) para contrastar el control libre (k = 0) frente
+al modelo preorganizado tipo poliprolina II (k = 35 kJ/(mol*rad^2) en psi0 = 145 deg en Pro5/Pro8).
 """
 
 from pathlib import Path
@@ -448,7 +437,7 @@ def plot_figure_s12(df_sum: pd.DataFrame, df_ts: pd.DataFrame, df_rmsf: pd.DataF
     out_p = FIG_SUPP / "Figure_S12_Full_OpenMM_310K_Langevin_MD_Trajectories.png"
     fig.savefig(out_p, dpi=300, bbox_inches="tight", facecolor="white")
     plt.close(fig)
-    print(f"Regenerated Figure S12: {out_p}", flush=True)
+    print(f"Figura S12 guardada: {out_p}", flush=True)
     return out_p
 
 

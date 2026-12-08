@@ -1,14 +1,11 @@
 """
-Stage 02: Reaction Stoichiometry (R1-R6), 3D Trp-Trp / Arg-Trp Distances,
-Solvent-Accessible Surface Area (SASA), and Forster Resonance Energy Transfer (FRET).
+Etapa 02: Balance estequiométrico elemental (R1-R6) y geometría 3D SASA/FRET.
 
-Reproduces and verifies:
-  1. Strict elemental atom balance (DeltaC = DeltaH = DeltaN = DeltaO = DeltaCl = 0) across
-     reactions R1-R6, confirming redox-neutral formic acid (HCOOH) release during argpyrimidine
-     and GOLD+ formation.
-  2. Direct 3D geometric calculation from NMR reference 1QXQ (n = 12 models) and
-     MMFF94s/OpenMM peptide models to quantify Trp-Arg / Trp-Lys FRET efficiencies:
-       E_FRET = 1 / (1 + (r / R0)^6), with R0 = 16.0 A (Trp -> argpyrimidine).
+Verifica:
+  1. Conservación atómica exacta (DeltaC = DeltaH = DeltaN = DeltaO = DeltaCl = 0) en las
+     reacciones R1-R6, confirmando la liberación de ácido fórmico (HCOOH) en argpirimidina y GOLD+.
+  2. Cálculo geométrico 3D directo desde la estructura RMN 1QXQ (12 modelos) y los modelos
+     minimizados para obtener las eficiencias FRET teóricas Trp-Arg (R0 = 16,0 A).
 """
 
 import re
@@ -136,9 +133,9 @@ def compute_3d_fret_geometry() -> dict:
 def main() -> dict:
     stoich = audit_reaction_stoichiometry()
     geom = compute_3d_fret_geometry()
-    print("=== Stage 02: Reaction Stoichiometry & 3D SASA/FRET ===")
-    print(f"  Audited reactions ({len(stoich['verified_balances'])}): all satisfy exact Δatoms = 0.")
-    print(f"  1QXQ NMR ensemble: {geom['n_models_1qxq']} models; Native minimized Arg->Trp FRET: {geom['native_minimized_arg_fret']}")
+    print("=== Etapa 02: Estequiometría elemental y geometría 3D SASA/FRET ===")
+    print(f"  Reacciones auditadas ({len(stoich['verified_balances'])}): balance atómico exacto (Delta átomos = 0).")
+    print(f"  Ensamble RMN 1QXQ: {geom['n_models_1qxq']} modelos; FRET Arg->Trp en nativo minimizado: {geom['native_minimized_arg_fret']}")
     return {"stoichiometry": stoich, "geometry": geom}
 
 

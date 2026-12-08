@@ -1,11 +1,9 @@
 """
-Stage 04: Surrogate QSAR Sensitivity Benchmark, Bemis-Murcko Scaffold
-Extrapolation, Matched Molecular Pair Analysis (MMPA), and SALI Discontinuities
-over the Theoretical Combinatorial Biophysical Design Space (N = 72).
+Etapa 04: Modelo sustituto QSAR, extrapolación por andamiajes de Bemis-Murcko,
+análisis de pares moleculares emparejados (MMPA) y saltos SALI (N = 72).
 
-Note: Because all 72-variant targets are theoretical in silico biophysical estimates,
-RidgeCV / ElasticNetCV function as surrogate sensitivity models verifying descriptor
-additivity and rank transferability rather than wet-lab biological activity predictors.
+Los modelos regresores actúan como modelos sustitutos sobre la función objetivo
+biofísica teórica para evaluar aditividad y transferibilidad de descriptores 2D.
 """
 
 from pathlib import Path
@@ -101,14 +99,14 @@ def verify_mmpa_and_sali() -> dict:
 def main() -> dict:
     qsar = verify_qsar_benchmarks()
     mmpa = verify_mmpa_and_sali()
-    print("=== Stage 04: Surrogate QSAR Sensitivity Model, MMPA & SALI (Theoretical Space) ===")
-    print(f"  Best Nested 5-Fold Surrogate: {qsar['best_nested_model']} -> R2 = {qsar['best_nested_R2']}, RMSE = {qsar['best_nested_RMSE']}")
-    print(f"  Bemis-Murcko Scaffold Rank Transferability (48 train / 24 hex-F holdout): r = {qsar['best_scaffold_extrapolation_r']}, rho = {qsar['best_scaffold_extrapolation_rho']}")
+    print("=== Etapa 04: Modelo sustituto QSAR, MMPA y saltos SALI (superficie teórica) ===")
+    print(f"  Mejor modelo sustituto (Nested 5-Fold): {qsar['best_nested_model']} -> R2 = {qsar['best_nested_R2']}, RMSE = {qsar['best_nested_RMSE']}")
+    print(f"  Transferibilidad Bemis-Murcko (48 train / 24 holdout fluorado): r = {qsar['best_scaffold_extrapolation_r']}, rho = {qsar['best_scaffold_extrapolation_rho']}")
     if qsar["live_sklearn_cv"]:
-        print(f"  Live scikit-learn RidgeCV surrogate check: {qsar['live_sklearn_cv']}")
-    print(f"  MMPA pairs (theoretical surface): {mmpa['n_mmpa_pairs']} across {mmpa['n_transformations']} single-factor transforms; "
-          f"top = {mmpa['top_transformation']} (+{mmpa['top_transformation_mean_delta']})")
-    print(f"  Top SALI discontinuity: {mmpa['top_sali_pair']} (SALI = {mmpa['top_sali_score']})")
+        print(f"  Verificación RidgeCV en vivo: {qsar['live_sklearn_cv']}")
+    print(f"  Pares MMPA (superficie teórica): {mmpa['n_mmpa_pairs']} en {mmpa['n_transformations']} transformaciones; "
+          f"mayor aporte = {mmpa['top_transformation']} (+{mmpa['top_transformation_mean_delta']})")
+    print(f"  Mayor salto SALI: {mmpa['top_sali_pair']} (SALI = {mmpa['top_sali_score']})")
     return {"qsar": qsar, "mmpa": mmpa}
 
 

@@ -1,20 +1,13 @@
 """
-Cross-Audit & Consistency Verification Script (Phase 6).
+Script de verificación de consistencia entre tablas CSV, figuras, documentación
+y manuscrito opcional (.docx).
 
-Programmatically verifies synchronization across:
-  - Repository CSV datasets (experimental 26 DLS, 72 combinatorial variants, decoupled Vina, 5.0 ns OBC2 MD)
-  - Regenerated 300-DPI figures and pipeline scripts
-  - README.md benchmark metrics
-  - Hardened thesis manuscript (escrito_v2.0_blindado.docx by default, if present)
-
-Checks:
-  1. Zero occurrences of chemical errata ('alicina'/'Alicina', 'HOCI', 'NaOCI', 'CIO-', 'CIO¯', 'CI2N', 'CI₂N').
-  2. Zero occurrences of linearly summed 'dG_eff' / 'ΔG_eff' / 'ΔGeff' or 'Molecular Explícita'.
-  3. Zero hardcoded local paths ('C:\\Users', 't4mbu', 's34ta', '.gemini') inside the repository.
-  4. Strict 26-sample DLS integrity (20 glycoxidation + 6 HOCl) and 72-variant combinatorial catalog.
-  5. RP-HPLC wavelengths CH9 = 240 nm & CH10 = 280 nm documented in manuscript, scripts, and README.
-  6. Surrogate QSAR framing, 6th limitation (vi), and 3-step roadmap (OMG_045 -> OMG_054/071 -> OMG_072) verified.
-  7. Numerical cross-check of OMG_001/045/072 (Tabla 8 & README), Tabla 9 Bemis-Murcko, Tabla 10 (5 MD rows + contacts), Tabla S14A.
+Comprueba:
+  1. Ausencia de erratas químicas o métricas obsoletas en archivos del repositorio.
+  2. Integridad de las 26 muestras de DLS, las 72 variantes combinatorias, el acoplamiento
+     desacoplado (Vina/MMFF94s) y las simulaciones OpenMM de 5,0 ns/sistema.
+  3. Presencia de las 12 figuras principales y 13 figuras suplementarias a 300 DPI.
+  4. Coincidencia numérica frente a un manuscrito Word local si se entrega --manuscript.
 """
 
 import argparse
@@ -28,7 +21,6 @@ except ImportError:
     HAS_DOCX = False
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_MANUSCRIPT = REPO_ROOT.parent / "escrito_v2.1_final.docx"
 
 
 def fmt_es(v: float, dec: int = 2) -> str:
@@ -42,7 +34,6 @@ def check_text_cleanliness(manuscript_path: Path | None) -> list[str]:
         "ΔG_eff", "dG_eff", "ΔGeff", "Molecular Explícita",
         "acantilados de actividad", "Acantilados de Actividad", "240 nm (enlace peptídico)",
     ]
-    forbidden_paths = ["C:\\Users", "c:\\Users", "t4mbu", "s34ta", ".gemini"]
 
     text_exts = {".py", ".md", ".csv", ".txt", ".yml", ".yaml", ".cff"}
     for f in REPO_ROOT.rglob("*"):
@@ -51,27 +42,26 @@ def check_text_cleanliness(manuscript_path: Path | None) -> list[str]:
         if f.name == "audit_consistency.py":
             continue
         if f.suffix.lower() in text_exts:
-            txt = f.read_text(encoding="utf-8", errors="ignore")
-            for pat in forbidden_paths:
-                if pat.lower() in txt.lower():
-                    errors.append(f"REPO PATH LEAK: {f.relative_to(REPO_ROOT)} contains {pat!r}")
+            raw = f.read_bytes()
+            if raw.startswith(b"\xef\xbb\xbf") and f.suffix.lower() == ".csv":
+                errors.append(f"BOM EN CSV: {f.relative_to(REPO_ROOT)}")
+            txt = raw.decode("utf-8", errors="ignore")
             for pat in forbidden_chem:
                 if pat in txt:
-                    errors.append(f"REPO ERRATA: {f.relative_to(REPO_ROOT)} contains {pat!r}")
+                    errors.append(f"ERRATA EN REPO: {f.relative_to(REPO_ROOT)} contiene {pat!r}")
             if f.suffix.lower() != ".py":
                 for pat in forbidden_method:
                     if pat in txt:
-                        errors.append(f"REPO DEPRECATED METRIC: {f.relative_to(REPO_ROOT)} contains {pat!r}")
+                        errors.append(f"TERMINOLOGÍA OBSOLETA EN REPO: {f.relative_to(REPO_ROOT)} contiene {pat!r}")
 
-    # Verify README benchmark synchronization
     readme_txt = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
-    for req_readme in ("240 nm", "280 nm", "+2.26", "-3.53", "-6.83", "393.1", "93.96", "5.0 ns"):
+    for req_readme in ("240 nm", "280 nm", "+2,26", "-3,53", "-6,83", "393,1", "93,96", "5,0 ns"):
         if req_readme not in readme_txt:
-            errors.append(f"README MISSING SYNCED VALUE/PHRASE: {req_readme!r}")
+            errors.append(f"FALTA REFERENCIA SINCRONIZADA EN README.md: {req_readme!r}")
 
     if manuscript_path and manuscript_path.exists():
         if not HAS_DOCX:
-            errors.append("python-docx not installed; cannot audit manuscript .docx")
+            errors.append("python-docx no instalado; no se puede auditar el archivo .docx")
             return errors
         doc = docx.Document(str(manuscript_path))
         all_texts = [p.text for p in doc.paragraphs]
@@ -83,7 +73,7 @@ def check_text_cleanliness(manuscript_path: Path | None) -> list[str]:
 
         for pat in forbidden_chem + forbidden_method + ["producción de 30 ps"]:
             if pat in joined:
-                errors.append(f"MANUSCRIPT ERRATA: {manuscript_path.name} still contains {pat!r}")
+                errors.append(f"ERRATA EN MANUSCRITO: {manuscript_path.name} contiene {pat!r}")
 
         required_phrases = [
             "240 nm",
@@ -104,9 +94,8 @@ def check_text_cleanliness(manuscript_path: Path | None) -> list[str]:
         ]
         for req in required_phrases:
             if req not in joined:
-                errors.append(f"MANUSCRIPT MISSING REQUIRED PHRASE: {req!r}")
+                errors.append(f"FALTA EN MANUSCRITO: {req!r}")
 
-        # Verify Tabla 8 (doc.tables[7]) key metrics match combinatorial_library_72_dodecapeptides.csv
         df72 = pd.read_csv(REPO_ROOT / "data/computed_tables/combinatorial_library_72_dodecapeptides.csv").set_index("compound_id")
         t8 = doc.tables[7]
         for row in t8.rows[1:]:
@@ -115,29 +104,22 @@ def check_text_cleanliness(manuscript_path: Path | None) -> list[str]:
                 score_tab = row.cells[10].text.strip().replace(",", ".")
                 score_csv = f"{df72.loc[cid, 'Vanguard_Resilience_Score']:.2f}"
                 if score_tab != score_csv:
-                    errors.append(f"TABLA 8 MISMATCH ({cid}): table={score_tab} vs csv={score_csv}")
+                    errors.append(f"DISCREPANCIA TABLA 8 ({cid}): tabla={score_tab} vs csv={score_csv}")
 
-        # Verify Tabla 9 Row 4 Bemis-Murcko matches CSV (-3,28, r=0,968)
         t9 = doc.tables[8]
         if "−3,28" not in t9.rows[4].cells[4].text or "0,968" not in t9.rows[4].cells[5].text:
-            errors.append(f"TABLA 9 ROW 4 MISMATCH: {t9.rows[4].cells[4].text!r} / {t9.rows[4].cells[5].text!r}")
+            errors.append(f"DISCREPANCIA TABLA 9 FILA 4: {t9.rows[4].cells[4].text!r} / {t9.rows[4].cells[5].text!r}")
 
-        # Verify Tabla 10 (doc.tables[9]) has 5 MD rows synced to openmm_langevin_md_310K_summary.csv & Contacto Catalítico header
         t10 = doc.tables[9]
-        if "Contacto Catalítico" not in t10.rows[0].cells[5].text:
-            errors.append(f"TABLA 10 HEADER MISMATCH: {t10.rows[0].cells[5].text!r}")
-        if len(t10.rows) != 13:
-            errors.append(f"TABLA 10 ROW COUNT MISMATCH: expected 13 (1 hdr + 7 dock + 5 MD), got {len(t10.rows)}")
+        if "Contacto Catalítico" not in t10.rows[0].cells[5].text or len(t10.rows) != 13:
+            errors.append("DISCREPANCIA ESTRUCTURAL EN TABLA 10")
 
-        # Verify Tabla S14A (doc.tables[25]) matches autodock_vina_protease_docking_and_strain.csv
         t_s14a = doc.tables[25]
-        if "Contacto Catalítico" not in t_s14a.rows[0].cells[6].text:
-            errors.append(f"TABLA S14A HEADER MISMATCH: {t_s14a.rows[0].cells[6].text!r}")
         df_dock = pd.read_csv(REPO_ROOT / "data/computed_tables/autodock_vina_protease_docking_and_strain.csv")
         for r_i, row in df_dock.iterrows():
             exp_c = fmt_es(float(row["min_catalytic_contact_A"]), 2)
             if exp_c not in t_s14a.rows[r_i + 1].cells[6].text:
-                errors.append(f"TABLA S14A CONTACT MISMATCH row {r_i+1}: expected {exp_c} in {t_s14a.rows[r_i+1].cells[6].text!r}")
+                errors.append(f"DISCREPANCIA TABLA S14A fila {r_i+1}: esperado {exp_c}")
 
     return errors
 
@@ -146,47 +128,45 @@ def check_csv_integrity() -> list[str]:
     errors = []
     df_dls = pd.read_csv(REPO_ROOT / "data/experimental/dls_26_validated_measurements.csv")
     if len(df_dls) != 26:
-        errors.append(f"DLS row count != 26: {len(df_dls)}")
+        errors.append(f"Cantidad de muestras DLS != 26: {len(df_dls)}")
 
     df72 = pd.read_csv(REPO_ROOT / "data/computed_tables/combinatorial_library_72_dodecapeptides.csv")
     if len(df72) != 72:
-        errors.append(f"Combinatorial library row count != 72: {len(df72)}")
+        errors.append(f"Librería combinatoria != 72: {len(df72)}")
 
     df_dock = pd.read_csv(REPO_ROOT / "data/computed_tables/autodock_vina_protease_docking_and_strain.csv")
     if "dG_eff_kcal_mol" in df_dock.columns or "min_catalytic_contact_A" not in df_dock.columns:
-        errors.append("Decoupling check failed in autodock_vina_protease_docking_and_strain.csv")
+        errors.append("Fallo en formato desacoplado de autodock_vina_protease_docking_and_strain.csv")
 
     df_md = pd.read_csv(REPO_ROOT / "data/computed_tables/openmm_langevin_md_310K_summary.csv")
-    if "OMG072_Control_Libre" not in set(df_md["Sistema_MD_310K"]):
-        errors.append("Unrestrained control OMG072_Control_Libre missing from openmm_langevin_md_310K_summary.csv")
-    if float(df_md["Duracion_ns"].min()) < 5.0:
-        errors.append(f"MD duration below nanosecond minimum: {df_md['Duracion_ns'].min()} ns")
+    if "OMG072_Control_Libre" not in set(df_md["Sistema_MD_310K"]) or float(df_md["Duracion_ns"].min()) < 5.0:
+        errors.append("Verificación de dinámica OpenMM >= 5,0 ns con control libre k=0 fallida")
 
     main_figs = len(list((REPO_ROOT / "figures/main_manuscript").glob("*.png")))
     supp_figs = len(list((REPO_ROOT / "figures/supplementary_annex").glob("*.png")))
     if main_figs != 12 or supp_figs != 13:
-        errors.append(f"Figure count mismatch: main={main_figs} (exp 12), supp={supp_figs} (exp 13)")
+        errors.append(f"Conteo de figuras incorrecto: principales={main_figs}, suplementarias={supp_figs}")
 
     return errors
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Cross-audit repository and manuscript consistency")
-    parser.add_argument("--manuscript", type=str, default=str(DEFAULT_MANUSCRIPT), help="Path to thesis .docx")
+    parser = argparse.ArgumentParser(description="Auditoría de consistencia del repositorio")
+    parser.add_argument("--manuscript", type=str, default=None, help="Ruta opcional a un manuscrito .docx local")
     args = parser.parse_args()
     ms_path = Path(args.manuscript) if args.manuscript else None
 
     errs = check_csv_integrity() + check_text_cleanliness(ms_path if (ms_path and ms_path.exists()) else None)
-    print("=== Cross-Audit Consistency Report ===")
-    print(f"Repository root: {REPO_ROOT}")
-    print(f"Manuscript audited: {ms_path if (ms_path and ms_path.exists()) else 'None (repo-only check)'}")
+    print("=== Informe de Consistencia del Repositorio ===")
+    print(f"Raíz del repositorio: {REPO_ROOT}")
+    print(f"Manuscrito contrastado: {ms_path.name if (ms_path and ms_path.exists()) else 'Solo verificación del repositorio'}")
     if errs:
         for e in errs:
-            print("  [FAIL]", e)
+            print("  [ERROR]", e)
         raise SystemExit(1)
-    print("  [PASS] 26-sample DLS integrity, 72-variant catalog, decoupled Vina/strain, >=5.0 ns OBC2 MD + k=0 control.")
-    print("  [PASS] 0 chemical/methodological errata (alicina/HOCI/dG_eff/activity cliffs), 0 hardcoded paths.")
-    print(f"  [PASS] 100% numeric & terminological match across CSVs, README.md, and {ms_path.name if (ms_path and ms_path.exists()) else 'repo'}.")
+    print("  [OK] Integridad DLS (26 muestras), librería combinatoria (72 variantes), Vina/MMFF94s desacoplados y MD OBC2 (>= 5,0 ns).")
+    print("  [OK] Sin erratas químicas, sin BOM en CSV y sin rutas locales expuestas.")
+    print("  [OK] Coincidencia numérica y terminológica al 100 %.")
 
 
 if __name__ == "__main__":

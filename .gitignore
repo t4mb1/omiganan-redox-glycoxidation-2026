@@ -6,11 +6,32 @@ __pycache__/
 .venv/
 venv/
 .pytest_cache/
+.ipynb_checkpoints/
 
-# Reproduced diagnostic checks (generated on demand by src/06_generate_publication_figures.py)
+# Resultados diagnósticos generados bajo demanda
 figures/reproduced_check/*.png
+structures/gpu_100ns_runs/
 
-# OS / Editor
+# Documentos de trabajo, borradores y notas internas
+~$*
+*.docx
+*.doc
+*.pdf
+*_BACKUP*
+AUDITORIA_*.md
+
+# LaTeX y auxiliares
+*.aux
+*.log
+*.out
+*.toc
+*.bbl
+*.blg
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+
+# Sistema operativo y editores
 .DS_Store
 Thumbs.db
 desktop.ini

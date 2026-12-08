@@ -1,4 +1,4 @@
-﻿Pathway_ID,Pathway_Name,Found_Genes,Total_Entities,p_value,FDR,Reactions_Found
+Pathway_ID,Pathway_Name,Found_Genes,Total_Entities,p_value,FDR,Reactions_Found
 R-HSA-6803157,Antimicrobial peptides,4,123,9.905287457823153e-05,0.00970718170866669,8
 R-HSA-2022377,Metabolism of Angiotensinogen to Angiotensins,2,27,0.0013206218380383827,0.05445603924384468,2
 R-HSA-1592389,Activation of Matrix Metalloproteinases,2,35,0.002197514977363868,0.05445603924384468,4

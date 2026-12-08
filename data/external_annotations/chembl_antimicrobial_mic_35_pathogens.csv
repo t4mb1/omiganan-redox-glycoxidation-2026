@@ -1,4 +1,4 @@
-﻿Compound,Target_Organism_or_Assay,count,median,min,max
+Compound,Target_Organism_or_Assay,count,median,min,max
 Omiganan·5HCl (MBI-226),Klebsiella pneumoniae,12,128.0,32.0,1024.0
 Omiganan·5HCl (MBI-226),Staphylococcus aureus,11,32.0,32.0,128.0
 Omiganan·5HCl (MBI-226),Escherichia coli,9,64.0,32.0,64.0

@@ -1,44 +1,67 @@
-# Methodology and Biophysical Equations Reference
+# Ecuaciones y Protocolos Metodológicos
 
-## 1. *In Vitro* Spectroscopy, Chloramines, and Colloidal Physics
+## 1. Espectroscopía *in vitro*, cloraminas y estabilidad coloidal
 
-### 1.1 Inner-Filter Effect (IFE) and Spectral Center of Mass (CSM)
-Primary and secondary optical attenuation is corrected over path-averaged absorbances:
-$$F_{\mathrm{corr}} = F_{\mathrm{obs}} \times 10^{(\mathrm{OD}_{\mathrm{ex}} + \mathrm{OD}_{\mathrm{em}})/2}$$
+### 1.1 Corrección de efecto filtro interno (IFE) y centro de masa espectral (CSM)
+La atenuación óptica primaria y secundaria se corrigió promediando las absorbancias a las longitudes de onda de excitación y emisión:
 
-Net indole fluorescence shifts are quantified via spectral center of mass (`315–450 nm`):
-$$\mathrm{CSM} = \frac{\sum \lambda_i I_i}{\sum I_i}$$
+```text
+F_corr = F_obs * 10^((OD_ex + OD_em) / 2)
+```
 
-### 1.2 TNB Colorimetric Chloramine Quantification (`412 nm`)
-Reaction of peptide or amino acid chloramines with 5-thio-2-nitrobenzoic acid (`TNB`, 2:1 stoichiometry):
-$$[\mathrm{Chloramine}]\ (\mu\mathrm{M}) = \frac{A_{412,\mathrm{blank}} - A_{412,\mathrm{sample}}}{2 \cdot \varepsilon_{412} \cdot l} \times \mathrm{DF} \times 10^6$$
-with $\varepsilon_{412} = 14{,}150\ \mathrm{M}^{-1}\mathrm{cm}^{-1}$, calibrated microplate optical path $l = 0.6\ \mathrm{cm}$ (`210 uL`), $\mathrm{DF} = 21$, and Row D official blank $A_{412,\mathrm{blank}} = 0.5898 \pm 0.0063\ \mathrm{AU}$.
+Los desplazamientos espectrales de fluorescencia indólica (`315-450 nm`) se cuantificaron mediante el centro de masa espectral (CSM):
 
-### 1.3 Multi-Wavelength Ångström Turbidity Law
-Log–log linear regression over $\lambda \in \{350, 405, 500\}\ \mathrm{nm}$:
-$$\ln \mathrm{OD}(\lambda) = \ln k - \alpha \ln \lambda$$
-discriminates pure UV chromophoric absorption ($\alpha > 4.0$) from Rayleigh scattering ($\alpha \approx 4.0$) and colloidal Mie aggregation ($\alpha \approx 2.0\text{–}3.2$).
+```text
+CSM = sum(lambda_i * I_i) / sum(I_i)
+```
 
----
+### 1.2 Cuantificación colorimétrica de cloraminas con TNB (412 nm)
+La oxidación del dianión 5-tio-2-nitrobenzoato (TNB, estequiometría 2:1) se calculó según Beer-Lambert:
 
-## 2. Cheminformatics & Peptidomimetic Engineering (`N = 72`)
+```text
+[Cloramina] (uM) = ((A412_blanco - A412_muestra) / (2 * epsilon_412 * l)) * FD * 10^6
+```
 
-### 2.1 Förster Resonance Energy Transfer (FRET)
-$$E_{\mathrm{FRET}} = \frac{1}{1 + (r / R_0)^6}$$
-with Förster radii $R_0 = 16.0\ \text{\AA}$ (Trp $\to$ argpyrimidine) and $11.2\ \text{\AA}$ (Trp $\to$ MG-H1).
+con `epsilon_412 = 14.150 M^-1 cm^-1`, paso óptico calibrado en microplaca `l = 0,6 cm` (`210 uL`), factor de dilución `FD = 21` y blanco oficial de reactivo (Fila D) `A412_blanco = 0,5898 +/- 0,0063 UA`.
 
-### 2.2 Membrane Binding Thermodynamics
-$$\Delta G_{\mathrm{bind}} = \Delta G_{\mathrm{if}}\ (\text{Wimley–White}) + \Delta G_{\mathrm{elec}}\ (\text{Gouy–Chapman},\ \Psi_0 = -40\ \mathrm{mV}) + \Delta G_{\mathrm{PPII}}\ (\text{(4}R\text{)-Flp})$$
-where $\Delta G_{\mathrm{elec}} = -0.621 \cdot Q_{\mathrm{net}}$ at physiological pH 7.4.
+### 1.3 Exponente espectral de Ångström por turbidimetría
+Regresión lineal log-log sobre `lambda` en `{350, 405, 500} nm`:
 
-### 2.3 Surrogate QSAR, MMPA, and SALI Design Cliffs (Theoretical Surface)
-- **Surrogate QSAR Sensitivity Model, MMPA, and SALI:** 5 regressor families (`RidgeCV`, `ElasticNetCV`, `SVR-RBF`, `RandomForest`, `GradientBoosting`) trained as a surrogate sensitivity model over the theoretical biophysical objective surface (`N = 72`, Nested 5-Fold CV) and strict Bemis–Murcko scaffold holdout (`N_train = 48`, `N_test = 24` hexafluorinated scaffold; baseline shift `Test R2 = -3.28` / `-0.33` in 2D RDKit with preserved rank order `r = 0.968`, `rho = 0.986`).
-- **MMPA / SALI:** 288 single-factor matched molecular pairs across 13 transformations and 2,420 pairs with Morgan `ECFP4` Tanimoto $\ge 0.60$ on the theoretical design surface (design cliffs):
-$$\mathrm{SALI}(i,j) = \frac{|\Delta \mathrm{Score}_{i,j}|}{1 - \mathrm{Tanimoto}_{\mathrm{ECFP4}}(i,j)}$$
+```text
+ln OD(lambda) = ln k - alpha * ln(lambda)
+```
+
+Este exponente permite distinguir absorción cromofórica UV pura (`alpha > 4,0`) de dispersión de Rayleigh (`alpha ~ 4,0`) y condensación coloidal de Mie (`alpha ~ 2,0-3,2`).
 
 ---
 
-## 3. 3D Structural Biophysics
+## 2. Quimioinformática y diseño combinatorio (N = 72)
 
-- **Decoupled AutoDock Vina v1.2.5 (`ELANE 3Q76`, `CTSG 1CGH`) & MMFF94s Strain:** `exhaustiveness = 8`, `20 A` cubic grid boxes centered on catalytic `Ser195`, evaluated at pH 7.4 on isolated `P1–P1'` dipeptide fragments (`Ac-P1-P1'-NHMe`). Empirical Vina affinity ($\Delta G_{\mathrm{dock}}$) and relative MMFF94s conformational strain ($\Delta E_{\mathrm{strain}}$) are reported independently (without unphysical linear summation) alongside close heavy-atom contacts ($\le 3.50\ \text{\AA}$).
-- **OpenMM Langevin MD (`310.15 K`):** `Amber14 + OBC2` implicit solvent, `4.0 fs` timestep with HMR ($m_{\mathrm{H}} = 1.5\ \mathrm{amu}$), `100 ps` equilibration + `5.0 ns` production per system (`25.0 ns` aggregate across 5 models). Standard `Amber14` maps non-canonical `OMG_072` residues onto their canonical L-topology (`I-L-K-F-P-W-W-P-F-K-K-R`), explicitly contrasting `OMG072_Control_Libre` (`k = 0`) against the preorganized `(4R)-Flp5/Flp8` `PPII` model ($k = 35\ \mathrm{kJ\,mol^{-1}\,rad^{-2}}$ at $\psi_0 = 145^\circ$).
+### 2.1 Transferencia de energía de resonancia de Förster (FRET)
+```text
+E_FRET = 1 / (1 + (r / R0)^6)
+```
+
+con radios de Förster `R0 = 16,0 Å` (par Trp -> argpirimidina) y `R0 = 11,2 Å` (par Trp -> MG-H1).
+
+### 2.2 Estimación teórica de partición en membranas bacterianas
+```text
+dG_bind = dG_if (Wimley-White) + dG_elec (Gouy-Chapman, Psi0 = -40 mV) + dG_PPII ((4R)-Flp)
+```
+
+donde `dG_elec = -0,621 * Q_net` a pH 7,4. Los valores de `dG_bind`, `MIC90`, `HC50`, `IS` y vida media proteolítica (`t1/2`) en las 72 variantes combinatorias (`OMG_001`-`OMG_072`) corresponden a estimaciones teóricas *in silico* para priorización racional antes de ensayos biológicos.
+
+### 2.3 Modelo sustituto QSAR, análisis MMPA y saltos SALI
+- **Modelo sustituto QSAR:** Cinco familias de regresión (`RidgeCV`, `ElasticNetCV`, `SVR-RBF`, `RandomForest`, `GradientBoosting`) ajustadas como modelo sustituto sobre la superficie teórica (`N = 72`, validación cruzada anidada de 5 pliegues) y partición externa por andamiajes de Bemis-Murcko (`N_train = 48`, `N_test = 24` reteniendo la subfamilia hexafluorada; `R^2_Test = -3,28` en modelo híbrido y `-0,33` en 2D RDKit por desplazamiento basal, conservando el orden de rango `r = 0,968`, `rho = 0,986`).
+- **MMPA y SALI sobre la superficie teórica:** 288 pares moleculares emparejados de factor único (13 transformaciones) y 2.420 pares con similitud Morgan `ECFP4 >= 0,60`:
+
+```text
+SALI(i, j) = |Score(i) - Score(j)| / (1 - Tanimoto_ECFP4(i, j))
+```
+
+---
+
+## 3. Biofísica estructural 3D
+
+- **Acoplamiento en elastasa (ELANE 3Q76) y catepsina G (CTSG 1CGH):** AutoDock Vina v1.2.5 (`exhaustiveness = 8`, cajas cúbicas de `20 Å` centradas en `Ser195`, pH 7,4) sobre fragmentos dipeptídicos aislados `Ac-P1-P1'-NHMe`. La afinidad empírica (`dG_dock`) y la tensión conformacional relativa calculada en `MMFF94s` (`dE_strain`) se reportan de manera independiente junto con los contactos atómicos pesados cercanos (`<= 3,50 Å`).
+- **Dinámica molecular de Langevin en OpenMM (310,15 K):** Solvente implícito `Amber14 / OBC2`, paso `4,0 fs` con repartición de masa de hidrógenos (`m_H = 1,5 uma`), `100 ps` de equilibración y `5,0 ns` de producción por sistema (`25,0 ns` totales en 5 modelos). Para los residuos no canónicos de `OMG_072` se empleó su topología canónica L equivalente (`I-L-K-F-P-W-W-P-F-K-K-R`), comparando directamente el control libre (`k = 0`) frente al modelo con conformación preorganizada tipo poliprolina II (`k = 35 kJ/(mol * rad^2)` en `psi0 = 145°` sobre las posiciones 5 y 8).

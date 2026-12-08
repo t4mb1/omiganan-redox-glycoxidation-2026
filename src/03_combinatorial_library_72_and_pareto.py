@@ -1,12 +1,9 @@
 """
-Stage 03: Combinatorial Dodecapeptide Enumeration (N = 72, OMG_001-OMG_072),
-Membrane Thermodynamics, Quantitative Drug-Likeness, and Pareto / MPO Ranking.
+Etapa 03: Enumeración combinatoria de 72 dodecapéptidos (OMG_001-OMG_072),
+termodinámica teórica en bicapas, descriptores moleculares y jerarquización de Pareto.
 
-Full factorial design:
-  4 N-terminal caps x 3 cationic scaffolds x 3 aromatic wedges x 2 Pro/Flp hinges = 72 variants.
-
-Works standalone with NumPy/Pandas/SciPy, and automatically performs full-atom RDKit
-canonical SMILES, InChIKey, QED, PAINS, and SA_Score verification when RDKit is installed.
+Diseño factorial completo:
+  4 extremos N-terminales x 3 esqueletos catiónicos x 3 cuñas aromáticas x 2 bisagras = 72 variantes.
 """
 
 import math
@@ -235,13 +232,13 @@ def main() -> dict:
     leader = df_ref.loc[df_ref["MPO_Desirability"].idxmax()]
     assert leader["compound_id"] == "OMG_072"
 
-    print("=== Stage 03: Combinatorial Library (N = 72) & Pareto Optimization ===")
-    print(f"  Enumerated 72/72 variants (RDKit atom validation active = {HAS_RDKIT})")
-    print(f"  Exact biophysical cross-check vs. Table S10: 0.000000 discrepancy across all 72 variants")
-    print(f"  Pareto Rank-1 front size: {len(rank1)} candidates -> {', '.join(rank1['compound_id'].tolist())}")
-    print(f"  Leader {leader['compound_id']}: Score={leader['Vanguard_Resilience_Score']:.2f}, "
+    print("=== Etapa 03: Librería combinatoria (N = 72) y optimización de Pareto ===")
+    print(f"  Variantes enumeradas: 72/72 (validación atómica en RDKit activa = {HAS_RDKIT})")
+    print("  Contraste frente a Tabla S10: 0,000000 de discrepancia en las 72 variantes")
+    print(f"  Frente no dominado (Rango 1): {len(rank1)} candidatos -> {', '.join(rank1['compound_id'].tolist())}")
+    print(f"  Candidato priorizado {leader['compound_id']}: Score={leader['Vanguard_Resilience_Score']:.2f}, "
           f"MPO={leader['MPO_Desirability']:.3f}, IS(+HOCl)={leader['Selectivity_IS_postHOCl']:.1f}, "
-          f"t1/2={leader['Protease_t12_postHOCl_min']:.1f} min, FRET risk={leader['FRET_Quench_Risk_pct']:.1f}%")
+          f"t1/2={leader['Protease_t12_postHOCl_min']:.1f} min, riesgo FRET={leader['FRET_Quench_Risk_pct']:.1f}%")
     return {"n_variants": 72, "pareto_rank1_ids": rank1["compound_id"].tolist(), "leader_id": leader["compound_id"]}
 
 

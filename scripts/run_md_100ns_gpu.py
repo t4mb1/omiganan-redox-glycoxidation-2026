@@ -1,12 +1,10 @@
 """
-Optional 100 ns GPU Production & Full Non-Canonical Residue Parameterization Template.
+Plantilla opcional para producción de dinámica molecular a 100 ns en GPU CUDA (OpenMM).
 
-Designed for Linux/Windows workstations with CUDA GPU and optional OpenFF Toolkit
-(`openff-toolkit` + `openmmforcefields`) to simulate full 100 ns trajectories of
-native omiganan and full-atom non-canonical OMG_072 (Me2N-D-Ile, Dab, Orn, Har,
-Phe(4F), (4R)-Flp, Trp(5F)) without external dihedral restraints.
+Permite extender las trayectorias en solvente implícito (GBn2/OBC2) o explorar
+parametrización con OpenFF Toolkit en estaciones de trabajo con soporte CUDA.
 
-Usage:
+Uso:
   python scripts/run_md_100ns_gpu.py --ns 100 --platform CUDA
 """
 
@@ -50,7 +48,7 @@ def run_canonical_backbone_100ns(prod_ns: float, platform_name: str, out_dir: Pa
     prod_steps = int(prod_ns * 1e6 / 4.0)
     report_interval = max(1, prod_steps // 1000)
 
-    print(f"Equilibrating 500 ps on {platform_name}...")
+    print(f"Equilibrando 500 ps en {platform_name}...")
     sim.step(equil_steps)
     sim.reporters.append(
         app.DCDReporter(str(out_dir / f"OMG072_unrestrained_{int(prod_ns)}ns.dcd"), report_interval)
@@ -68,7 +66,7 @@ def run_canonical_backbone_100ns(prod_ns: float, platform_name: str, out_dir: Pa
     )
     t0 = time.perf_counter()
     sim.step(prod_steps)
-    print(f"Completed {prod_ns} ns in {(time.perf_counter() - t0) / 60.0:.2f} min.")
+    print(f"Simulación de {prod_ns} ns completada en {(time.perf_counter() - t0) / 60.0:.2f} min.")
 
 
 def main() -> None:

@@ -1,17 +1,6 @@
 """
-Stage 05: 3D Structural Biophysics — Protease Active-Site Contact Auditing
-(ELANE PDB 3Q76 & CTSG PDB 1CGH), Decoupled AutoDock Vina / MMFF94s Strain
-Analysis, and Nanosecond-Scale OpenMM 310.15 K Implicit-Solvent (OBC2) MD.
-
-Directly reads the 3D PDB receptors, docked SDF poses of isolated P1-P1' motifs,
-and multi-frame nanosecond OpenMM PDB trajectories (Amber14 / OBC2) stored under structures/ to recompute:
-  1. Heavy-atom interatomic minimum distances (<= 3.50 A and <= 4.50 A) between
-     every docked motif and catalytic/S1 residues in ELANE and CTSG.
-  2. Independent empirical Vina docking scores (dG_dock) and relative MMFF94s
-     conformational strain indices (dE_strain) without invalid linear summation.
-  3. Trajectory C-alpha RMSD, per-residue RMSF, radius of gyration (Rg), and
-     Pos 6-7 diad distance across all 5 simulated peptide states (including the
-     unrestrained k = 0 OMG_072 control vs. preorganized PPII model).
+Etapa 05: Auditoría de contactos en sitios activos de proteasas (ELANE 3Q76 y CTSG 1CGH),
+métricas desacopladas de AutoDock Vina / tensión MMFF94s y dinámica molecular a 310,15 K.
 """
 
 from pathlib import Path
@@ -183,14 +172,13 @@ def audit_openmm_trajectories() -> dict:
 def main() -> dict:
     dock = audit_protease_docking_contacts()
     md = audit_openmm_trajectories()
-    print(f"=== Stage 05: 3D Protease Contacts & {md['duration_ns']:.1f} ns OpenMM 310.15 K Implicit-Solvent (OBC2) MD ===")
-    print(f"  ELANE (3Q76) Cl2N-Ile1 -> Gly193 oxyanion distance = {dock['ELANE_HOCl50_Gly193_contact_A']} A (decoupled Vina + MMFF94s strain)")
-    print(f"  CTSG (1CGH) OMG_072 decoy -> Ser195 distance = {dock['CTSG_OMG072_decoy_Ser195_contact_A']} A")
-    print(f"  Audited contact matrix: {dock['n_close_contacts_3p5A']} close contacts (<= 3.50 A) out of {dock['n_active_site_pairs_4p5A']} pairs")
+    print(f"=== Etapa 05: Contactos en proteasas y dinámica OpenMM OBC2 ({md['duration_ns']:.1f} ns, 310,15 K) ===")
+    print(f"  ELANE (3Q76) Cl2N-Ile1 -> distancia a Gly193 (oxianión) = {dock['ELANE_HOCl50_Gly193_contact_A']} A")
+    print(f"  CTSG (1CGH) señuelo OMG_072 -> distancia a Ser195 = {dock['CTSG_OMG072_decoy_Ser195_contact_A']} A")
+    print(f"  Matriz de contactos auditada: {dock['n_close_contacts_3p5A']} contactos cercanos (<= 3,50 A) de {dock['n_active_site_pairs_4p5A']} pares")
     print(
-        f"  OpenMM 310.15 K MD ({md['duration_ns']:.1f} ns OBC2): Oxidized Rg delta = {md['oxidized_Rg_amber14_pct']}%; "
-        f"OMG_072 Free Control (k=0) hinge RMSF delta = {md['OMG072_free_hinge_RMSF_pct']}%, "
-        f"PPII-preorganized model = {md['OMG072_ppii_hinge_RMSF_pct']}%"
+        f"  Dinámica OpenMM ({md['duration_ns']:.1f} ns OBC2): delta Rg oxidado = {md['oxidized_Rg_amber14_pct']}%; "
+        f"RMSF 5/8 OMG_072 libre (k=0) = {md['OMG072_free_hinge_RMSF_pct']}%, modelo PPII = {md['OMG072_ppii_hinge_RMSF_pct']}%"
     )
     return {"docking": dock, "md": md}
 

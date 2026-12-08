@@ -1,4 +1,4 @@
-﻿Transformacion,Eje_Estructural,Origen_ID,Destino_ID,Similitud_Tanimoto,Resiliencia_Origen,Resiliencia_Destino,Delta_Resiliencia,Delta_cLogP,Delta_log10_IS_postHOCl,Delta_t12_min
+Transformacion,Eje_Estructural,Origen_ID,Destino_ID,Similitud_Tanimoto,Resiliencia_Origen,Resiliencia_Destino,Delta_Resiliencia,Delta_cLogP,Delta_log10_IS_postHOCl,Delta_t12_min
 "[Bisagra Pro] L-Pro (5,8) → (4R)-Flp (5,8)",Bisagra Pro,OMG_071,OMG_072,0.8649,88.4,93.96,5.56,-0.104,0.202,122.5
 [Esqueleto Catiónico] KKRR (Var. 3) → Dab-Orn-Har,Esqueleto Catiónico,OMG_066,OMG_072,0.9434,88.06,93.96,5.9,-0.695,0.166,162.5
 [Extremo N] Me₂N-L-Ile1 → Me₂N-D-Ile1,Extremo N,OMG_054,OMG_072,1.0,91.61,93.96,2.35,0.0,0.026,259.3

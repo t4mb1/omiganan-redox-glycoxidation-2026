@@ -1,11 +1,6 @@
 """
-Regenerate Hardened Publication Figures (300 DPI) for Thesis & Repository:
-  - Figure 07: 12-state chemical atlas ('Alisina' corrected)
-  - Figure 09: Multi-objective Pareto & Surrogate QSAR parity (fixed 'HOCl', synced MPO D=0.46)
-  - Figure S08: Surrogate QSAR Bemis-Murcko scaffold extrapolation & standardized betas
-  - Figure S09: Crippen LogP atomic attribution maps (non-overlapping wrapped headers)
-  - Figure 11: Decoupled Vina/MMFF94s protease biophysics + 10 ns OpenMM 310.15 K RMSF (5 systems)
-  - Figure 00: Graphical abstract updated to nanosecond implicit-solvent MD & surrogate QSAR
+Script reproducible para la generación a 300 DPI de las figuras principales y suplementarias
+(Figuras 00, 04, 07, 09, 10, 11, S08, S09 y S13) a partir de las tablas CSV y estructuras 3D.
 """
 
 import io
@@ -556,7 +551,7 @@ def build_figure_11() -> Path:
 
 
 # ==============================================================================
-# 6. FIGURE 00: Graphical Abstract (Hardened Summary)
+# 6. FIGURA 00: Resumen gráfico mecanístico y diseño in silico (OMG_072)
 # ==============================================================================
 def build_figure_00() -> Path:
     df_md = pd.read_csv(DATA_COMP / "openmm_langevin_md_310K_summary.csv").set_index("Sistema_MD_310K")

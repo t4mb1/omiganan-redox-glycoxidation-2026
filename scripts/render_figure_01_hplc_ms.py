@@ -1,6 +1,6 @@
 """
-Reproducible Stage 01B: Regenerate Figure 1 (RP-HPLC CH9 240 nm & CH10 280 nm + ESI-ITMS)
-at 300 DPI directly from repository CSV and clean MS panel asset.
+Generación de la Figura 1 a 300 DPI: perfil cromatográfico RP-HPLC (CH9 a 240 nm
+y CH10 a 280 nm) junto al espectro de masas ESI-ITMS del omiganán sintético.
 """
 
 from pathlib import Path
@@ -131,7 +131,7 @@ def main() -> None:
     FIG_OUT.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(FIG_OUT, dpi=300, facecolor="#FFFFFF")
     plt.close(fig)
-    print(f"Regenerated Figure 1 (CH9 240 nm / CH10 280 nm): {FIG_OUT}")
+    print(f"Figura 1 generada (CH9 240 nm / CH10 280 nm): {FIG_OUT}")
 
 
 if __name__ == "__main__":

@@ -1,4 +1,4 @@
-﻿Target,Feature_Set,Model,Validation_Protocol,N_Train,N_Test,N_Features,Train_CV_R2,Train_CV_RMSE,Train_CV_r,Test_R2,Test_RMSE,Test_MAE,Test_Pearson_r,Test_Spearman_rho
+Target,Feature_Set,Model,Validation_Protocol,N_Train,N_Test,N_Features,Train_CV_R2,Train_CV_RMSE,Train_CV_r,Test_R2,Test_RMSE,Test_MAE,Test_Pearson_r,Test_Spearman_rho
 Vanguard_Resilience_Score,2D Descriptors,RidgeCV,Nested_5Fold_CV,58,72,11,0.994,1.786,0.997,0.994,1.793,1.422,0.997,0.997
 Vanguard_Resilience_Score,Hybrid (2D + Biophysics),RidgeCV,Nested_5Fold_CV,58,72,14,0.994,1.79,0.997,0.994,1.791,1.404,0.997,0.997
 Vanguard_Resilience_Score,Full Hybrid (2D + Biophysics + FP),RidgeCV,Nested_5Fold_CV,58,72,74,0.994,1.79,0.997,0.994,1.773,1.44,0.997,0.997

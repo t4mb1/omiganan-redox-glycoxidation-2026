@@ -1,100 +1,94 @@
-# Oxidative and Glycoxidative Remodeling of Omiganan (`omiganan-redox-glycoxidation-2026`)
+# Remodelamiento Oxidativo y Glicoxidativo del Omiganán (`omiganan-redox-glycoxidation-2026`)
 
-Reproducible bioinformatics, cheminformatics, 3D structural biophysics, and *in vitro* biostatistics pipeline accompanying the B.Sc. Biotechnology thesis:
-
-> **Efecto de la modificación oxidativa y glicoxidativa sobre la estructura, agregación y función del péptido antimicrobiano omiganán**  
-> Sebastián Andrés Tamburini Arcos — Escuela de Biotecnología, Facultad de Ciencias, Ingeniería y Tecnología, Universidad Mayor, Santiago, Chile (2026).
-
-This repository provides all curated experimental measurements, external database annotations, combinatorial peptidomimetic datasets (`OMG_001`–`OMG_072`), 3D coordinates/trajectories, docked protease complexes, publication figures, and portable verification scripts required for peer reviewers and thesis committee members to inspect and replicate every quantitative finding.
+**Tesis de Pregrado en Biotecnología**  
+**Título:** *Efecto de la modificación oxidativa y glicoxidativa sobre la estructura, agregación y función del péptido antimicrobiano omiganán*  
+**Autor:** Sebastián Andrés Tamburini Arcos  
+**Institución:** Escuela de Biotecnología, Facultad de Ciencias, Ingeniería y Tecnología, Universidad Mayor, Santiago, Chile (2026)
 
 ---
 
-## Scientific Scope and Key Findings
+## Resumen del proyecto
 
-Trp/Arg-rich antimicrobial dodecapeptides such as clinical **omiganan** (`MBI-226`, `ILRWPWWPWRRK-NH2`) face severe chemical stress in infected and inflamed wounds from neutrophil myeloperoxidase-derived **hypochlorous acid (`HOCl`)** and reactive alpha-dicarbonyls (**methylglyoxal `MGO`**, **glyoxal**). Integrating *in vitro* spectroscopy/DLS with multi-scale *in silico* engineering establishes four core mechanisms:
-
-1. **Biphasic Indole Oxidation & DLVO Colloidal Collapse (`HOCl`):** Four Trp residues act as a sacrificial redox sink that suppresses free chloramines up to a `1:20` molar ratio (`0.0 uM eq.` vs `467.6 uM eq.` in L-lysine, *p* = `2.38e-6`). Saturation at `1:50` (`405.5 +/- 103.0 uM eq.`) chlorinates free amines (`Cl2N-Ile1`), collapses electrostatic repulsion, and yields monodisperse Mie spheres (`733.8–1062.3 nm`, `PDI < 0.20`).
-2. **Dicarbonyl Divergence (`MGO` vs. Glyoxal vs. Glucose):** Glucose shows chemical inertness over `120 h`, whereas `MGO` drives superlinear argpyrimidine formation (ANOVA `F = 45.63`, *p* = `2.24e-5`) and Förster resonance energy transfer (`FRET`) indole quenching, and glyoxal promotes intermolecular cross-linking (`39.2x` DLS `DCR` increase at `120 h`; macroscopic precipitation at `100 uM`).
-3. **Protease Sensitization (`ELANE` / `CTSG`):** N-terminal dichlorination abates `ELANE` (`PDB 3Q76`) binding strain (`17.44 -> 1.57 kcal/mol`) and positions `Cl2N-Ile1` `2.02 A` from the `Gly193` oxyanion hole.
-4. **Combinatorial Engineering of `OMG_072` (`N = 72`):** Full-factorial enumeration across 4 N-caps, 3 cationic scaffolds, 3 aromatic wedges, and 2 proline hinges (`OMG_001`–`OMG_072`) converges on **`OMG_072`** as the Pareto Rank-1 leader (`MPO = 0.990`), outperforming both native omiganan (`OMG_001`) and canonical Variant 3 (`OMG_045`):
-
-| Peptide Variant | Sequence | Net Charge (pH 7.4) | `dG_bind` post-`HOCl` (kcal/mol) | `IS` post-`HOCl` (`HC50/MIC90`) | Protease `t1/2` (min) | FRET Quenching Risk (%) | Resilience Score / Pareto |
-| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **`OMG_001`** (Native Omiganan) | `H-I-L-R-W-P-W-W-P-W-R-R-K-NH2` | `+4.80` | `+2.26` | `0.6` | `9.5` | `96.4%` | `8.30` (Rank 8) |
-| **`OMG_045`** (Canonical Variant 3) | `Me2N-I-L-K-F-P-W-W-P-F-K-R-R-NH2` | `+4.90` | `-3.53` | `35.5` | `81.5` | `12.2%` | `63.55` (Rank 3) |
-| **`OMG_072`** (Pareto Leader, theoretical) | `Me2N-dI-L-Dab-Phe(4F)-Flp-Trp(5F)-Trp(5F)-Flp-Phe(4F)-Dab-Orn-Har-NH2` | `+4.82` | **`-6.83`** | **`393.1`** | **`437.6`** | **`1.4%`** | **`93.96` (Rank 1)** |
-
-*Note on RP-HPLC & Methodological Scope:* Analytical RP-HPLC characterization (`Figure 1A`, `t_R = 37.8 min`) monitors PDA channels **`CH9` (`240 nm`, blue trace — peptide/aromatic absorption shoulder selected to avoid PDA saturation at semi-preparative load)** and **`CH10` (`280 nm`, red trace)**. Chemical modifications and colloidal aggregation (26 DLS samples) were measured experimentally *in vitro*, whereas `dG_bind`, `MIC90`, `HC50`, `IS`, and `t1/2` across `OMG_001`–`OMG_072` are theoretical *in silico* estimates pending stepwise experimental validation (`OMG_045 -> OMG_054/OMG_071 -> OMG_072`). QSAR models (`RidgeCV` `R2_CV = 0.994`) serve strictly as **surrogate sensitivity models** over the biophysical design space, AutoDock Vina `dG_dock` and MMFF94s `dE_strain` are reported independently on isolated `P1–P1'` fragments, and OpenMM Langevin MD (`Amber14 / OBC2`, `310.15 K`, `5.0 ns/system`, `25.0 ns` total) maps non-canonical `OMG_072` residues onto their canonical L-surrogate topology (`I-L-K-F-P-W-W-P-F-K-K-R`) and explicitly contrasts `OMG072_Control_Libre (k = 0)` against the preorganized `PPII` model (`psi0 = 145 deg`). For optional extended `100 ns` explicit-GPU runs, see [`scripts/run_md_100ns_gpu.py`](scripts/run_md_100ns_gpu.py).
+Este repositorio reúne los datos experimentales, tablas computacionales, estructuras tridimensionales, figuras y código reproducible asociados a la tesis sobre el dodecapéptido catiónico omiganán (`ILRWPWWPWRRK-NH2`). En la etapa experimental *in vitro*, el péptido se sintetizó en fase sólida (`Fmoc/tBu`), se verificó mediante cromatografía líquida de alta eficacia (`RP-HPLC`, canales PDA `CH9` a `240 nm` —hombro de absorción peptídica/aromática seleccionado para evitar saturación en carga semipreparativa— y `CH10` a `280 nm`) y espectrometría de masas (`ESI-ITMS`, `1.779,4 Da`), y se sometió a estrés oxidativo agudo por ácido hipocloroso (`HOCl`, relaciones `1:1` a `50:1`) y glicoxidativo crónico (`1:100`, `0-120 h` con D-glucosa, metilglioxal y glioxal), cuantificando modificaciones químicas y estabilidad coloidal por espectroscopía de fluorescencia, ensayo de cloraminas con `TNB`, turbidimetría espectral de Ångström y 26 mediciones validadas de dispersión dinámica de luz (`DLS`) a `20 µM`. A partir de estos hallazgos, la etapa computacional *in silico* integró balance estequiométrico elemental (`R1-R6`), análisis `SASA/FRET`, evaluación factorial de 72 variantes peptidomiméticas (`OMG_001`–`OMG_072`) mediante un modelo sustituto `RidgeCV`, pares moleculares emparejados (`MMPA`), acantilados de diseño (`SALI`), acoplamiento desacoplado (`AutoDock Vina` y tensión `MMFF94s`) en fragmentos `P1-P1'` frente a elastasa (`ELANE`) y catepsina G (`CTSG`), y dinámica molecular de Langevin de `5,0 ns` por sistema en solvente implícito (`Amber14/OBC2`, `310,15 K`), priorizando al candidato teórico `OMG_072` para una validación experimental escalonada (`OMG_045 -> OMG_054/OMG_071 -> OMG_072`).
 
 ---
 
-## Repository Structure
+## Estructura del repositorio
 
 ```text
 omiganan-redox-glycoxidation-2026/
 ├── data/
-│   ├── experimental/              # RP-HPLC, glycoxidation, HOCl, TNB 96-well A412, and strictly 26 validated DLS samples
-│   ├── external_annotations/      # PubChem, stoichiometry R1-R6, ChEMBL, wound proteome atlas, Reactome pathways
-│   └── computed_tables/           # SASA/FRET, 72-variant catalog, QSAR benchmarks, 288 MMPA pairs, SALI, Vina, MD
+│   ├── experimental/              # Datos crudos y procesados in vitro (RP-HPLC, fluorescencia, TNB y 26 muestras DLS)
+│   ├── external_annotations/      # Anotaciones PubChem, estequiometría R1-R6, ChEMBL, Reactome y aductos
+│   └── computed_tables/           # SASA/FRET, librería de 72 variantes, modelo sustituto QSAR, MMPA, SALI, docking y MD
 ├── structures/
-│   ├── peptides_and_nmr_templates/# 3D PDB models (1QXQ/1G89 NMR templates, MMFF94s, OpenMM minimized states, OMG_072)
-│   ├── openmm_trajectories_310K/  # Multi-frame 310.15 K Langevin MD trajectories (Amber14 + OBC2)
-│   ├── protease_docking_and_alphafold/ # Protonated ELANE (3Q76), CTSG (1CGH), docked SDF/PDBQT poses, AlphaFold v6 CIFs
-│   └── pymol_sessions_and_mechanisms/  # Interactive PyMOL sessions (.pse) and ACS-1996 ChemDraw schemes (.cdxml)
+│   ├── peptides_and_nmr_templates/# Coordenadas 3D minimizadas y plantillas RMN (1QXQ, 1G89, Nativo, Var. 3, OMG_072)
+│   ├── openmm_trajectories_310K/  # Trayectorias PDB de dinámica molecular de 5,0 ns a 310,15 K (Amber14/OBC2)
+│   ├── protease_docking_and_alphafold/ # Receptores ELANE (3Q76), CTSG (1CGH), poses acopladas y modelos AlphaFold
+│   └── pymol_sessions_and_mechanisms/  # Sesiones PyMOL (.pse), renders 3D y esquemas químicos (.cdxml)
 ├── figures/
-│   ├── main_manuscript/           # 300-DPI main thesis figures (Figure_00 to Figure_11)
-│   └── supplementary_annex/       # 300-DPI supplementary figures (Figure_S01 to Figure_S13)
-├── scripts/                         # Utility scripts: Figure regeneration, 100 ns GPU MD template, and cross-audit (`audit_consistency.py`)
-├── src/                             # Path-portable replication scripts (Stages 01-06, 05b nanosecond MD, run_all_verifications.py)
-├── docs/                          # Thesis Traceability Map (ES <-> EN) and Mathematical Equations Reference
-├── CITATION.cff
-├── LICENSE                        # MIT License
-├── environment.yml
-├── requirements.txt
-└── README.md
+│   ├── main_manuscript/           # Figuras principales de la tesis a 300 DPI (Figure_00 a Figure_11)
+│   └── supplementary_annex/       # Figuras del anexo suplementario a 300 DPI (Figure_S01 a Figure_S13)
+├── src/                           # Scripts modulares de verificación y análisis (Etapas 01 a 06 y MD de 5,0 ns)
+├── scripts/                       # Scripts auxiliares para generación de figuras, auditoría y corrida GPU de 100 ns
+├── docs/                          # Ecuaciones metodológicas y mapa de trazabilidad con la tesis
+├── CITATION.cff                   # Metadatos de citación
+├── LICENSE                        # Licencia MIT
+├── environment.yml                # Entorno Conda completo
+└── requirements.txt               # Dependencias Python
 ```
 
 ---
 
-## Quickstart & One-Command Replication
+## Guía rápida de contenido (Qué genera qué)
 
-### 1. Environment Setup
-The core verification pipeline (`Stages 01–06`) requires only standard scientific Python (`numpy`, `scipy`, `pandas`, `matplotlib`, `pillow`). Full-atom SMILES/QED/PAINS re-generation and live QSAR regression additionally activate when `rdkit` and `scikit-learn` are present.
+| Script | Entradas principales | Tablas CSV / Estructuras asociadas | Figuras y secciones de la tesis |
+| :--- | :--- | :--- | :--- |
+| [`src/01_in_vitro_biostatistics_and_dls_qc.py`](src/01_in_vitro_biostatistics_and_dls_qc.py) | `data/experimental/*.csv` | `rp_hplc_chromatogram_ch9_ch10.csv`, `glycoxidation_kinetics_0_120h.csv`, `hocl_biphasic_oxidation_0_60min.csv`, `tnb_chloramine_96well_raw_a412.csv`, `dls_26_validated_measurements.csv` | Secciones `3.1-3.5`, `4.1-4.5`; `Tablas 1-6`, `S1-S4`; `Figuras 1-6`, `S1-S3` |
+| [`src/02_reaction_stoichiometry_and_fret_sasa.py`](src/02_reaction_stoichiometry_and_fret_sasa.py) | `reaction_stoichiometry_prochirality_R1_R6.csv`, `1QXQ_NMR_reference_CP11.pdb` | `sasa_and_fret_network_native_1qxq.csv`, `chemical_adducts_12_states.csv` | Secciones `3.6.1`, `4.6.1`; `Tablas 7, S5-S9`; `Figuras 7, 8, S4-S6` |
+| [`src/03_combinatorial_library_72_and_pareto.py`](src/03_combinatorial_library_72_and_pareto.py) | Diseño factorial `4 x 3 x 3 x 2` | `combinatorial_library_72_dodecapeptides.csv` | Secciones `3.6.3`, `4.6.3`; `Tablas 8, S10`; `Figuras 9A-B, S7` |
+| [`src/04_qsar_benchmark_mmpa_and_sali.py`](src/04_qsar_benchmark_mmpa_and_sali.py) | `combinatorial_library_72_dodecapeptides.csv` | `qsar_nested_5fold_benchmark_25_models.csv`, `qsar_bemis_murcko_scaffold_extrapolation.csv`, `mmpa_single_factor_288_pairs.csv`, `sali_top30_activity_cliffs.csv` | Secciones `3.6.3`, `4.6.3`; `Tablas 9, S11, S12A-B`; `Figuras 9C-D, 10, S8, S9` |
+| [`src/05b_run_openmm_nanosecond_md.py`](src/05b_run_openmm_nanosecond_md.py) | `1QXQ_NMR_reference_CP11.pdb` | `openmm_langevin_md_310K_summary.csv`, `openmm_ns_timeseries_310K.csv`, `openmm_ns_per_residue_rmsf.csv`, trayectorias PDB en `structures/openmm_trajectories_310K/` | Secciones `3.6.4`, `4.6.4`; `Tabla 10`; `Figuras 11C, S12` |
+| [`src/05_3d_biophysics_docking_contacts_and_md.py`](src/05_3d_biophysics_docking_contacts_and_md.py) | Receptores `3Q76`/`1CGH`, poses `.sdf`, trayectorias OpenMM | `autodock_vina_protease_docking_and_strain.csv`, `active_site_heavy_atom_contacts_elane_ctsg.csv`, `openmm_langevin_md_310K_summary.csv` | Secciones `3.6.4`, `4.6.4`; `Tablas 10, S13, S14A-B`; `Figuras 11, S10-S13` |
+| [`src/06_generate_publication_figures.py`](src/06_generate_publication_figures.py) | Tablas CSV en `data/` | Gráficos de control en `figures/reproduced_check/` | Control visual rápido |
+| [`scripts/render_figure_01_hplc_ms.py`](scripts/render_figure_01_hplc_ms.py) | `rp_hplc_chromatogram_ch9_ch10.csv`, `esi_itms_clean_panel.png` | `Figure_01_Analytical_Characterization_RP_HPLC_ESI_ITMS.png` | `Figura 1` (RP-HPLC `CH9` 240 nm / `CH10` 280 nm y ESI-ITMS) |
+| [`scripts/render_manuscript_figures.py`](scripts/render_manuscript_figures.py) | Tablas CSV y modelos PyMOL 3D | Figuras `00`, `04`, `07`, `09`, `10`, `11`, `S08`, `S09` y `S13` a 300 DPI | Figuras principales y suplementarias correspondientes |
+| [`scripts/audit_consistency.py`](scripts/audit_consistency.py) | Tablas CSV, figuras PNG y documentación | Informe de verificación en consola | Control cruzado de integridad del repositorio |
+
+---
+
+## Referentes y estimaciones teóricas *in silico* (`N = 72`)
+
+Los parámetros funcionales (`dG_bind`, `MIC90`, `HC50`, `IS` y `t1/2`) corresponden a estimaciones teóricas obtenidas mediante modelamiento biofísico para orientar la síntesis y validación experimental. En el acoplamiento molecular se reportan de forma independiente la afinidad empírica (`dG_dock`) y la tensión relativa `MMFF94s` (`dE_strain`) sobre fragmentos `P1-P1'` aislados; en la dinámica molecular a `5,0 ns` (`Amber14/OBC2`, `310,15 K`), los residuos no canónicos de `OMG_072` se mapearon sobre su topología canónica L equivalente (`I-L-K-F-P-W-W-P-F-K-K-R`) comparando el control libre (`k = 0`) con el modelo preorganizado `PPII` (`psi0 = 145°`). Para simulaciones extendidas de `100 ns` con GPU CUDA se incluye [`scripts/run_md_100ns_gpu.py`](scripts/run_md_100ns_gpu.py).
+
+| Variante | Secuencia | Carga neta (pH 7,4) | `dG_bind` post-`HOCl` (kcal/mol) | `IS` teórico post-`HOCl` | `t1/2` teórico (min) | Riesgo FRET (%) | Score (Rango Pareto) |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`OMG_001`** (Omiganán nativo) | `H-Ile-L-R-W-P-W-W-P-W-R-R-K-NH2` | `+4,80` | `+2,26` | `0,6` | `9,5` | `96,4 %` | `8,30` (`8`) |
+| **`OMG_045`** (Variante 3 canónica) | `Me2N-Ile-L-K-F-P-W-W-P-F-K-R-R-NH2` | `+4,90` | `-3,53` | `35,5` | `81,5` | `12,2 %` | `63,55` (`3`) |
+| **`OMG_072`** (Candidato priorizado) | `Me2N-dIle-L-Dab-Phe(4F)-Flp-Trp(5F)2-Flp-Phe(4F)-Dab-Orn-Har-NH2` | `+4,82` | `-6,83` | `393,1` | `437,6` | `1,4 %` | `93,96` (`1`) |
+
+---
+
+## Instalación y ejecución
 
 ```bash
 git clone https://github.com/t4mb1/omiganan-redox-glycoxidation-2026.git
 cd omiganan-redox-glycoxidation-2026
 
-# Option A: Minimal core stack
+# Instalación con pip (dependencias principales; agregar rdkit, scikit-learn, openmm y pdbfixer para módulos 3D)
 pip install -r requirements.txt
 
-# Option B: Full cheminformatics & MD stack via Conda
+# O bien mediante Conda con el entorno completo
 conda env create -f environment.yml
 conda activate omiganan-redox-2026
-```
 
-### 2. Run Full Pipeline Audit
-```bash
+# Ejecutar la verificación completa del repositorio
 python src/run_all_verifications.py
+python scripts/audit_consistency.py
 ```
 
-Individual modules can also be executed independently:
-- `python src/01_in_vitro_biostatistics_and_dls_qc.py` — RP-HPLC (`CH9 = 240 nm`, `CH10 = 280 nm`) verification, 120 h ANOVA/Tukey HSD, HOCl biphasic & Ångström analysis, TNB *t*-test, and strict 26-sample DLS audit (`18.9x` `120 h/0 h` intraserie; `39.2x` vs. `120 h` control).
-- `python src/02_reaction_stoichiometry_and_fret_sasa.py` — Exact elemental conservation (`Δatoms = 0`) for reactions `R1–R6` and 3D Trp–Arg FRET calculations from `1QXQ` / minimized coordinates.
-- `python src/03_combinatorial_library_72_and_pareto.py` — Full-factorial enumeration (`4 x 3 x 3 x 2 = 72`), theoretical biophysical scoring, and multi-objective Pareto ranking.
-- `python src/04_qsar_benchmark_mmpa_and_sali.py` — Surrogate QSAR sensitivity analysis (`RidgeCV` Nested 5-Fold `R2 = 0.994`), Bemis-Murcko scaffold rank preservation (`r = 0.968`, `rho = 0.986`), 288 MMPA pairs, and top SALI discontinuities on the theoretical design surface.
-- `python src/05_3d_biophysics_docking_contacts_and_md.py` — Direct parsing of protease PDBs (`3Q76`, `1CGH`), docked `.sdf` poses (`71/108` contacts `<= 3.50 A`, `Gly193` `2.02 A`), decoupled Vina `dG_dock` / MMFF94s `dE_strain` on isolated `P1–P1'` fragments, and `5.0 ns/system` (`25.0 ns` total) `310.15 K` OpenMM `Amber14/OBC2` trajectory geometry (`OMG072_Control_Libre k = 0` vs `PPII`).
-- `python src/05b_run_openmm_nanosecond_md.py` — Runs the packed 5-system `5.0 ns/system` implicit-solvent (`Amber14/OBC2`) MD protocol and regenerates `Figure S12`.
-- `python scripts/audit_consistency.py` — Automated cross-audit verifying CSV, figure, README, and manuscript consistency (`[PASS]` = exit `0`).
-- `python src/06_generate_publication_figures.py` — Renders verification plots into `figures/reproduced_check/`.
-
 ---
 
-## Data Integrity & Traceability Notes
-- **Strict 26-Sample DLS Policy:** Every DLS analysis in this repository strictly uses the **26 effectively worked measurements at 20 uM** (`20` chronic glycoxidation `0–120 h` + `6` acute `HOCl` `0–24 h`), excluding the 54 exploratory pre-screen runs.
-- **Thesis Cross-Reference:** Complete Spanish-to-English mapping from Thesis Sections `3.1`–`4.6`, Main Tables `Tabla 1`–`Tabla 10`, Main Figures `Figura 1`–`Figura 11`, Supplementary Tables `Tabla S1`–`Tabla S15`, and Supplementary Figures `Figura S1`–`Figura S13` is documented in [`docs/THESIS_TRACEABILITY_MAP.md`](docs/THESIS_TRACEABILITY_MAP.md).
+## Agradecimientos y licencia
 
----
-
-## Funding & Acknowledgments
-This research was supported by ANID Chile and institutional grants **Fondecyt Regular 1241229**, **Fondecyt Regular 1260967**, and **Avanza UC AV25006**.
+Esta investigación contó con el financiamiento de los proyectos **ANID Fondecyt Regular 1241229**, **ANID Fondecyt Regular 1260967** y **Avanza UC AV25006**. El código y las tablas procesadas se distribuyen bajo [Licencia MIT](LICENSE).

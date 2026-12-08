@@ -1,9 +1,9 @@
 """
-Master One-Command Replication & Verification Runner.
+Script maestro de verificación secuencial (Etapas 01 a 06).
 
-Executes Stages 01 through 06 sequentially and validates all experimental,
-chemoinformatics, QSAR/MMPA/SALI, protease docking, and 310.15 K OpenMM MD outputs
-against the published thesis benchmarks.
+Ejecuta los seis módulos de verificación y contrasta los resultados experimentales,
+quimioinformáticos, del modelo sustituto QSAR, acoplamiento en proteasas y dinámica
+molecular a 310,15 K frente a las tablas de referencia del proyecto.
 """
 
 import importlib
@@ -25,13 +25,13 @@ def main() -> None:
         "06_generate_publication_figures",
     ]
     print("=================================================================")
-    print("  Omiganan Redox & Glycoxidation Bioinformatics Pipeline (2026)")
+    print("  Omiganán: Verificación Experimental y Computacional (2026)")
     print("=================================================================\n")
     for mod_name in stages:
         mod = importlib.import_module(mod_name)
         mod.main()
         print()
-    print("ALL VERIFICATION STAGES COMPLETED SUCCESSFULLY.")
+    print("VERIFICACIÓN COMPLETA FINALIZADA SIN DISCREPANCIAS.")
 
 
 if __name__ == "__main__":

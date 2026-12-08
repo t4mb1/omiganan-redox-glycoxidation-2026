@@ -1,4 +1,4 @@
-﻿molecule_chembl_id,mesh_id,mesh_heading,efo_term,max_phase_for_ind,clinical_trial_refs
+molecule_chembl_id,mesh_id,mesh_heading,efo_term,max_phase_for_ind,clinical_trial_refs
 CHEMBL1615933,D003876,"Dermatitis, Atopic",atopic eczema,2.0,ClinicalTrials:NCT03091426
 CHEMBL1615933,D007239,Infections,infection,3.0,"ClinicalTrials:NCT00231153,NCT00608959"
 CHEMBL1615933,D014846,Vulvar Neoplasms,vulvar intraepithelial neoplasia,2.0,ClinicalTrials:NCT02596074

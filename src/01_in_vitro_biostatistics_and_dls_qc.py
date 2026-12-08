@@ -1,18 +1,13 @@
 """
-Stage 01: In Vitro Spectroscopy, Chloramine Quantification, Angstrom Turbidity,
-and Strict 26-Sample Dynamic Light Scattering (DLS) Quality Control.
+Etapa 01: Bioestadística in vitro y control de calidad DLS (26 muestras).
 
-Reproduces and verifies the experimental biostatistics reported in Chapters 3–4
-of the thesis (Sections 3.2–3.5, 4.1–4.5, Tables 1–3, Tables S1–S4, Figures 1–6, S1–S3):
-  1. RP-HPLC (JASCO Series 4000, CH9/CH10) retention time check (~37.8 min).
-  2. Chronic glycoxidation (20 uM peptide, 1:100, 0-120 h, n = 3): OLS kinetic rates,
-     MGO superlinear power-law scaling (~C^1.22), one-way ANOVA & post hoc Tukey HSD.
-  3. Acute HOCl biphasic indole oxidation (0-60 min, n = 3): Trp345 loss, NFK/Kyn emergence,
-     spectral center-of-mass (CSM) red-shift (357.5 -> ~385 nm), inner-filter effect (IFE).
-  4. TNB colorimetric chloramine assay (412 nm, l = 0.6 cm, DF = 21, eps = 14,150 M^-1 cm^-1):
-     L-lysine vs. omiganan two-sided Student's t-test at 1:20 stoichiometry.
-  5. Multi-wavelength Angstrom turbidity exponent ln(OD) = ln(k) - alpha * ln(lambda).
-  6. Strict 26-sample DLS audit (20 glycoxidation + 6 acute HOCl at 20 uM).
+Verifica las métricas experimentales de los capítulos 3 y 4 de la tesis:
+  1. RP-HPLC (JASCO Serie 4000, canales CH9 240 nm y CH10 280 nm): t_R ~ 37,8 min.
+  2. Glicoxidación crónica (20 uM, 1:100, 0-120 h, n = 3): tasas OLS, ANOVA y Tukey HSD.
+  3. Oxidación aguda por HOCl (0-60 min, n = 3): pérdida de Trp345, aparición de NFK/Kyn y CSM.
+  4. Ensayo colorimétrico de cloraminas con TNB (412 nm, l = 0,6 cm, FD = 21, eps = 14.150 M^-1 cm^-1).
+  5. Exponente espectral de Ångström por turbidimetría multi-longitud de onda.
+  6. Auditoría estricta de las 26 muestras validadas de DLS (20 de glicoxidación + 6 de HOCl).
 """
 
 from pathlib import Path
@@ -177,16 +172,16 @@ def main() -> dict:
     tnb = analyze_tnb_chloramines()
     dls = audit_dls_26_samples()
 
-    print("=== Stage 01: In Vitro Biostatistics & 26-Sample DLS QC ===")
-    print(f"  RP-HPLC peak retention: CH9 = {hplc['tR_CH9_min']} min, CH10 = {hplc['tR_CH10_min']} min")
-    print(f"  Glycoxidation ANOVA (120 h Argpyrimidine): F = {glyc['ANOVA_argpir_120h_F']}, p = {glyc['ANOVA_argpir_120h_p']:.2e}")
-    print(f"  MGO vs Control Tukey HSD p = {glyc['Tukey_MGO_vs_Control_p']:.4f}")
-    print(f"  TNB Chloramines (1:20 Lys vs Omi): Lys = {tnb['conditions']['Lys_1:20']['mean_uM']} uM, "
-          f"Omi = {tnb['conditions']['Omi_1:20']['mean_uM']} uM, t = {tnb['t_test_1_to_20_t']}, p = {tnb['t_test_1_to_20_p']:.2e}")
-    print(f"  TNB Chloramines (1:50 Omi): {tnb['conditions']['Omi_1:50']['mean_uM']} +/- {tnb['conditions']['Omi_1:50']['sd_uM']} uM eq.")
-    print(f"  DLS strict audit: {dls['total_dls_samples']} samples ({dls['glycoxidation_n']} glycoxidation, {dls['hocl_n']} HOCl)")
-    print(f"  Glyoxal DLS DCR fold at 120 h: {dls['glyoxal_fold_vs_control_120h']}x vs Control")
-    print(f"  HOCl 1:50 Mie aggregates: Z-Avg = {dls['hocl_1_50_z_avg_nm']} nm, PDI = {dls['hocl_1_50_pdi']}")
+    print("=== Etapa 01: Bioestadística in vitro y control de calidad DLS (26 muestras) ===")
+    print(f"  RP-HPLC pico principal: CH9 (240 nm) = {hplc['tR_CH9_min']} min, CH10 (280 nm) = {hplc['tR_CH10_min']} min")
+    print(f"  Glicoxidación ANOVA (120 h argpirimidina): F = {glyc['ANOVA_argpir_120h_F']}, p = {glyc['ANOVA_argpir_120h_p']:.2e}")
+    print(f"  Tukey HSD MGO vs Control: p = {glyc['Tukey_MGO_vs_Control_p']:.4f}")
+    print(f"  Cloraminas TNB (1:20 Lisina vs Omiganán): Lisina = {tnb['conditions']['Lys_1:20']['mean_uM']} uM, "
+          f"Omiganán = {tnb['conditions']['Omi_1:20']['mean_uM']} uM, t = {tnb['t_test_1_to_20_t']}, p = {tnb['t_test_1_to_20_p']:.2e}")
+    print(f"  Cloraminas TNB (1:50 Omiganán): {tnb['conditions']['Omi_1:50']['mean_uM']} +/- {tnb['conditions']['Omi_1:50']['sd_uM']} uM eq.")
+    print(f"  Auditoría DLS: {dls['total_dls_samples']} muestras ({dls['glycoxidation_n']} glicoxidación, {dls['hocl_n']} HOCl)")
+    print(f"  Razón DCR glioxal a 120 h vs Control: {dls['glyoxal_fold_vs_control_120h']}x")
+    print(f"  Agregados Mie HOCl 1:50: Z-Avg = {dls['hocl_1_50_z_avg_nm']} nm, PDI = {dls['hocl_1_50_pdi']}")
     return {"hplc": hplc, "glycoxidation": glyc, "hocl": hocl, "tnb": tnb, "dls": dls}
 
 

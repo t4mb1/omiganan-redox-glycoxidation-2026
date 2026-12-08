@@ -1,4 +1,4 @@
-﻿compound_id,SMILES,Label
+compound_id,SMILES,Label
 A01_L_Trp,CC(=O)N[C@@H](Cc1c[nH]c2ccccc12)C(N)=O,"Ac-Trp-NH2 (Indol nativo, 345 nm)"
 A02_3Cl_Indolenine,CC(=O)N[C@@H](C[C@]1(Cl)C=Nc2ccccc21)C(N)=O,(3R)-3-Cloroindolenina (HOCl <1 s)
 A03_2OxindolylAla,CC(=O)N[C@@H](CC1C(=O)Nc2ccccc21)C(N)=O,"2-Oxindolilalanina (Oscuro, 0 min)"
